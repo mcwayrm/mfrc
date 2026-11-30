@@ -76,8 +76,8 @@ This background motivates a differentiated assessment of ecosystem-service value
 % -----------------------------------------------------
 % 		Study Scope
 % -----------------------------------------------------
-\subsection{Study Scope}
-Define the study area, forest-owner population, ecosystem services, and time period included in the assessment.
+% \subsection{Study Scope}
+% Define the study area, forest-owner population, ecosystem services, and time period included in the assessment.
 
 
 % -----------------------------------------------------
@@ -279,74 +279,103 @@ These are exploratory map-based estimates, not design-based FIA area estimates o
 % -----------------------------------------------------
 \section{Forest Ecosystems Assessed}
 
-- Board overview of ecosystem services 
-- Specific ecosystem services evaluated 
-- within the context of Gross-ecosystem product (GEP) value and natural capital accounting
-- This is not a strict accounting approach, but will attempt to be congruent with SEEA-EA accounting framework.
+Forests are ecosystem assets: their extent and condition shape the services they can provide, while the benefits often depend on where forests are in relation to people and other economic activities. Ecosystem accounting links ecosystem extent and condition to the physical and monetary flows of services and to changes in ecosystem assets. The United Nations System of Environmental-Economic Accounting--Ecosystem Accounting (SEEA EA) provides a spatial framework for organizing these accounts; it distinguishes service flows during an accounting period from the assets and stocks that support future flows \citep{seea2021}.
 
+Markets convey information about traded forest products, such as timber, but market transactions do not capture every benefit or cost associated with forests. Public-good characteristics, common-pool resources, and positive or negative externalities can separate private returns from broader social benefits. Non-market valuation methods can estimate some of these benefits, but their results depend on the service, beneficiary, valuation method, and counterfactual. A monetary estimate is therefore not necessarily an observed market price, land value, or cash income to a forest owner.
+
+Gross ecosystem product (GEP) is a monetary summary of ecosystem-service flows over a specified period. Conceptually, a service's physical quantity is paired with an appropriate unit value and, where needed, an explicit estimate of the share attributable to the ecosystem being assessed \citep{ouyang2020gep}. For this report, the relationship can be written as
+\begin{equation}
+\mathrm{GEP}_{t} = \sum_{s} Q_{s,t} p_{s,t} \lambda_{s,t},
+\end{equation}
+where $Q_{s,t}$ is the quantity of final service $s$ in period $t$, $p_{s,t}$ is its unit value, and $\lambda_{s,t}$ is the share attributable to the forest asset or ownership of interest. The attribution term is omitted when the quantity has already been isolated to that asset. Only final services reaching people are counted in an aggregate, so that intermediate ecological processes are not added again when their contribution is already represented in a final service.
+
+Natural capital refers to the ecosystem assets that sustain service flows. In a simplified asset-valuation framework, its monetary value depends on the expected future stream of service benefits, their costs, and the discount rate; it is not the same quantity as one year's GEP. This report is not a complete SEEA EA implementation: it estimates selected services and proxies using available data, and does not compile a comprehensive set of consistent supply-use, condition, and monetary asset accounts. The results are therefore presented as service-specific and exploratory estimates, not as a complete account of Minnesota's forest natural capital.
 
 \subsection{Potential Ecosystem Services attributable to Forests}
 
-\begin{landscape}
-\begingroup
-\small
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{@{}
->{\RaggedRight\arraybackslash}p{0.95in}
->{\RaggedRight\arraybackslash}p{1.00in}
->{\RaggedRight\arraybackslash}p{0.55in}
->{\RaggedRight\arraybackslash}p{1.55in}
->{\RaggedRight\arraybackslash}p{1.25in}
->{\RaggedRight\arraybackslash}p{1.60in}
->{\RaggedRight\arraybackslash}p{0.80in}
->{\RaggedRight\arraybackslash}p{0.85in}@{}}
-\toprule
-Ecosystem service & Forest mechanism & Feasi-\newline bility & Quantity requirements & Price requirements & Valuation / attribution & Category & Direct / indirect \\
-\midrule
-\endfirsthead
-\toprule
-Ecosystem service & Forest mechanism & Feasi-\newline bility & Quantity requirements & Price requirements & Valuation / attribution & Category & Direct / indirect \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-Timber Provision & Wood products & High & MN FIA forest raster; FIA species, DBH, height, merchantable volume and growth; cell area; ownership and access overlays & MN stumpage prices by species/grade; harvest and haul costs & Net timber rent:\newline $\sum_i A_i Q_i^{sust}(P_i-C_i)$ & Provisioning & Direct \\
-Carbon Sequestration & photosynthetic uptake stored in biomass and soils & High & MN FIA forest raster; repeated FIA carbon stocks, growth, mortality and removals; cell area & Social cost of carbon or carbon price per tCO2e & Annual flow:\newline $r_i=(C_{i,t2}-C_{i,t1})/\Delta t$;\newline $V=\sum_i A_i r_i(44/12)P_{CO2}$ & Regulating & Indirect \\
-Carbon Storage & carbon held in live biomass, deadwood, litter, and soil & High & MN FIA forest raster; carbon stock by pool (tC/ha); cell area & Social cost of carbon per tCO2e & Stock value:\newline $\sum_i A_i C_i(44/12)P_{SCC}$;\newline $\lambda=1$ & Regulating & Indirect \\
-Habitat Support for biodiversity & Forest composition and structure support species and habitat & Medium & MN FIA forest raster; FIA species composition and stand structure; species range/occurrence data; cell area & Species-specific WTP or restoration cost per quality-adjusted ha & $V=\sum_i A_i H_i u_i\lambda_i$ & Supporting & Indirect (intermediate) \\
+\paragraph{Screening potential services.}
+The potential services below are screened for feasibility in this assessment, based on the availability of usable quantity data, the ability to attribute a service to forest and family ownership, and the availability of a defensible valuation method. Feasibility is a judgment about current data and methods, not a ranking of ecological, cultural, or social importance. In particular, low feasibility does not mean that a service has little value; it may indicate that measurement or monetization is inappropriate, especially where culturally sensitive information or Indigenous rights are involved.
 
-Recreation: Hunting & Forests provide game habitat and hunting settings & High & MN FIA forest raster; hunter-days/trips by location and game; licenses and participation survey & Consumer surplus per trip/day from travel-cost or stated-preference estimates & $V=\sum_j D_j CS_j\lambda_j$; forest-attributable share & Cultural & Direct \\
-Recreation: Fishing & Forested watersheds support fish habitat and water quality & High & MN FIA forest raster; lake/river watersheds; angler-days/trips and fishery data & Consumer surplus per trip/day from travel-cost estimates & $V=\sum_j D_j CS_j\lambda_j$; forest-watershed-attributable share & Cultural & Direct \\
-Recreation: Nature recreation & Forest settings support day-use hiking, camping, wildlife viewing, paddling and biking & High & MN FIA forest raster; visits/user-days by forested site; trail counters and permits & Consumer surplus per visit from travel-cost demand model & $V=\sum_j D_j CS_j\lambda_j$; forest-attribute share & Cultural & Direct \\
-Recreation: Nature tourism & Forest landscapes draw overnight and long-distance visitors & High & MN FIA forest raster; overnight trips, visitor-days and lodging/campground nights by destination & Consumer surplus per trip from travel-cost demand model (including transport and lodging costs) & $V=\sum_j T_j CS_j\lambda_j$; forest-purpose share & Cultural & Direct \\
-Recreation: Winter and motorized & Trails for snowmobiling, skiing, ATV, snowshoeing & High & Trail miles or user days (registrations, permits) & Travel cost; trail pass and registration fees & Share of trip value due to forest setting vs. equipment and trail grooming & Cultural & Direct \\
-Habitat Support for biodiversity & Structurally diverse forest supporting species richness & Medium & habitat acres and species richness & Species-specific WTP or replacement/restoration cost & Share of habitat value attributable to forest type & Supporting & Indirect (intermediate) \\
-Water Quality Regulation (Riparian Buffers) & Riparian forest buffers retain nitrogen and phosphorus before delivery to streams & Medium & InVEST NDR nutrient export with buffers vs. no-buffer counterfactual; kg N and P per year by watershed & Avoided treatment/damage cost or nutrient-credit price per kg N/P & $\lambda=\Delta E_{\mathrm{family}}/\Delta E_{\mathrm{all}}$;\newline family-forest share of avoided buffer export & Regulating & Indirect \\
-Air quality regulation & Canopy removes particulate matter and gaseous pollutants & Medium & MN FIA forest raster; canopy/leaf area and pollutant removal by species; exposed population & Marginal health damages avoided per ton removed & $V=\sum_{i,p} R_{ip}MD_{ip}\lambda_{ip}$; canopy-attributable share & Regulating & Indirect \\
-Local climate regulation & Shade and evapotranspiration cooling; windbreaks & Medium & Canopy cover; degrees of cooling; reduced heating/cooling kWh & Avoided energy cost & Share of energy savings attributable to trees vs. building characteristics & Regulating & Indirect \\
-Erosion control and soil retention & Roots and litter stabilize slopes and banks & Medium & Tons of soil retained (RUSLE, forest vs. counterfactual cover) & Replacement cost (dredging, lost productivity) & Forest-attributable share vs. other cover types & Regulating & Indirect \\
-Woody biomass energy & Mill residues, harvest slash, pellets & Medium & Dry tons of biomass & Delivered biomass or pellet price & Strip harvest and processing labor and capital & Provisioning & Direct \\
-Property value amenity & Proximity to or views of forest & Medium & Homes within a set distance of forest & Hedonic price premium & Ratio of premium to forest attribute (acres, canopy \%) & Cultural & Direct (capitalized into land value) \\
-Physical and mental health & Reduced stress, physical activity, lower heat and air pollution exposure & Medium & Visits or green-space exposure & Avoided healthcare costs; QALY or VSL-based & Dose-response attributable to forest vs. other green space & Cultural & Indirect \\
-Non-timber forest products (NTFP) & Berries, nuts, syrups, mushrooms, root extracts, cosmetic extracts & Medium & harvest (permits, gathering surveys) & market prices & production function residual (resource rent) & Provisioning & Direct \\
-Nature disaster prevention & Healthy forests have erosion prevention to mitigate flooding, drought, storm impacts & Medium & acres forested floodplain, flood/wildfire frequency & Avoided damages (FEMA claims, property loss) & Forest share of risk reduction vs. engineered defenses & Regulating & Indirect \\
-Water Supply & Infiltration, groundwater recharge, baseflow regulation & Low & Cubic meters of yield from forested watersheds & utility water rates less treatment and distribution costs & residual after removing treatment and capital/labor & Provisioning & Direct \\
-Fuelwood & Subsistence energy production via deadwood collection & Low & Cords gathered & stumpage cordwood price & Regress out labor and transport to recover residual. & Provisioning & Direct \\
-Soil capitalization & soil formation via agroforestry services & Low & SOC accumulated, topsoil retained & avoided erosion damage, fertilizer cost & forest attributable share & Supporting & Indirect \\
-Nature education & Forested sites serve as outdoor classrooms for environmental learning (school field trips, scouting, nature centers, interpretive trails, forest schools, field stations) & Low & Scouting activities or presence of nature education programs in forests & Travel cost & Infeasible. What is attributable to the forest vs. what is human capital/knowledge transfer. & Cultural & Indirect \\
-Cultural value of identity & Forests as a sense of identity provided to local populations & Low & PPIG survey attachment measures & Stated WTP preferences & Infeasible. & Cultural & Indirect \\
-Pollination & Native bee and insect habitat that supports adjacent crops & Low & Crop acres within foraging range of forest & Managed hive rental rates or crop yield uplift & Share of yield uplift due to wild vs. managed pollinators & Regulating & Indirect (intermediate) \\
-Pest and disease regulation & Predator habitat (birds, bats, insects) & Low & Reduced pest outbreak frequency or acres & Avoided pesticide and crop-loss costs & Forest-attributable share & Regulating & Indirect (intermediate) \\
-Nutrient cycling and primary production & Litterfall, decomposition, biomass growth & Low & Net primary productivity & Not separately priced (intermediate input to timber, carbon, soil) & Infeasible, since this would double-count & Supporting & Indirect (intermediate) \\
-Genetic resources / bioprospecting & Genetic diversity of plants, fungi, microbes & Low & Not well-defined & Option value or pharma royalties & Infeasible & Provisioning & Direct (option value) \\
-Existence and bequest value & Satisfaction from knowing forests persist & Low & Households with positive WTP & Contingent valuation or choice experiments & Hard to separate from other values; use WTP per attribute & Cultural & Indirect (non-use) \\
-Tribal and Indigenous cultural uses & Maple sugaring, ceremonial and subsistence harvest, treaty rights & Low & Participation and harvest levels (tribal data, with consent) & Mostly non-market; avoid imposing market prices & Infeasible and arguably inappropriate to monetize & Cultural & Direct and indirect \\
-Scientific research & Long-term research sites and experimental forests & Low & Research funding or publications tied to the site & Research expenditure (cost-based) & Infeasible & Cultural & Indirect \\
-\end{longtable}
-\endgroup
-\end{landscape}
-\normalsize
+\begin{table}[htbp]
+\centering
+\small
+\caption{Potential forest ecosystem services and preliminary feasibility for this assessment.}
+\label{tab:forest-service-feasibility}
+\begin{tabular}{@{}
+>{\RaggedRight\arraybackslash}p{1.25in}
+>{\RaggedRight\arraybackslash}p{5.05in}@{}}
+\toprule
+Feasibility & Potential ecosystem services \\
+\midrule
+High & Timber provision; carbon sequestration; carbon storage; recreation (hunting, fishing, nature recreation, nature tourism, and winter or motorized recreation). \\
+Medium & Habitat support for biodiversity; water purification; air-quality regulation; local-climate regulation; erosion control and soil retention; woody-biomass energy; property-value amenity; physical and mental health; non-timber forest products; nature-disaster prevention. \\
+Low & Soil capitalization; nature education; cultural value of identity; pollination; pest and disease regulation; nutrient cycling and primary production; genetic resources and bioprospecting; existence and bequest value; Tribal and Indigenous cultural uses; water supply; fuelwood; scientific research. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The following service-specific sections provide first-pass estimates for timber provision, carbon sequestration and storage, habitat support for biodiversity, air-quality purification, and water-quality regulation from riparian buffers. FEMA and ESVD benefit transfers are presented separately as benchmarks. These approaches can represent different value concepts and overlapping services, so their results are not directly additive; the report keeps the benchmarks distinct and documents their assumptions rather than presenting them as one complete GEP total.
+
+% \begin{landscape}
+% \begingroup
+% \small
+% \setlength{\tabcolsep}{2pt}
+% \renewcommand{\arraystretch}{1.15}
+% \begin{longtable}{@{}
+% >{\RaggedRight\arraybackslash}p{0.95in}
+% >{\RaggedRight\arraybackslash}p{1.00in}
+% >{\RaggedRight\arraybackslash}p{0.55in}
+% >{\RaggedRight\arraybackslash}p{1.55in}
+% >{\RaggedRight\arraybackslash}p{1.25in}
+% >{\RaggedRight\arraybackslash}p{1.60in}
+% >{\RaggedRight\arraybackslash}p{0.80in}
+% >{\RaggedRight\arraybackslash}p{0.85in}@{}}
+% \toprule
+% Ecosystem service & Forest mechanism & Feasi-\newline bility & Quantity requirements & Price requirements & Valuation / attribution & Category & Direct / indirect \\
+% \midrule
+% \endfirsthead
+% \toprule
+% Ecosystem service & Forest mechanism & Feasi-\newline bility & Quantity requirements & Price requirements & Valuation / attribution & Category & Direct / indirect \\
+% \midrule
+% \endhead
+% \bottomrule
+% \endfoot
+% Timber Provision & Wood products & High & MN FIA forest raster; FIA species, DBH, height, merchantable volume and growth; cell area; ownership and access overlays & MN stumpage prices by species/grade; harvest and haul costs & Net timber rent:\newline $\sum_i A_i Q_i^{sust}(P_i-C_i)$ & Provisioning & Direct \\
+% Carbon Sequestration & photosynthetic uptake stored in biomass and soils & High & MN FIA forest raster; repeated FIA carbon stocks, growth, mortality and removals; cell area & Social cost of carbon or carbon price per tCO2e & Annual flow:\newline $r_i=(C_{i,t2}-C_{i,t1})/\Delta t$;\newline $V=\sum_i A_i r_i(44/12)P_{CO2}$ & Regulating & Indirect \\
+% Carbon Storage & carbon held in live biomass, deadwood, litter, and soil & High & MN FIA forest raster; carbon stock by pool (tC/ha); cell area & Social cost of carbon per tCO2e & Stock value:\newline $\sum_i A_i C_i(44/12)P_{SCC}$;\newline $\lambda=1$ & Regulating & Indirect \\
+% Habitat Support for biodiversity & Forest composition and structure support species and habitat & Medium & MN FIA forest raster; FIA species composition and stand structure; species range/occurrence data; cell area & Species-specific WTP or restoration cost per quality-adjusted ha & $V=\sum_i A_i H_i u_i\lambda_i$ & Supporting & Indirect (intermediate) \\
+
+% Recreation: Hunting & Forests provide game habitat and hunting settings & High & MN FIA forest raster; hunter-days/trips by location and game; licenses and participation survey & Consumer surplus per trip/day from travel-cost or stated-preference estimates & $V=\sum_j D_j CS_j\lambda_j$; forest-attributable share & Cultural & Direct \\
+% Recreation: Fishing & Forested watersheds support fish habitat and water quality & High & MN FIA forest raster; lake/river watersheds; angler-days/trips and fishery data & Consumer surplus per trip/day from travel-cost estimates & $V=\sum_j D_j CS_j\lambda_j$; forest-watershed-attributable share & Cultural & Direct \\
+% Recreation: Nature recreation & Forest settings support day-use hiking, camping, wildlife viewing, paddling and biking & High & MN FIA forest raster; visits/user-days by forested site; trail counters and permits & Consumer surplus per visit from travel-cost demand model & $V=\sum_j D_j CS_j\lambda_j$; forest-attribute share & Cultural & Direct \\
+% Recreation: Nature tourism & Forest landscapes draw overnight and long-distance visitors & High & MN FIA forest raster; overnight trips, visitor-days and lodging/campground nights by destination & Consumer surplus per trip from travel-cost demand model (including transport and lodging costs) & $V=\sum_j T_j CS_j\lambda_j$; forest-purpose share & Cultural & Direct \\
+% Recreation: Winter and motorized & Trails for snowmobiling, skiing, ATV, snowshoeing & High & Trail miles or user days (registrations, permits) & Travel cost; trail pass and registration fees & Share of trip value due to forest setting vs. equipment and trail grooming & Cultural & Direct \\
+% Habitat Support for biodiversity & Structurally diverse forest supporting species richness & Medium & habitat acres and species richness & Species-specific WTP or replacement/restoration cost & Share of habitat value attributable to forest type & Supporting & Indirect (intermediate) \\
+% Water Quality Regulation (Riparian Buffers) & Riparian forest buffers retain nitrogen and phosphorus before delivery to streams & Medium & InVEST NDR nutrient export with buffers vs. no-buffer counterfactual; kg N and P per year by watershed & Avoided treatment/damage cost or nutrient-credit price per kg N/P & $\lambda=\Delta E_{\mathrm{family}}/\Delta E_{\mathrm{all}}$;\newline family-forest share of avoided buffer export & Regulating & Indirect \\
+% Air quality regulation & Canopy removes particulate matter and gaseous pollutants & Medium & MN FIA forest raster; canopy/leaf area and pollutant removal by species; exposed population & Marginal health damages avoided per ton removed & $V=\sum_{i,p} R_{ip}MD_{ip}\lambda_{ip}$; canopy-attributable share & Regulating & Indirect \\
+% Local climate regulation & Shade and evapotranspiration cooling; windbreaks & Medium & Canopy cover; degrees of cooling; reduced heating/cooling kWh & Avoided energy cost & Share of energy savings attributable to trees vs. building characteristics & Regulating & Indirect \\
+% Erosion control and soil retention & Roots and litter stabilize slopes and banks & Medium & Tons of soil retained (RUSLE, forest vs. counterfactual cover) & Replacement cost (dredging, lost productivity) & Forest-attributable share vs. other cover types & Regulating & Indirect \\
+% Woody biomass energy & Mill residues, harvest slash, pellets & Medium & Dry tons of biomass & Delivered biomass or pellet price & Strip harvest and processing labor and capital & Provisioning & Direct \\
+% Property value amenity & Proximity to or views of forest & Medium & Homes within a set distance of forest & Hedonic price premium & Ratio of premium to forest attribute (acres, canopy \%) & Cultural & Direct (capitalized into land value) \\
+% Physical and mental health & Reduced stress, physical activity, lower heat and air pollution exposure & Medium & Visits or green-space exposure & Avoided healthcare costs; QALY or VSL-based & Dose-response attributable to forest vs. other green space & Cultural & Indirect \\
+% Non-timber forest products (NTFP) & Berries, nuts, syrups, mushrooms, root extracts, cosmetic extracts & Medium & harvest (permits, gathering surveys) & market prices & production function residual (resource rent) & Provisioning & Direct \\
+% Nature disaster prevention & Healthy forests have erosion prevention to mitigate flooding, drought, storm impacts & Medium & acres forested floodplain, flood/wildfire frequency & Avoided damages (FEMA claims, property loss) & Forest share of risk reduction vs. engineered defenses & Regulating & Indirect \\
+% Water Supply & Infiltration, groundwater recharge, baseflow regulation & Low & Cubic meters of yield from forested watersheds & utility water rates less treatment and distribution costs & residual after removing treatment and capital/labor & Provisioning & Direct \\
+% Fuelwood & Subsistence energy production via deadwood collection & Low & Cords gathered & stumpage cordwood price & Regress out labor and transport to recover residual. & Provisioning & Direct \\
+% Soil capitalization & soil formation via agroforestry services & Low & SOC accumulated, topsoil retained & avoided erosion damage, fertilizer cost & forest attributable share & Supporting & Indirect \\
+% Nature education & Forested sites serve as outdoor classrooms for environmental learning (school field trips, scouting, nature centers, interpretive trails, forest schools, field stations) & Low & Scouting activities or presence of nature education programs in forests & Travel cost & Infeasible. What is attributable to the forest vs. what is human capital/knowledge transfer. & Cultural & Indirect \\
+% Cultural value of identity & Forests as a sense of identity provided to local populations & Low & PPIG survey attachment measures & Stated WTP preferences & Infeasible. & Cultural & Indirect \\
+% Pollination & Native bee and insect habitat that supports adjacent crops & Low & Crop acres within foraging range of forest & Managed hive rental rates or crop yield uplift & Share of yield uplift due to wild vs. managed pollinators & Regulating & Indirect (intermediate) \\
+% Pest and disease regulation & Predator habitat (birds, bats, insects) & Low & Reduced pest outbreak frequency or acres & Avoided pesticide and crop-loss costs & Forest-attributable share & Regulating & Indirect (intermediate) \\
+% Nutrient cycling and primary production & Litterfall, decomposition, biomass growth & Low & Net primary productivity & Not separately priced (intermediate input to timber, carbon, soil) & Infeasible, since this would double-count & Supporting & Indirect (intermediate) \\
+% Genetic resources / bioprospecting & Genetic diversity of plants, fungi, microbes & Low & Not well-defined & Option value or pharma royalties & Infeasible & Provisioning & Direct (option value) \\
+% Existence and bequest value & Satisfaction from knowing forests persist & Low & Households with positive WTP & Contingent valuation or choice experiments & Hard to separate from other values; use WTP per attribute & Cultural & Indirect (non-use) \\
+% Tribal and Indigenous cultural uses & Maple sugaring, ceremonial and subsistence harvest, treaty rights & Low & Participation and harvest levels (tribal data, with consent) & Mostly non-market; avoid imposing market prices & Infeasible and arguably inappropriate to monetize & Cultural & Direct and indirect \\
+% Scientific research & Long-term research sites and experimental forests & Low & Research funding or publications tied to the site & Research expenditure (cost-based) & Infeasible & Cultural & Indirect \\
+% \end{longtable}
+% \endgroup
+% \end{landscape}
+% \normalsize
 
 % -----------------------------------------------------
 % 		Estimated Ecosystem Service Values
@@ -1117,13 +1146,170 @@ Use non-nested watershed outlets or otherwise prevent double counting loads, and
 	% - Want a visual comparision of timber production (bar) against stacked bar of all other ecosystem services. 
 % - Time trends. Is there anything to be stated about changes in forest type, ownership patterns, or ecosystem service provision over time?
 
-\subsection{Comparision Across Measurement}
+\subsection{Comparison Across Measures}
 
-- Comparing values by FEMA, EVSD, and my estimates of per hectare and annual values seperated by service and ownership group. 
+The ownership comparison overlays the circa-2022 modeled ownership map of
+\href{https://doi.org/10.2737/RDS-2025-0045}{Harris, Caputo, and Butler (2025)}
+with the 2025 FIA/ESA forest footprint and the exploratory condition index.
+The ownership map is based on 2016 canopy and is not a parcel-level record of
+current ownership. To avoid assigning an entire 300-metre cell to one owner,
+the 100-metre ownership classes are area-weighted onto the analysis grid.
+Class 3 identifies family forest; class 4 combines corporate and other private
+owners and should not be read as forest-industry ownership alone.
+
+The modeled footprint covers 5.995 million hectares. The family-forest class
+accounts for 1.835 million hectares (30.6\% of the footprint), compared with
+0.559 million hectares (9.3\%) for corporate/other private forest. The
+ownership and ESA forest masks do not fully agree: 18.3\% of the forest
+footprint overlaps areas labeled non-forest in the ownership product, 2.2\%
+overlaps its water class, and 0.04\% has no ownership data. These areas remain
+visible as separate crosswalk categories in the output tables rather than
+being silently assigned to an owner. Table~\ref{tab:owner-value-summary}
+reports per-hectare rates for mapped owner classes; the FEMA and ESVD
+benchmarks are included for comparison, not as additive components.
+
+\begin{landscape}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Area-weighted 2025 service-value rates by mapped ownership class.}
+\label{tab:owner-value-summary}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Ownership class & Area (Mha) & Timber\textsuperscript{1} &
+AG carbon stock\textsuperscript{2} & AG carbon change\textsuperscript{3} &
+Landbird\textsuperscript{4} & FEMA forest\textsuperscript{5} &
+FEMA riparian\textsuperscript{5} & ESVD\textsuperscript{6} \\
+\midrule
+Unknown forest & 0.108 & 73.0 & 7,164.4 & 77.1 & 50.3 & 31,110.6 & 36,078.4 & 94,812.2 \\
+Family forest & 1.835 & 61.8 & 8,139.9 & 95.0 & 50.1 & 31,110.6 & 36,285.7 & 94,812.2 \\
+Corporate/other private & 0.559 & 61.0 & 7,125.6 & 84.1 & 49.6 & 31,110.6 & 35,384.6 & 94,812.2 \\
+Tribal forest & 0.423 & 73.3 & 8,556.1 & 116.3 & 53.0 & 31,110.6 & 34,218.9 & 94,812.2 \\
+Federal forest & 0.937 & 55.5 & 7,068.6 & 70.4 & 48.6 & 31,110.6 & 36,324.0 & 94,812.2 \\
+State forest & 0.554 & 62.2 & 7,299.4 & 91.2 & 50.4 & 31,110.6 & 36,012.6 & 94,812.2 \\
+Local forest & 0.351 & 60.0 & 7,518.5 & 74.3 & 49.1 & 31,110.6 & 34,983.7 & 94,812.2 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+Notes: Values are area-weighted means per forest hectare; mapped ownership
+fractions, not complete parcels, determine the weights. (1) Gross stumpage
+proxy, 2021 nominal USD/ha/year. (2) Live aboveground carbon-stock proxy,
+2007 USD/ha; not an annual flow. (3) Annualized live-pool change proxy,
+2007 USD/ha/year. (4) Landbird habitat-value proxy in nominal survey-period
+USD/ha/year; the source does not state a price year. (5) FEMA benefit-transfer
+bundles in 2021 nominal USD/ha/year; the riparian bundle replaces the forest
+bundle in riparian areas. (6) ESVD selected-service bundle in Int\$2020/ha/year.
+The FEMA and ESVD bundles overlap other estimates and are not additive.
+Corporate/other private forest is not synonymous with forest industry.
+\end{minipage}
+\end{table}
+\end{landscape}
+
+The family-forest mean estimates are \$61.8/ha/year for the gross timber
+stumpage proxy, \$95.0/ha/year for annualized live aboveground carbon change,
+and \$50.1/ha/year for the landbird habitat-value proxy, each in its own
+price basis. The corresponding corporate/other-private means are \$61.0,
+\$84.1, and \$49.6. The family-forest carbon-stock estimate is
+\$8,139.9/ha in 2007 USD, but it is a stock-value proxy and must not be
+compared with or added to annual service flows. FEMA's forest rate and the
+ESVD rate are constant across cells by construction, so their ownership
+differences arise from allocated area rather than measured differences in
+service production. FEMA riparian rates vary with the mapped riparian share;
+they remain a bundled benefit-transfer benchmark, not an independent service
+estimate. None of these rates is a net timber return or a single, harmonized
+total GEP.
 
 \subsection{Heterogeneity by Forest Conditions}
 
-- a bivariate table with ownerships in rows and conditions in the columns. 
+Condition groups are score intervals of the exploratory 2025 structural
+index, not ecological-quality classes: higher scores are not inherently
+better. At the statewide level, 42.0\% of mapped forest area falls in
+$[20,40)$ and 54.4\% in $[40,60)$; only 1.94\% is in $[60,100]$. The
+$[80,100]$ interval contains just 351 hectares, so estimates for that band
+are especially sensitive to sparse area. Table~\ref{tab:owner-condition-area}
+shows the within-class area distribution for ownership groups. For example,
+57.2\% of the family-forest area is in $[40,60)$, while 70.5\% of Tribal
+forest is in the same interval. These are distributions of the index score,
+not evidence that one ownership class has better forest condition.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Forest-area distribution across 2025 condition-index score intervals, by mapped ownership class.}
+\label{tab:owner-condition-area}
+\begin{tabular}{lrrrrrr}
+\toprule
+Ownership class & Area (Mha) & $[0,20)$ & $[20,40)$ & $[40,60)$ & $[60,80)$ & $[80,100]$ \\
+\midrule
+Unknown forest & 0.108 & 1.6 & 53.9 & 43.5 & 0.9 & 0.0 \\
+Family forest & 1.835 & 1.1 & 39.6 & 57.2 & 2.1 & 0.0 \\
+Corporate/other private & 0.559 & 1.9 & 52.0 & 44.9 & 1.2 & 0.0 \\
+Tribal forest & 0.423 & 0.5 & 24.4 & 70.5 & 4.5 & 0.0 \\
+Federal forest & 0.937 & 1.4 & 47.3 & 50.4 & 1.0 & 0.0 \\
+State forest & 0.554 & 2.2 & 47.2 & 48.6 & 2.1 & 0.0 \\
+Local forest & 0.351 & 0.8 & 37.3 & 60.6 & 1.3 & 0.0 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+Notes: Entries are percentages within each ownership row; the area column
+shows the corresponding mapped forest hectares in millions. Percentages may
+not sum exactly to 100 because of rounding. The final score interval contains
+351 hectares statewide (0.006\%); its row percentages round to 0.0.
+Non-forest and water labels in the ownership layer, and cells without source
+ownership data, are retained separately in
+\path{outputs/tables/forest-area-by-owner-condition.csv} and are not shown as
+owner groups here.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:owner-condition-timber} gives a joint ownership-by-condition
+example for the annual timber estimate. Rates are area-weighted means of the
+2021 nominal gross stumpage proxy, in USD per forest hectare per year. For
+family forests, the rate is \$62.2 in the $[40,60)$ interval and \$40.3 in
+$[80,100]$; the latter interval is represented by only about 91 hectares of
+family forest. This pattern is descriptive, not a causal relationship between
+the condition score and timber value. FIA interpolation, the exploratory
+index, and the ownership crosswalk each carry uncertainty; neither the score
+nor the stumpage proxy is a validated ranking of management outcomes.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Mean annual timber stumpage-value proxy by ownership and condition-index interval.}
+\label{tab:owner-condition-timber}
+\begin{tabular}{lrrrrr}
+\toprule
+Ownership class & $[0,20)$ & $[20,40)$ & $[40,60)$ & $[60,80)$ & $[80,100]$ \\
+\midrule
+Unknown forest & 88.9 & 73.2 & 72.3 & 67.1 & 43.5 \\
+Family forest & 57.2 & 61.7 & 62.2 & 56.6 & 40.3 \\
+Corporate/other private & 53.5 & 61.0 & 61.6 & 55.1 & 36.9 \\
+Tribal forest & 60.3 & 64.0 & 76.4 & 77.7 & 68.6 \\
+Federal forest & 37.7 & 47.4 & 63.3 & 72.5 & 74.8 \\
+State forest & 51.1 & 62.4 & 62.6 & 58.5 & 35.0 \\
+Local forest & 55.2 & 58.5 & 60.9 & 63.6 & 43.8 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+Notes: All entries are 2021 nominal USD/ha/year and are weighted by the
+fraction of each 300-metre forest cell assigned to the ownership class.
+Condition groups are score intervals, not ecological rankings. The complete
+owner-by-condition output for timber, carbon stock, carbon change, landbird
+diversity, FEMA forest and riparian bundles, and ESVD is in
+\path{outputs/tables/gep-value-by-owner-condition.csv}. That file retains the
+source units, currency basis, value coverage, mean rate, and allocated total
+for every service and group; its totals must not be added across services.
+\end{minipage}
+\end{table}
+
+The tables are generated by \path{scripts/task-compare-value-owner.R} and
+\path{scripts/task-compare-value-condition.R}. Area shares and service values
+are allocated fractionally across ownership classes on the shared forest
+grid; the CSV outputs also preserve the ownership-mask disagreement
+categories and service-specific units for reproducibility.
 
 % \subsection{Heterogeneity by Forest Characteristics}
 

@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{3}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,5 +9,17 @@
 {FFLC}.
 \newblock Fflc trends and conditions report, 2026.
 \newblock Source filename supplied in project notes: FFLC\_Trends\_Conditions\_Report\_20260825\_tcm1162-766147.pdf.
+
+\bibitem[Ouyang et~al.(2020)]{ouyang2020gep}
+Zhiyun Ouyang et~al.
+\newblock Using gross ecosystem product (gep) to value nature in decision making.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 117\penalty0 (25):\penalty0 14593--14601, 2020.
+\newblock \doi{10.1073/pnas.1911439117}.
+
+\bibitem[{United Nations et al.}(2021)]{seea2021}
+{United Nations et al.}
+\newblock System of environmental-economic accounting---ecosystem accounting.
+\newblock Technical report, {United Nations}, New York, 2021.
+\newblock URL \url{https://seea.un.org/en/methodology/ecosystem-accounting}.
 
 \end{thebibliography}

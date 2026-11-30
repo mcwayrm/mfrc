@@ -1,13 +1,13 @@
 # Fdb version 4
 ["bibtex report"] 0 "report.aux" "report.bbl" "report" 0 -1
-  "./references.bib" 1796051768 224 2b5006c7621445534679c16d6738113c ""
+  "./references.bib" 1796052752 856 bd8d2962d03707077c121d5202e685a9 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1775449944 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1796051772 28008 ef9d7d3cc3417f2585c9eee65b9a151c "pdflatex"
+  "report.aux" 1796055538 29249 8ec5168971762097c09262907d518da0 "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1796051769.70765 "f:/mfrc/papers/report.tex" "report.pdf" "report" 1796051772.10082 2
+["pdflatex"] 1796055535.44187 "f:/mfrc/papers/report.tex" "report.pdf" "report" 1796055537.9101 2
   "../outputs/figures/biodiversity-time-series.pdf" 1795553306 316813 f14dd874f1f6c40194534f0c6c1a7559 ""
   "../outputs/figures/carbon-sequestration-time-series.pdf" 1794358396 5753 9e36cf53ca61f604003a02297a702afe ""
   "../outputs/figures/carbon-stock-value-time-series.pdf" 1794355984 6131 6694ea9ece18157fb30a3408cae27098 ""
@@ -69,7 +69,6 @@
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1775449723 30251 6afa5cb1d0204815a708a080681d4674 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1775449723 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb" 1775449723 37166 8ab3487cbe3ab49ebce74c29ea2418db ""
-  "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1775449723 36281 c355509802a035cadc5f15869451dcee ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1775449723 35469 dcf3a5f2fc1862f5952e3ee5eb1d98c4 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1775449723 35752 024fb6c41858982481f6968b5fc26508 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb" 1775449724 32734 69e00a6b65cedb993666e42eedb3d48f ""
@@ -135,6 +134,7 @@
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk" 1789515312 31928 f111bc4b1dd28c7083a5975292b441a6 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk" 1789515312 40112 a57ff38ad51d88774bc215578f2933cf ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1728.600pk" 1789515814 49076 2b5409a6c7b71a68ade8551ab0713c0a ""
+  "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0600.600pk" 1795016043 14860 be61645511c062e3165e6cc18bfa12c6 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk" 1791209846 19056 f97018aa4af9e5f715bb018dd25fae91 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0900.600pk" 1792426980 21332 8549b5ff235f44dcd1908625b3bffffa ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk" 1789515314 23784 5cacd922d3218125c8ed42467f55d880 ""
@@ -148,12 +148,12 @@
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk" 1792426980 14040 4b523015a4b6a2d46fbcc280301a380e ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1775450301 2292610 ca12910ece71a4b357544769d9c1002e ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf.cnf" 1767260738 903 164c5b127cd0d6dc91abad2f62421ea2 ""
-  "f:/mfrc/papers/report.tex" 1796051412 106125 46f8229dfbb6b323964017d5892011e7 ""
-  "report.aux" 1796051772 28008 ef9d7d3cc3417f2585c9eee65b9a151c "pdflatex"
-  "report.bbl" 1796051768 485 0a36f5dae248d963e8da6f33fa753a46 "bibtex report"
-  "report.out" 1796051772 5750 31158be2cb614eb2279f5400e66dc6cb "pdflatex"
-  "report.tex" 1796051412 106125 46f8229dfbb6b323964017d5892011e7 ""
-  "report.toc" 1796051772 4120 cb97ad5aff14104d727c88cc690a41a1 "pdflatex"
+  "f:/mfrc/papers/report.tex" 1796055532 119749 fcb62b8d7daadd4083969d72764894d9 ""
+  "report.aux" 1796055538 29249 8ec5168971762097c09262907d518da0 "pdflatex"
+  "report.bbl" 1796052812 1081 84fe7443f98911fb55a8e3751ee47511 "bibtex report"
+  "report.out" 1796055538 5614 97532ef4179ad637aef837127b5c1b86 "pdflatex"
+  "report.tex" 1796055532 119749 fcb62b8d7daadd4083969d72764894d9 ""
+  "report.toc" 1796055538 4113 e84ae7fd3df59023237a9ad6ca8fadfa "pdflatex"
   (generated)
   "report.aux"
   "report.log"
