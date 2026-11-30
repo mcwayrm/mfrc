@@ -9,5 +9,6 @@
 /papers/*
 !/papers/*.tex
 !/papers/*.pdf
+!/papers/references.bib
 # Ignore Tests 
 /scripts/tests/

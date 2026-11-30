@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.4.5)  30 NOV 2026 09:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.4.5)  30 NOV 2026 09:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -340,215 +340,218 @@ No file report.toc.
 
 ]
 
-LaTeX Warning: Reference `fig:forest-layer-construction' on page 3 undefined on input line 90.
+Package natbib Warning: Citation `fflc2026' on page 3 undefined on input line 60.
+
+[3]
+
+LaTeX Warning: Reference `fig:forest-layer-construction' on page 4 undefined on input line 90.
 
 
-LaTeX Warning: Reference `tab:fia-frequency' on page 3 undefined on input line 92.
+LaTeX Warning: Reference `tab:fia-frequency' on page 4 undefined on input line 92.
 
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <10.95> on input line 98.
-[3]
 
 LaTeX Warning: Reference `tab:forest-layer-samples' on page 4 undefined on input line 128.
 
 [4]
-<../outputs/maps/forest-layer-four-panel.pdf, id=52, 1011.78pt x 1011.78pt>
+<../outputs/maps/forest-layer-four-panel.pdf, id=49, 1011.78pt x 1011.78pt>
 File: ../outputs/maps/forest-layer-four-panel.pdf Graphic file (type pdf)
 <use ../outputs/maps/forest-layer-four-panel.pdf>
 Package pdftex.def Info: ../outputs/maps/forest-layer-four-panel.pdf  used on input line 179.
 (pdftex.def)             Requested size: 469.75502pt x 469.76266pt.
+ [5] [6 <../outputs/maps/forest-layer-four-panel.pdf>]
+
+LaTeX Warning: Reference `fig:forest-conditions-2025' on page 7 undefined on input line 198.
 
 
-LaTeX Warning: Reference `fig:forest-conditions-2025' on page 5 undefined on input line 198.
+LaTeX Warning: Reference `fig:forest-conditions-components' on page 7 undefined on input line 198.
 
 
-LaTeX Warning: Reference `fig:forest-conditions-components' on page 5 undefined on input line 198.
+LaTeX Warning: Reference `fig:forest-conditions-change' on page 7 undefined on input line 198.
 
-
-LaTeX Warning: Reference `fig:forest-conditions-change' on page 5 undefined on input line 198.
-
-<../outputs/maps/forest-conditions-2025.pdf, id=53, 578.16pt x 578.16pt>
+<../outputs/maps/forest-conditions-2025.pdf, id=76, 578.16pt x 578.16pt>
 File: ../outputs/maps/forest-conditions-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/forest-conditions-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/forest-conditions-2025.pdf  used on input line 202.
 (pdftex.def)             Requested size: 385.20255pt x 385.2038pt.
-<../outputs/maps/forest-conditions-components-2025.pdf, id=54, 1011.78pt x 1300.86pt>
+<../outputs/maps/forest-conditions-components-2025.pdf, id=77, 1011.78pt x 1300.86pt>
 File: ../outputs/maps/forest-conditions-components-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/forest-conditions-components-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/forest-conditions-components-2025.pdf  used on input line 209.
 (pdftex.def)             Requested size: 394.59248pt x 507.33337pt.
-<../outputs/maps/forest-conditions-change-2005-2025.pdf, id=55, 578.16pt x 578.16pt>
+<../outputs/maps/forest-conditions-change-2005-2025.pdf, id=78, 578.16pt x 578.16pt>
 File: ../outputs/maps/forest-conditions-change-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/forest-conditions-change-2005-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/forest-conditions-change-2005-2025.pdf  used on input line 216.
 (pdftex.def)             Requested size: 385.20255pt x 385.2038pt.
-[5] [6 <../outputs/maps/forest-layer-four-panel.pdf>] [7 <../outputs/maps/forest-conditions-2025.pdf>] [8 <../outputs/maps/forest-conditions-components-2025.pdf>] [9 <../outputs/maps/forest-conditions-change-2005-2025.pdf>]
 
-LaTeX Warning: Reference `fig:forest-ownership' on page 10 undefined on input line 230.
+LaTeX Warning: Reference `fig:forest-ownership' on page 7 undefined on input line 230.
 
+[7] [8 <../outputs/maps/forest-conditions-2025.pdf>] [9 <../outputs/maps/forest-conditions-components-2025.pdf>] [10 <../outputs/maps/forest-conditions-change-2005-2025.pdf>]
 
-LaTeX Warning: Reference `tab:forest-ownership' on page 10 undefined on input line 239.
+LaTeX Warning: Reference `tab:forest-ownership' on page 11 undefined on input line 239.
 
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 246.
-<../outputs/maps/forest-ownership-2022.pdf, id=134, 578.16pt x 505.89pt>
+<../outputs/maps/forest-ownership-2022.pdf, id=139, 578.16pt x 505.89pt>
 File: ../outputs/maps/forest-ownership-2022.pdf Graphic file (type pdf)
 <use ../outputs/maps/forest-ownership-2022.pdf>
 Package pdftex.def Info: ../outputs/maps/forest-ownership-2022.pdf  used on input line 270.
 (pdftex.def)             Requested size: 422.77664pt x 369.9296pt.
-[10] [11 <../outputs/maps/forest-ownership-2022.pdf>] [12] [13
+[11] [12 <../outputs/maps/forest-ownership-2022.pdf>] [13] [14
 
-] [14] [15] [16] [17]
+] [15] [16] [17] [18]
 
-LaTeX Warning: Reference `tab:fema-implied' on page 18 undefined on input line 376.
+LaTeX Warning: Reference `tab:fema-implied' on page 19 undefined on input line 376.
 
 
-LaTeX Warning: Reference `fig:fema-implied-map' on page 18 undefined on input line 413.
+LaTeX Warning: Reference `fig:fema-implied-map' on page 19 undefined on input line 413.
 
-<../outputs/maps/fema-implied-riparian-value-2025.pdf, id=187, 505.89pt x 505.89pt>
+<../outputs/maps/fema-implied-riparian-value-2025.pdf, id=191, 505.89pt x 505.89pt>
 File: ../outputs/maps/fema-implied-riparian-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/fema-implied-riparian-value-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/fema-implied-riparian-value-2025.pdf  used on input line 417.
 (pdftex.def)             Requested size: 366.40834pt x 366.41734pt.
 
-LaTeX Warning: Reference `fig:fema-implied-series' on page 18 undefined on input line 422.
+LaTeX Warning: Reference `fig:fema-implied-series' on page 19 undefined on input line 422.
 
-<../outputs/figures/fema-implied-riparian-time-series.pdf, id=188, 578.16pt x 578.16pt>
+<../outputs/figures/fema-implied-riparian-time-series.pdf, id=192, 578.16pt x 578.16pt>
 File: ../outputs/figures/fema-implied-riparian-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/fema-implied-riparian-time-series.pdf>
 Package pdftex.def Info: ../outputs/figures/fema-implied-riparian-time-series.pdf  used on input line 426.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
-[18
+[19
 
-] [19 <../outputs/maps/fema-implied-riparian-value-2025.pdf>] [20] [21 <../outputs/figures/fema-implied-riparian-time-series.pdf>]
+] [20 <../outputs/maps/fema-implied-riparian-value-2025.pdf>] [21] [22 <../outputs/figures/fema-implied-riparian-time-series.pdf>]
 
-LaTeX Warning: Reference `fig:esvd-boxplots' on page 22 undefined on input line 495.
-
-
-LaTeX Warning: Reference `fig:esvd-map' on page 22 undefined on input line 495.
+LaTeX Warning: Reference `fig:esvd-boxplots' on page 23 undefined on input line 495.
 
 
-LaTeX Warning: Reference `fig:esvd-series' on page 22 undefined on input line 495.
+LaTeX Warning: Reference `fig:esvd-map' on page 23 undefined on input line 495.
 
-<../outputs/figures/evsd-implied-service-boxplots.pdf, id=233, 867.24pt x 722.7pt>
+
+LaTeX Warning: Reference `fig:esvd-series' on page 23 undefined on input line 495.
+
+<../outputs/figures/evsd-implied-service-boxplots.pdf, id=237, 867.24pt x 722.7pt>
 File: ../outputs/figures/evsd-implied-service-boxplots.pdf Graphic file (type pdf)
 <use ../outputs/figures/evsd-implied-service-boxplots.pdf>
 Package pdftex.def Info: ../outputs/figures/evsd-implied-service-boxplots.pdf  used on input line 499.
 (pdftex.def)             Requested size: 469.75502pt x 391.46521pt.
-<../outputs/maps/evsd-implied-value-2025.pdf, id=234, 505.89pt x 505.89pt>
+<../outputs/maps/evsd-implied-value-2025.pdf, id=238, 505.89pt x 505.89pt>
 File: ../outputs/maps/evsd-implied-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/evsd-implied-value-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/evsd-implied-value-2025.pdf  used on input line 506.
 (pdftex.def)             Requested size: 366.40834pt x 366.41734pt.
-<../outputs/figures/evsd-implied-time-series.pdf, id=235, 578.16pt x 361.35pt>
+<../outputs/figures/evsd-implied-time-series.pdf, id=239, 578.16pt x 361.35pt>
 File: ../outputs/figures/evsd-implied-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/evsd-implied-time-series.pdf>
 Package pdftex.def Info: ../outputs/figures/evsd-implied-time-series.pdf  used on input line 513.
 (pdftex.def)             Requested size: 399.29463pt x 249.55783pt.
-[22] [23] [24 <../outputs/figures/evsd-implied-service-boxplots.pdf>] [25 <../outputs/maps/evsd-implied-value-2025.pdf>]
-<../outputs/maps/timber-value-2025.png, id=276, 2107.875pt x 2107.875pt>
+[23] [24] [25 <../outputs/figures/evsd-implied-service-boxplots.pdf>] [26 <../outputs/maps/evsd-implied-value-2025.pdf>]
+<../outputs/maps/timber-value-2025.png, id=280, 2107.875pt x 2107.875pt>
 File: ../outputs/maps/timber-value-2025.png Graphic file (type png)
 <use ../outputs/maps/timber-value-2025.png>
 Package pdftex.def Info: ../outputs/maps/timber-value-2025.png  used on input line 573.
 (pdftex.def)             Requested size: 366.40834pt x 366.40706pt.
-<../outputs/maps/timber-cord-yield-2025.png, id=277, 2107.875pt x 2107.875pt>
+<../outputs/maps/timber-cord-yield-2025.png, id=281, 2107.875pt x 2107.875pt>
 File: ../outputs/maps/timber-cord-yield-2025.png Graphic file (type png)
 <use ../outputs/maps/timber-cord-yield-2025.png>
 Package pdftex.def Info: ../outputs/maps/timber-cord-yield-2025.png  used on input line 582.
 (pdftex.def)             Requested size: 225.4804pt x 225.46642pt.
-<../outputs/maps/timber-sawtimber-yield-2025.png, id=278, 2107.875pt x 2107.875pt>
+<../outputs/maps/timber-sawtimber-yield-2025.png, id=282, 2107.875pt x 2107.875pt>
 File: ../outputs/maps/timber-sawtimber-yield-2025.png Graphic file (type png)
 <use ../outputs/maps/timber-sawtimber-yield-2025.png>
 Package pdftex.def Info: ../outputs/maps/timber-sawtimber-yield-2025.png  used on input line 586.
 (pdftex.def)             Requested size: 225.4804pt x 225.46642pt.
-<../outputs/maps/timber-value-percent-change-2005-2025.pdf, id=279, 505.89pt x 505.89pt>
+<../outputs/maps/timber-value-percent-change-2005-2025.pdf, id=283, 505.89pt x 505.89pt>
 File: ../outputs/maps/timber-value-percent-change-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/timber-value-percent-change-2005-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/timber-value-percent-change-2005-2025.pdf  used on input line 601.
 (pdftex.def)             Requested size: 385.20255pt x 385.206pt.
-<../outputs/figures/timber-valuation-time-series-2005-2025.pdf, id=280, 505.89pt x 578.16pt>
+<../outputs/figures/timber-valuation-time-series-2005-2025.pdf, id=284, 505.89pt x 578.16pt>
 File: ../outputs/figures/timber-valuation-time-series-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/figures/timber-valuation-time-series-2005-2025.pdf>
 Package pdftex.def Info: ../outputs/figures/timber-valuation-time-series-2005-2025.pdf  used on input line 608.
 (pdftex.def)             Requested size: 366.40834pt x 418.76268pt.
- [26 <../outputs/figures/evsd-implied-time-series.pdf>] [27 <../outputs/maps/timber-value-2025.png>] [28 <../outputs/maps/timber-cord-yield-2025.png> <../outputs/maps/timber-sawtimber-yield-2025.png>] [29 <../outputs/maps/timber-value-percent-change-2005-2025.pdf>] [30 <../outputs/figures/timber-valuation-time-series-2005-2025.pdf>]
+ [27 <../outputs/figures/evsd-implied-time-series.pdf>] [28 <../outputs/maps/timber-value-2025.png>] [29 <../outputs/maps/timber-cord-yield-2025.png> <../outputs/maps/timber-sawtimber-yield-2025.png>] [30 <../outputs/maps/timber-value-percent-change-2005-2025.pdf>] [31 <../outputs/figures/timber-valuation-time-series-2005-2025.pdf>]
 
-LaTeX Warning: Reference `tab:carbon-sequestration-results' on page 31 undefined on input line 671.
+LaTeX Warning: Reference `tab:carbon-sequestration-results' on page 32 undefined on input line 671.
 
 
-LaTeX Warning: Reference `fig:carbon-sequestration-maps' on page 31 undefined on input line 700.
+LaTeX Warning: Reference `fig:carbon-sequestration-maps' on page 32 undefined on input line 700.
 
-<../outputs/maps/carbon-sequestration-value-2025.pdf, id=333, 505.89pt x 505.89pt>
+<../outputs/maps/carbon-sequestration-value-2025.pdf, id=338, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-sequestration-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-sequestration-value-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/carbon-sequestration-value-2025.pdf  used on input line 704.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf, id=334, 505.89pt x 505.89pt>
+<../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf, id=339, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf  used on input line 706.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
 
-LaTeX Warning: Reference `fig:carbon-sequestration-series' on page 31 undefined on input line 711.
+LaTeX Warning: Reference `fig:carbon-sequestration-series' on page 32 undefined on input line 711.
 
-<../outputs/figures/carbon-sequestration-time-series.pdf, id=335, 578.16pt x 578.16pt>
+<../outputs/figures/carbon-sequestration-time-series.pdf, id=340, 578.16pt x 578.16pt>
 File: ../outputs/figures/carbon-sequestration-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/carbon-sequestration-time-series.pdf>
 Package pdftex.def Info: ../outputs/figures/carbon-sequestration-time-series.pdf  used on input line 716.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
-[31] [32 <../outputs/maps/carbon-sequestration-value-2025.pdf> <../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf>] [33 <../outputs/figures/carbon-sequestration-time-series.pdf>]
+[32] [33 <../outputs/maps/carbon-sequestration-value-2025.pdf> <../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf>] [34 <../outputs/figures/carbon-sequestration-time-series.pdf>]
 
-LaTeX Warning: Reference `tab:carbon-storage-results' on page 34 undefined on input line 771.
+LaTeX Warning: Reference `tab:carbon-storage-results' on page 35 undefined on input line 771.
 
 
-LaTeX Warning: Reference `fig:carbon-storage-maps' on page 34 undefined on input line 797.
+LaTeX Warning: Reference `fig:carbon-storage-maps' on page 35 undefined on input line 797.
 
-<../outputs/maps/carbon-stock-value-hotspots-2025.pdf, id=380, 505.89pt x 505.89pt>
+<../outputs/maps/carbon-stock-value-hotspots-2025.pdf, id=384, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-stock-value-hotspots-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-stock-value-hotspots-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/carbon-stock-value-hotspots-2025.pdf  used on input line 801.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf, id=381, 505.89pt x 505.89pt>
+<../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf, id=385, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf  used on input line 803.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
 
-LaTeX Warning: Reference `fig:carbon-storage-series' on page 34 undefined on input line 808.
+LaTeX Warning: Reference `fig:carbon-storage-series' on page 35 undefined on input line 808.
 
-<../outputs/figures/carbon-stock-value-time-series.pdf, id=382, 578.16pt x 578.16pt>
+<../outputs/figures/carbon-stock-value-time-series.pdf, id=386, 578.16pt x 578.16pt>
 File: ../outputs/figures/carbon-stock-value-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/carbon-stock-value-time-series.pdf>
 Package pdftex.def Info: ../outputs/figures/carbon-stock-value-time-series.pdf  used on input line 812.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
-[34] [35 <../outputs/maps/carbon-stock-value-hotspots-2025.pdf> <../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf>] [36 <../outputs/figures/carbon-stock-value-time-series.pdf>]
+[35] [36 <../outputs/maps/carbon-stock-value-hotspots-2025.pdf> <../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf>] [37 <../outputs/figures/carbon-stock-value-time-series.pdf>]
 
-LaTeX Warning: Reference `tab:biodiversity-results' on page 37 undefined on input line 881.
+LaTeX Warning: Reference `tab:biodiversity-results' on page 38 undefined on input line 881.
 
 
-LaTeX Warning: Reference `fig:biodiversity-maps' on page 37 undefined on input line 907.
+LaTeX Warning: Reference `fig:biodiversity-maps' on page 38 undefined on input line 907.
 
-[37]
-<../outputs/maps/biodiversity-value-2025.pdf, id=439, 505.89pt x 505.89pt>
+[38]
+<../outputs/maps/biodiversity-value-2025.pdf, id=443, 505.89pt x 505.89pt>
 File: ../outputs/maps/biodiversity-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/biodiversity-value-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/biodiversity-value-2025.pdf  used on input line 911.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/maps/biodiversity-value-change-2005-2025.pdf, id=440, 505.89pt x 505.89pt>
+<../outputs/maps/biodiversity-value-change-2005-2025.pdf, id=444, 505.89pt x 505.89pt>
 File: ../outputs/maps/biodiversity-value-change-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/biodiversity-value-change-2005-2025.pdf>
 Package pdftex.def Info: ../outputs/maps/biodiversity-value-change-2005-2025.pdf  used on input line 913.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
 
 
-LaTeX Warning: Reference `fig:biodiversity-series' on page 38 undefined on input line 918.
+LaTeX Warning: Reference `fig:biodiversity-series' on page 39 undefined on input line 918.
 
-<../outputs/figures/biodiversity-time-series.pdf, id=441, 578.16pt x 578.16pt>
+<../outputs/figures/biodiversity-time-series.pdf, id=445, 578.16pt x 578.16pt>
 File: ../outputs/figures/biodiversity-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/biodiversity-time-series.pdf>
 Package pdftex.def Info: ../outputs/figures/biodiversity-time-series.pdf  used on input line 922.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
-[38 <../outputs/maps/biodiversity-value-2025.pdf> <../outputs/maps/biodiversity-value-change-2005-2025.pdf>] [39 <../outputs/figures/biodiversity-time-series.pdf>] [40] [41]
+[39 <../outputs/maps/biodiversity-value-2025.pdf> <../outputs/maps/biodiversity-value-change-2005-2025.pdf>] [40 <../outputs/figures/biodiversity-time-series.pdf>] [41] [42]
 
 f:/mfrc/papers/report.tex:1166: LaTeX Error: Unicode character Δ (U+0394)
                not set up for use with LaTeX.
@@ -595,11 +598,16 @@ up above has ended a previous alignment prematurely,
 you're probably due for more error messages, and you
 might try typing `S' now just to see what is salvageable.
 
-(./report.bbl
+(./report.bbl [43])
 
-Package natbib Warning: Empty `thebibliography' environment on input line 8.
+Package natbib Warning: There were undefined citations.
 
-) [42] [43] (./report.aux)
+[44] (./report.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -621,18 +629,18 @@ Package rerunfilecheck Info: Checksums for `report.out':
 (rerunfilecheck)             After:  31158BE2CB614EB2279F5400E66DC6CB;5750.
  ) 
 Here is how much of TeX's memory you used:
- 10028 strings out of 469453
- 164417 string characters out of 5466066
+ 10033 strings out of 469453
+ 164485 string characters out of 5466066
  632125 words of memory out of 5000000
- 38433 multiletter control sequences out of 15000+600000
+ 38436 multiletter control sequences out of 15000+600000
  645547 words of font info for 77 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  75i,10n,79p,1218b,657s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0900.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0600.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1728.600pk><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on report.pdf (43 pages, 18150379 bytes).
+Output written on report.pdf (44 pages, 18152969 bytes).
 PDF statistics:
- 1181 PDF objects out of 1200 (max. 8388607)
- 491 compressed objects within 5 object streams
- 140 named destinations out of 1000 (max. 500000)
+ 1187 PDF objects out of 1200 (max. 8388607)
+ 495 compressed objects within 5 object streams
+ 142 named destinations out of 1000 (max. 500000)
  121 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,8 +1,13 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{1}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{FFLC}(2026)]{fflc2026}
+{FFLC}.
+\newblock Fflc trends and conditions report, 2026.
+\newblock Source filename supplied in project notes: FFLC\_Trends\_Conditions\_Report\_20260825\_tcm1162-766147.pdf.
 
 \end{thebibliography}
