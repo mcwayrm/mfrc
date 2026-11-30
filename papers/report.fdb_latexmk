@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex report"] 1795570682.38463 "report.aux" "report.bbl" "report" 1795571017.78431 0
+["bibtex report"] 0 "report.aux" "report.bbl" "report" 0 -1
   "./references.bib" 1789515211 0 d41d8cd98f00b204e9800998ecf8427e ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1775449944 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1795571018 25456 1b9c9dfa7138788cb6e7f897ede4cb07 "pdflatex"
+  "report.aux" 1796050820 27945 2d983d52f5e68e174e3cce6288a44ad1 "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1795571014.05773 "f:/mfrc/papers/report.tex" "report.pdf" "report" 1795571017.78548 0
+["pdflatex"] 1796050815.61049 "f:/mfrc/papers/report.tex" "report.pdf" "report" 1796050820.17682 2
   "../outputs/figures/biodiversity-time-series.pdf" 1795553306 316813 f14dd874f1f6c40194534f0c6c1a7559 ""
   "../outputs/figures/carbon-sequestration-time-series.pdf" 1794358396 5753 9e36cf53ca61f604003a02297a702afe ""
   "../outputs/figures/carbon-stock-value-time-series.pdf" 1794355984 6131 6694ea9ece18157fb30a3408cae27098 ""
@@ -23,6 +23,9 @@
   "../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf" 1794355982 651408 534faf34d039f8c819d2aacda1a73a6d ""
   "../outputs/maps/evsd-implied-value-2025.pdf" 1795570628 605433 ede829ce1a8a920c77e569d2db32c49e ""
   "../outputs/maps/fema-implied-riparian-value-2025.pdf" 1795455512 1106870 db6c816367e3e8d9a50ad30b48b7608c ""
+  "../outputs/maps/forest-conditions-2025.pdf" 1796050642 664762 4a29b63af5a77b5e115b846c155d5b9b ""
+  "../outputs/maps/forest-conditions-change-2005-2025.pdf" 1796050648 677336 8c6e00c170e119194b377670fe16cb70 ""
+  "../outputs/maps/forest-conditions-components-2025.pdf" 1796050678 3976107 5ff71a61f025dbda1b62ff14ab931ed4 ""
   "../outputs/maps/forest-layer-four-panel.pdf" 1794351144 3082470 1e083a0515fd9a502c2d863da6179f3d ""
   "../outputs/maps/forest-ownership-2022.pdf" 1795449008 1447680 20c66fe5ea15fcf935d0a21ed1fe0a0a ""
   "../outputs/maps/timber-cord-yield-2025.png" 1794406666 473527 a21b2455a710285766d622ef841d9113 ""
@@ -145,12 +148,12 @@
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk" 1792426980 14040 4b523015a4b6a2d46fbcc280301a380e ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1775450301 2292610 ca12910ece71a4b357544769d9c1002e ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf.cnf" 1767260738 903 164c5b127cd0d6dc91abad2f62421ea2 ""
-  "f:/mfrc/papers/report.tex" 1795571014 93500 e0b6e3ade73157fabc24422caaca65b2 ""
-  "report.aux" 1795571018 25456 1b9c9dfa7138788cb6e7f897ede4cb07 "pdflatex"
-  "report.bbl" 1795570684 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex report"
-  "report.out" 1795571018 5773 7f751d4bc59ac7a0c1253784416ab46d "pdflatex"
-  "report.tex" 1795571014 93500 e0b6e3ade73157fabc24422caaca65b2 ""
-  "report.toc" 1795571018 4074 dd7a58b14137be6f7396e19647cbaf24 "pdflatex"
+  "f:/mfrc/papers/report.tex" 1796050808 103698 9767c6edbf7c6b273e2b39fdb9a1e812 ""
+  "report.aux" 1796050820 27945 2d983d52f5e68e174e3cce6288a44ad1 "pdflatex"
+  "report.bbl" 1796050786 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex report"
+  "report.out" 1796050820 5750 31158be2cb614eb2279f5400e66dc6cb "pdflatex"
+  "report.tex" 1796050808 103698 9767c6edbf7c6b273e2b39fdb9a1e812 ""
+  "report.toc" 1796050820 4121 0219bf202d3aed6f0bbe39923e0a425c "pdflatex"
   (generated)
   "report.aux"
   "report.log"

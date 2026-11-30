@@ -22,13 +22,24 @@ For each question, I provide the following:
 - Date
 
 
+::: {.callout-note collapse="true"}
+## Question ID: Q002
+
+**Category:** Paper
+
+**Question:** How do we address the negative impact of wildfires? Does this vary the level of services provided?
+
+**Answer:** Add the answer here when resolved.
+
+**Date:** YYYY-MM-DD
+:::
 
 ::: {.callout-note collapse="true"}
 ## Question ID: Q001
 
 **Category:** Paper
 
-**Question:** Write the question here.
+**Question:** How can we incorporate ecotourism into the flow values?
 
 **Answer:** Add the answer here when resolved.
 

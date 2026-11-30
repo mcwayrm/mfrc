@@ -68,8 +68,14 @@ Trends:
 - State is making important decisions about investment through SFIA. So this study needs to show value through value provided by that investment. 
 
 
+% -----------------------------------------------------
+% 		Base Method
+% -----------------------------------------------------
 \section{Methodology to Value Minnesota Family Forests}
 
+% -----------------------------------------------------
+% 		Study Scope
+% -----------------------------------------------------
 \subsection{Study Scope}
 Define the study area, forest-owner population, ecosystem services, and time period included in the assessment.
 
@@ -77,7 +83,7 @@ Define the study area, forest-owner population, ecosystem services, and time per
 % -----------------------------------------------------
 % 		Constructing Forest Layer
 % -----------------------------------------------------
-\subsubsection{From FIA observations to spatial forest layers}
+\subsection{From FIA observations to spatial forest layers}
 
 The spatial foundation of the assessment combines the U.S.\ Forest Service Forest Inventory and Analysis (FIA) database for Minnesota with European Space Agency (ESA) land-cover masks. This provides information on historical research plots, forest conditions, tree characteristics, and population records. Annual evaluation coverage for 2000--2025 is documented using \texttt{POP\_EVAL.END\_INVYR}; spatial composites instead use the actual measurement year, \texttt{MEASYEAR}. These are distinct temporal definitions. The layers represent forests across Minnesota, not exclusively family-owned forests. Attribution to family forests is derived from propritoary ownership information accessed through MFRC. Basal area provides a structural density proxy for service-specific models.
 
@@ -177,10 +183,49 @@ Small baselines can amplify percentage changes.
 
 The resulting layers are exploratory spatial inputs, not FIA design-based population estimates: no population expansion weights are used in the interpolation. Public FIA coordinates are fuzzed or swapped, and 300-metre cell size does not establish 300-metre positional accuracy. The fitted variograms have not been spatially cross-validated; latent kriging variance omits land-cover, temporal, and coordinate uncertainty. Consequently, apparent local change should be interpreted cautiously, and service-specific quantity models, ownership attribution, and validation are required before these layers support estimates of family-forest ecosystem-service values.
 
+
+% -----------------------------------------------------
+% 		Conditions Layer
+% -----------------------------------------------------
+\subsection{Forest Conditions}
+
+To support exploratory heterogeneity analysis, we constructed a Minnesota-wide forest structural-condition index from six FIA attributes: condition-reported mean stand age, diversity among stand-age classes within a plot, live-tree mean diameter, diversity among live-tree diameter classes, basal-area-weighted effective tree-species count, and live basal-area density. FIA measurements were summarized for the 2001--2005 and 2021--2025 windows, using the latest visit per physical plot in each window. The two windows include 5,726 and 5,839 unique public FIA plot locations, respectively; the number with usable measurements varies by component. Each component was scaled to 0--100 using its pooled FIA-site 5th and 95th percentiles across both periods, with values outside those limits clipped. The index is the unweighted arithmetic mean of the six component scores.
+
+The 2025 surface has a mean pixel score of 41.2 (median 41.3; 10th--90th percentile 29.4--52.6). On the 640,833 300-metre forest cells shared by the baseline and recent masks, the mean change is +4.1 index points (median +4.5; 10th--90th percentile -5.7--13.3). The 2025 map uses the 2022 ESA forest mask; the 2005 baseline uses the 2005 ESA mask. Change is therefore calculated only on cells classified as forest in both masks. Component-level site summaries and raster summaries are provided in the project outputs.
+
+At FIA sites, the mean stand age was 54.9 years in the baseline window and 61.2 years in the recent window; mean tree diameter was 4.42 and 4.39 inches, respectively. Mean effective species count was 2.81 and 2.90, and mean live basal-area density was 79.2 and 92.4~ft$^2$ per forest acre. These are unweighted summaries of the sampled plot metrics, not statewide population estimates.
+
+Figures~\ref{fig:forest-conditions-2025} and~\ref{fig:forest-conditions-components} show the 2025 index and its components; Figure~\ref{fig:forest-conditions-change} maps the index-point change from baseline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{../outputs/maps/forest-conditions-2025.pdf}
+\caption{Exploratory FIA forest structural-condition index for 2025. Each of six measured attributes is scaled against pooled 2001--2005 and 2021--2025 FIA site values and equally weighted. The map is an interpolated statewide surface, not a family-ownership map or a validated ranking of ecological quality.}
+\label{fig:forest-conditions-2025}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth]{../outputs/maps/forest-conditions-components-2025.pdf}
+\caption{Scaled 2025 component surfaces contributing to the exploratory forest-condition index: mean stand age, stand-age diversity, mean tree diameter, tree-size diversity, effective tree-species count, and live basal-area density. Each panel uses the same relative 0--100 scale; units before scaling differ by component.}
+\label{fig:forest-conditions-components}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{../outputs/maps/forest-conditions-change-2005-2025.pdf}
+\caption{Change in the exploratory forest-condition index from the 2001--2005 baseline to the 2021--2025 period, in index points. Only shared forest cells are shown. Positive change means higher values for the measured, equally weighted components; it does not by itself indicate improved ecological condition.}
+\label{fig:forest-conditions-change}
+\end{figure}
+
+These are exploratory spatial estimates rather than design-based FIA population estimates: FIA expansion weights are used to summarize tree attributes within plots, but no population expansion weights are used to infer statewide condition, and the plot metrics are interpolated with inverse-distance weighting from 32 nearby sites. Public FIA coordinates are fuzzed or swapped; no spatial cross-validation has been performed. Differences between measurement windows, interpolation error, and the change in ESA forest masks also affect the apparent spatial patterns. In particular, higher index values are not inherently better: the equal weights and the assumption that larger values of each component indicate more of a condition attribute are provisional, and the index has not been validated against ecological integrity or management outcomes.
+
+Several suggested attributes are not represented in this first index. Stand-age diversity here describes the mix of FIA condition-level age classes on a plot, not tree ages within a stand; tree-size diversity is based on live-tree diameter classes, and species diversity is basal-area weighted. FIA treatment and disturbance records do not establish an apparent silvicultural system or regeneration method. Leaf area and canopy rugosity, stand size relative to ownership, riparian position, DNR landscape, ecological community, and slope/aspect require additional consistent spatial or inventory inputs. The surfaces are statewide and are not restricted to family-owned forests; ownership attribution and validation are needed before using them to compare family-forest conditions or ecosystem-service values.
+
 % -----------------------------------------------------
 % 		Ownership Layer
 % -----------------------------------------------------
-\subsubsection{Forest Ownership}
+\subsection{Forest Ownership}
 
 Forest ownership provides a basis for examining heterogeneity in forest conditions and ecosystem services. Figure~\ref{fig:forest-ownership} maps the \href{https://doi.org/10.2737/RDS-2025-0045}{Harris, Caputo, and Butler (2025)} forest ownership dataset for Minnesota. Ownership is classified circa 2022 using parcel and other ownership data, while the forest-cover classification is based on 2016 canopy data. The six mapped ownership classes are:
 \begin{itemize}
@@ -232,7 +277,7 @@ These are exploratory map-based estimates, not design-based FIA area estimates o
 % -----------------------------------------------------
 % 		Potential Ecosystem Services
 % -----------------------------------------------------
-\subsection{Forest Ecosystems Assessed}
+\section{Forest Ecosystems Assessed}
 
 - Board overview of ecosystem services 
 - Specific ecosystem services evaluated 
@@ -240,7 +285,7 @@ These are exploratory map-based estimates, not design-based FIA area estimates o
 - This is not a strict accounting approach, but will attempt to be congruent with SEEA-EA accounting framework.
 
 
-\subsection{List of Potential Ecosystem Services attributable to Forests}
+\subsection{Potential Ecosystem Services attributable to Forests}
 
 \begin{landscape}
 \begingroup
@@ -303,11 +348,177 @@ Scientific research & Long-term research sites and experimental forests & Low & 
 \end{landscape}
 \normalsize
 
+% -----------------------------------------------------
+% 		Estimated Ecosystem Service Values
+% -----------------------------------------------------
+\section{Estimated Ecosystem Service Values}
+
+
+% -----------------------------------------------------
+% 		FEMA Values
+% -----------------------------------------------------
+\subsection{FEMA Implied Values}
+
+\paragraph{Data.}
+As a benchmark against the service-by-service estimates above, this section applies per-acre ecosystem-service values from FEMA's 2022 benefit--cost analysis update (\href{https://www.fema.gov/sites/default/files/documents/fema_ecosystem-service-value-updates_2022.pdf}{FEMA 2022}, Table~5, page~20) to the 300-metre FIA/ESA forest layers for 2005--2025. FEMA's reported \emph{Forest} and \emph{Riparian} components sum to \$12,590 and \$37,200 per acre per year, respectively, in 2021 USD. These sums differ by \$1 from FEMA's published totals of \$12,589 and \$37,199 because the components are rounded.
+
+\paragraph{Valuation Approach.}
+Riparian forest is approximated using a 50-metre buffer around selected Minnesota DNR hydrography: natural streams (perennial, intermittent, and unknown), river centerlines, lakes, ponds, reservoirs, river polygons, wetlands, inundation areas, and intermittent-water polygons. Ditches and artificial lake and wetland connectors are excluded. Water polygon interiors are excluded from the buffered area, and overlapping buffers are counted only once. The buffers are sampled on a 30-metre grid to estimate their fraction of each 300-metre forest cell. Since sub-cell forest cover is unavailable in the forest layer, forest is assumed uniformly distributed within each cell. The same DNR hydrography snapshot is used for every target year; this does not reconstruct historical water features.
+
+The Riparian bundle \emph{replaces} the Forest bundle within the buffer. With $A_t^R$ and $A_t^N$ the estimated riparian and remaining forest acres,
+\[
+V_t^{\mathrm{FEMA}} = A_t^N \times \$12{,}590 + A_t^R \times \$37{,}200
+\quad [\$/\mathrm{year}].
+\]
+The value raster (\path{data/GEP/gep-fema-implied-riparian-<year>.tif}) records the area-weighted average of the two bundles in each forest cell. Unreported FEMA service values are omitted from the respective bundle, not evidence that the services are absent; for example, no Riparian existence value is reported. The estimates are national benefit transfers without Minnesota-specific calibration, a marginal-change interpretation, or ownership attribution. They overlap services valued independently above, so the FEMA totals are a standalone benchmark and must \emph{not} be added to the other GEP estimates.
+
+\paragraph{Estimated Value}
+Table~\ref{tab:fema-implied} applies both FEMA columns to Minnesota's 2025 forest extent of 14.81 million acres (666,151 pixels on the ESA 2022 mask). An estimated 1.24 million acres (8.4\%) are riparian under the buffer and uniform-within-cell assumptions, leaving 13.57 million nonriparian acres. The combined implied value is \textbf{\$217.1 billion/year} (2021 USD): \$46.2 billion from the riparian bundle and \$170.9 billion from the remaining forest bundle. This is \$30.6 billion higher than applying the Forest bundle to all mapped forest acres, reflecting the difference between the two FEMA bundles, not an independently measured change in ecosystem services.
+
+\begin{table}[htbp]
+\centering
+\caption{FEMA forest and riparian ecosystem-service values applied to Minnesota forest acreage.}
+\label{tab:fema-implied}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ecosystem service & Forest & Riparian & Combined 2025 \\
+ & \multicolumn{2}{c}{(2021 \$/acre/year)} & (million \$/year) \\
+\midrule
+Aesthetic Value & 1,477 & 767 & 21,000 \\
+Air Quality & 711 & 254 & 9,966 \\
+Biological Control & -- & 199 & 247 \\
+Climate Regulation & 199 & 96 & 2,820 \\
+Erosion Control & 1,672 & 13,823 & 39,856 \\
+Existence Value & 7,531 & -- & 102,221 \\
+Flood and Storm Hazard Reduction & 368 & 6,052 & 12,509 \\
+Food Provisioning & -- & 736 & 914 \\
+Habitat & -- & 2,547 & 3,162 \\
+Pollination & -- & -- & -- \\
+Recreation/Tourism & 94 & 6,215 & 8,992 \\
+Research and Education & -- & -- & -- \\
+Water Filtration & 435 & 6,239 & 13,650 \\
+Water Supply & 103 & 272 & 1,736 \\
+\midrule
+Total & 12,590 & 37,200 & 217,073 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.95\linewidth}
+\footnotesize Source: \path{outputs/tables/fema-implied-riparian-service-values.csv}; per-acre values from FEMA (2022), Table~5. Dashes denote unreported values, excluded from the sums; they do not imply the service is absent. Combined values use each rate only on its respective estimated forest acreage. Totals sum unrounded estimates, so rounding can affect the displayed sum. The estimates are not additive with the service-specific GEP estimates above.
+\end{minipage}
+\end{table}
+
+Figure~\ref{fig:fema-implied-map} maps the implied 2025 GEP layer. Differences in forest-cell value density reflect the estimated fraction near selected water features, not measured variation in forest condition or service delivery.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../outputs/maps/fema-implied-riparian-value-2025.pdf}
+\caption{FEMA implied forest ecosystem-service value in 2025, using the ESA 2022 forest mask. Forest cells contain the area-weighted average of the Forest and Riparian bundles according to their estimated 50-metre buffer fractions. Gray denotes areas outside the mapped forest mask. The layer is a national benefit transfer and is not additive with the other GEP layers.}
+\label{fig:fema-implied-map}
+\end{figure}
+
+Figure~\ref{fig:fema-implied-series} traces the implied value over the five composites. The total rises from \$213.6 billion/year in 2005 to \$218.1 billion/year in 2010 ($+2.1\%$) and eases to \$217.1 billion/year by 2025 ($+1.6\%$ relative to 2005). With fixed rates and hydrography, the changes reflect the extent and location of forest on the masks, not historical changes in hydrography, prices, or forest quality. DNR notes that the accuracy and completeness of stream types and watercourse linework relative to current conditions are unknown; results also depend on mapped water features and the chosen buffer width.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../outputs/figures/fema-implied-riparian-time-series.pdf}
+\caption{FEMA implied forest ecosystem-service value, 2005--2025. Panel A shows total and estimated riparian forest area; Panel B applies the Forest and Riparian bundles to mutually exclusive areas, with percent changes relative to 2005. A single hydrography snapshot and fixed 2021-dollar rates are used throughout.}
+\label{fig:fema-implied-series}
+\end{figure}
+
+% -----------------------------------------------------
+% 		ESVD Values
+% -----------------------------------------------------
+\subsection{ESVD Implied Values}
+
+\paragraph{Data.}
+As a second, highly exploratory benchmark, the \href{https://www.esvd.net/}{Ecosystem Services Valuation Database} (ESVD), version SEP2026V1.0, provides standardized observations in 2020 international dollars per hectare per year (Int\$2020/ha/year). International dollars are purchasing-power-parity-adjusted units, not nominal US dollars; these results are not directly comparable to FEMA's 2021 USD values. The database citation is Brander, de Groot, Guisado Go\~ni, van 't Hoff, Sch\"agner, Horsten, Ballell Carl, Solomonides, McVittie, Eppink, Sposato, Do, Ghermandi, and Sinclair (2026), \emph{Ecosystem Services Valuation Database}, Foundation for Sustainable Development and Brander Environmental Economics.
+
+The forest export is restricted to observations with one service and only forest biomes, including observations covering multiple forest biomes. We retain records with a standardized value and \texttt{Value\_Change} marked \texttt{Total}, exclude records with \texttt{Incl\_Excl} equal to 0, and remove identical duplicate records by value identifier. Bundled services and mixed forest--nonforest biome records are excluded rather than attributing their full values to each component. For genetic resources, biological control, maintenance of life cycles, inspiration, and spiritual experience, no qualifying forest values are present; selected single-service, single-biome observations from the all-ecoregions export supplement these categories. The selection yields 619 forest and 120 all-biome observations across 21 services. Aesthetic information and ornamental resources lack qualifying forest values and are not supplemented; their omission is not evidence that these services are absent. The selected records are listed in \path{outputs/tables/evsd-implied-selected-records.csv}.
+
+\paragraph{Valuation Approach.}
+For each service $s$, the unweighted arithmetic mean $\overline{p}_s$ is calculated across selected observations, not across equally weighted studies. The illustrative rate and statewide total are
+\[
+p^{\mathrm{ESVD}}=\sum_s \overline{p}_s,\qquad
+V_t^{\mathrm{ESVD}}=A_t^F p^{\mathrm{ESVD}}
+\quad [\mathrm{Int\$2020/year}],
+\]
+where $A_t^F$ is the mapped forest area in hectares. The same rate is applied uniformly to every forest pixel and every year. There is no separate riparian rate, adjustment for forest condition, Minnesota-specific calibration, or family-forest attribution. The database's \href{https://www.esvd.info/ourdatabase}{guidance} cautions against applying general summary statistics as value transfers. Moreover, service categories and valuation methods may overlap even after excluding explicitly bundled records. The sum is therefore a sensitivity-prone illustrative calculation, not a validated total GEP estimate; it must not be added to FEMA or other service-specific estimates.
+
+\paragraph{Estimated Value.}
+The selected service means sum to \textbf{Int\$94,812/ha/year}, yielding approximately \textbf{Int\$568.4 billion/year} on the 2025 forest mask (5.995 million hectares). This number is particularly sensitive to extreme observations: the mean existence/bequest value of Int\$52,109 per hectare per year comes from only four observations, one of which is Int\$208,204/ha/year. The all-biome inspiration mean is Int\$14,509/ha/year, compared with a median of only Int\$0.093/ha/year. The arithmetic mean weights multiple observations from the same study separately, and the fallback values may not represent forest services in Minnesota.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected ESVD service-level means and illustrative 2025 forest-area contributions.}
+\label{tab:esvd-implied}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Service & Observations & Mean & 2025 contribution \\
+ & & (Int\$2020/ha/year) & (million Int\$2020/year) \\
+\midrule
+Food & 22 & 397 & 2,383 \\
+Water & 30 & 580 & 3,475 \\
+Raw materials & 24 & 3,387 & 20,307 \\
+Genetic resources$^*$ & 12 & 358 & 2,146 \\
+Medicinal resources & 1 & 1,153 & 6,915 \\
+Air quality regulation & 315 & 1,263 & 7,570 \\
+Climate regulation & 38 & 4,738 & 28,406 \\
+Moderation of extreme events & 6 & 208 & 1,247 \\
+Regulation of water flows & 8 & 3,684 & 22,088 \\
+Waste treatment & 7 & 176 & 1,054 \\
+Erosion prevention & 17 & 3,986 & 23,898 \\
+Maintenance of soil fertility & 17 & 83 & 495 \\
+Pollination & 9 & 540 & 3,240 \\
+Biological control$^*$ & 27 & 1,290 & 7,737 \\
+Maintenance of life cycles$^*$ & 50 & 5,290 & 31,714 \\
+Maintenance of genetic diversity & 1 & 498 & 2,989 \\
+Recreation and tourism & 119 & 450 & 2,698 \\
+Inspiration for culture, art and design$^*$ & 29 & 14,509 & 86,985 \\
+Spiritual experience$^*$ & 2 & 67 & 404 \\
+Information for cognitive development & 1 & 45 & 272 \\
+Existence, bequest values & 4 & 52,109 & 312,410 \\
+\midrule
+Illustrative sum & 739 & 94,812 & 568,433 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.95\linewidth}
+\footnotesize Source: \path{outputs/tables/evsd-implied-service-values.csv}. Asterisks mark all-biome fallbacks; all other rows use forest-biome observations. Means and contributions are rounded independently. Service contributions are not proven independent and the displayed sum should not be interpreted as measured Minnesota welfare or added to the FEMA estimate.
+\end{minipage}
+\end{table}
+
+Figure~\ref{fig:esvd-boxplots} shows the variation underlying the arithmetic means, including the extreme values that drive the benchmark. Figure~\ref{fig:esvd-map} shows only the distribution of mapped forest area: every eligible cell has the same value density. Figure~\ref{fig:esvd-series} varies from Int\$558.9 billion/year in 2005 to Int\$568.4 billion/year in 2025 ($+1.7\%$); because rates are fixed, this change reflects the mapped forest area rather than a measured change in ecosystem services.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../outputs/figures/evsd-implied-service-boxplots.pdf}
+\caption{Selected ESVD standardized values by service. Boxes, whiskers, and outliers are computed on the $\log_{10}(1+x)$ scale so zero values remain visible. Red diamonds are arithmetic means on the original scale; asterisks identify all-biome fallbacks. The distributions summarize observations, not independent studies or uncertainty intervals.}
+\label{fig:esvd-boxplots}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../outputs/maps/evsd-implied-value-2025.pdf}
+\caption{Illustrative ESVD implied value on the ESA 2022 forest mask. All forest cells use the same global rate; gray is outside the mapped forest mask. The map does not measure local variation in service production.}
+\label{fig:esvd-map}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../outputs/figures/evsd-implied-time-series.pdf}
+\caption{Illustrative ESVD implied value over the five forest composites. Fixed Int\$2020 rates mean that differences between years reflect mapped forest area alone.}
+\label{fig:esvd-series}
+\end{figure}
 
 % -----------------------------------------------------
 % 		Timber Provisions
 % -----------------------------------------------------
-\subsubsection{Ecosystem 1: Timber Provision}
+\subsection{Timber Provision}
 
 
 \paragraph{Data and valuation approach.}
@@ -405,7 +616,7 @@ The statewide mapped total is the sum of kriged per-hectare rates multiplied by 
 % -----------------------------------------------------
 % 		Carbon Sequestration	
 % -----------------------------------------------------
-\subsubsection{Ecosystem 2: Carbon Sequestration}
+\subsection{Carbon Sequestration}
 
 
 \paragraph{Data.}
@@ -521,7 +732,7 @@ Figure~\ref{fig:carbon-sequestration-series} distinguishes the quantity trajecto
 % -----------------------------------------------------
 % 		Carbon Storage
 % -----------------------------------------------------
-\subsubsection{Ecosystem 3: Carbon Storage}
+\subsection{Carbon Storage}
 
 
 \paragraph{Data.}
@@ -617,7 +828,7 @@ Figure~\ref{fig:carbon-storage-series} separates the quantity and valuation traj
 % -----------------------------------------------------
 % 		Habitat Support
 % -----------------------------------------------------
-\subsubsection{Ecosystem 4: Habitat Support for Biodiversity}
+\subsection{Habitat Support for Biodiversity}
 
 
 \paragraph{Data.}
@@ -717,7 +928,7 @@ Figure~\ref{fig:biodiversity-series} separates the diversity trajectory from the
 % -----------------------------------------------------
 % 		Air Quality Regulation
 % -----------------------------------------------------
-\subsubsection{Ecosystem 9: Air Quality Purification (Regulation)}
+\subsection{Air Quality Purification}
 
 \paragraph{Data.}
 Use the Minnesota FIA forest raster as the spatial base, with FIA species and stand attributes that inform leaf area and pollutant removal. Couple it with canopy or i-Tree pollutant-removal estimates for PM$_{2.5}$, ozone, NO$_2$, and SO$_2$, ambient pollution and meteorology, exposed-population data, and pollutant-specific marginal health-damage estimates (for example, from EPA BenMAP). Estimate $\lambda_{ip}$, the share of avoided damages attributable to forest removal, accounting for where and when removal changes human exposure.
@@ -746,7 +957,7 @@ using consistent units and avoiding counting the same exposure benefit under mul
 % -----------------------------------------------------
 % 		Water Quality Regulation
 % -----------------------------------------------------
-\subsubsection{Ecosystem 10: Water Quality Regulation from Riparian Buffers}
+\subsection{Water Quality Regulation from Riparian Buffers}
 
 \paragraph{Data.}
 Use the Minnesota FIA forest raster to identify forest cover, species composition, and stand attributes, and combine it with a complete land-use/land-cover raster so InVEST Nutrient Delivery Ratio (NDR) can represent both forest and nonforest sources. Required inputs include a stream network and watershed boundaries, a hydrologically conditioned DEM, a runoff proxy, and an NDR biophysical table with nitrogen and phosphorus loads and retention efficiencies by land-cover class. Delineate riparian buffers using a stated stream-distance/width rule and identify family-forest ownership within them. Run NDR for the observed land cover and a counterfactual in which the targeted riparian forest buffers are replaced by the specified nonforest cover; keep all other inputs and model parameters fixed.
@@ -777,171 +988,11 @@ Use non-nested watershed outlets or otherwise prevent double counting loads, and
 \paragraph{Estimated Value}
 
 
-% -----------------------------------------------------
-% 		FEMA Values
-% -----------------------------------------------------
-\subsubsection{FEMA Implied Values}
-
-\paragraph{Data.}
-As a benchmark against the service-by-service estimates above, this section applies per-acre ecosystem-service values from FEMA's 2022 benefit--cost analysis update (\href{https://www.fema.gov/sites/default/files/documents/fema_ecosystem-service-value-updates_2022.pdf}{FEMA 2022}, Table~5, page~20) to the 300-metre FIA/ESA forest layers for 2005--2025. FEMA's reported \emph{Forest} and \emph{Riparian} components sum to \$12,590 and \$37,200 per acre per year, respectively, in 2021 USD. These sums differ by \$1 from FEMA's published totals of \$12,589 and \$37,199 because the components are rounded.
-
-\paragraph{Valuation Approach.}
-Riparian forest is approximated using a 50-metre buffer around selected Minnesota DNR hydrography: natural streams (perennial, intermittent, and unknown), river centerlines, lakes, ponds, reservoirs, river polygons, wetlands, inundation areas, and intermittent-water polygons. Ditches and artificial lake and wetland connectors are excluded. Water polygon interiors are excluded from the buffered area, and overlapping buffers are counted only once. The buffers are sampled on a 30-metre grid to estimate their fraction of each 300-metre forest cell. Since sub-cell forest cover is unavailable in the forest layer, forest is assumed uniformly distributed within each cell. The same DNR hydrography snapshot is used for every target year; this does not reconstruct historical water features.
-
-The Riparian bundle \emph{replaces} the Forest bundle within the buffer. With $A_t^R$ and $A_t^N$ the estimated riparian and remaining forest acres,
-\[
-V_t^{\mathrm{FEMA}} = A_t^N \times \$12{,}590 + A_t^R \times \$37{,}200
-\quad [\$/\mathrm{year}].
-\]
-The value raster (\path{data/GEP/gep-fema-implied-riparian-<year>.tif}) records the area-weighted average of the two bundles in each forest cell. Unreported FEMA service values are omitted from the respective bundle, not evidence that the services are absent; for example, no Riparian existence value is reported. The estimates are national benefit transfers without Minnesota-specific calibration, a marginal-change interpretation, or ownership attribution. They overlap services valued independently above, so the FEMA totals are a standalone benchmark and must \emph{not} be added to the other GEP estimates.
-
-\paragraph{Estimated Value}
-Table~\ref{tab:fema-implied} applies both FEMA columns to Minnesota's 2025 forest extent of 14.81 million acres (666,151 pixels on the ESA 2022 mask). An estimated 1.24 million acres (8.4\%) are riparian under the buffer and uniform-within-cell assumptions, leaving 13.57 million nonriparian acres. The combined implied value is \textbf{\$217.1 billion/year} (2021 USD): \$46.2 billion from the riparian bundle and \$170.9 billion from the remaining forest bundle. This is \$30.6 billion higher than applying the Forest bundle to all mapped forest acres, reflecting the difference between the two FEMA bundles, not an independently measured change in ecosystem services.
-
-\begin{table}[htbp]
-\centering
-\caption{FEMA forest and riparian ecosystem-service values applied to Minnesota forest acreage.}
-\label{tab:fema-implied}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Ecosystem service & Forest & Riparian & Combined 2025 \\
- & \multicolumn{2}{c}{(2021 \$/acre/year)} & (million \$/year) \\
-\midrule
-Aesthetic Value & 1,477 & 767 & 21,000 \\
-Air Quality & 711 & 254 & 9,966 \\
-Biological Control & -- & 199 & 247 \\
-Climate Regulation & 199 & 96 & 2,820 \\
-Erosion Control & 1,672 & 13,823 & 39,856 \\
-Existence Value & 7,531 & -- & 102,221 \\
-Flood and Storm Hazard Reduction & 368 & 6,052 & 12,509 \\
-Food Provisioning & -- & 736 & 914 \\
-Habitat & -- & 2,547 & 3,162 \\
-Pollination & -- & -- & -- \\
-Recreation/Tourism & 94 & 6,215 & 8,992 \\
-Research and Education & -- & -- & -- \\
-Water Filtration & 435 & 6,239 & 13,650 \\
-Water Supply & 103 & 272 & 1,736 \\
-\midrule
-Total & 12,590 & 37,200 & 217,073 \\
-\bottomrule
-\end{tabular}
-
-\smallskip
-\begin{minipage}{0.95\linewidth}
-\footnotesize Source: \path{outputs/tables/fema-implied-riparian-service-values.csv}; per-acre values from FEMA (2022), Table~5. Dashes denote unreported values, excluded from the sums; they do not imply the service is absent. Combined values use each rate only on its respective estimated forest acreage. Totals sum unrounded estimates, so rounding can affect the displayed sum. The estimates are not additive with the service-specific GEP estimates above.
-\end{minipage}
-\end{table}
-
-Figure~\ref{fig:fema-implied-map} maps the implied 2025 GEP layer. Differences in forest-cell value density reflect the estimated fraction near selected water features, not measured variation in forest condition or service delivery.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.78\textwidth]{../outputs/maps/fema-implied-riparian-value-2025.pdf}
-\caption{FEMA implied forest ecosystem-service value in 2025, using the ESA 2022 forest mask. Forest cells contain the area-weighted average of the Forest and Riparian bundles according to their estimated 50-metre buffer fractions. Gray denotes areas outside the mapped forest mask. The layer is a national benefit transfer and is not additive with the other GEP layers.}
-\label{fig:fema-implied-map}
-\end{figure}
-
-Figure~\ref{fig:fema-implied-series} traces the implied value over the five composites. The total rises from \$213.6 billion/year in 2005 to \$218.1 billion/year in 2010 ($+2.1\%$) and eases to \$217.1 billion/year by 2025 ($+1.6\%$ relative to 2005). With fixed rates and hydrography, the changes reflect the extent and location of forest on the masks, not historical changes in hydrography, prices, or forest quality. DNR notes that the accuracy and completeness of stream types and watercourse linework relative to current conditions are unknown; results also depend on mapped water features and the chosen buffer width.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{../outputs/figures/fema-implied-riparian-time-series.pdf}
-\caption{FEMA implied forest ecosystem-service value, 2005--2025. Panel A shows total and estimated riparian forest area; Panel B applies the Forest and Riparian bundles to mutually exclusive areas, with percent changes relative to 2005. A single hydrography snapshot and fixed 2021-dollar rates are used throughout.}
-\label{fig:fema-implied-series}
-\end{figure}
-
-% -----------------------------------------------------
-% 		ESVD Values
-% -----------------------------------------------------
-\subsubsection{ESVD Implied Values}
-
-\paragraph{Data.}
-As a second, highly exploratory benchmark, the \href{https://www.esvd.net/}{Ecosystem Services Valuation Database} (ESVD), version SEP2026V1.0, provides standardized observations in 2020 international dollars per hectare per year (Int\$2020/ha/year). International dollars are purchasing-power-parity-adjusted units, not nominal US dollars; these results are not directly comparable to FEMA's 2021 USD values. The database citation is Brander, de Groot, Guisado Go\~ni, van 't Hoff, Sch\"agner, Horsten, Ballell Carl, Solomonides, McVittie, Eppink, Sposato, Do, Ghermandi, and Sinclair (2026), \emph{Ecosystem Services Valuation Database}, Foundation for Sustainable Development and Brander Environmental Economics.
-
-The forest export is restricted to observations with one service and only forest biomes, including observations covering multiple forest biomes. We retain records with a standardized value and \texttt{Value\_Change} marked \texttt{Total}, exclude records with \texttt{Incl\_Excl} equal to 0, and remove identical duplicate records by value identifier. Bundled services and mixed forest--nonforest biome records are excluded rather than attributing their full values to each component. For genetic resources, biological control, maintenance of life cycles, inspiration, and spiritual experience, no qualifying forest values are present; selected single-service, single-biome observations from the all-ecoregions export supplement these categories. The selection yields 619 forest and 120 all-biome observations across 21 services. Aesthetic information and ornamental resources lack qualifying forest values and are not supplemented; their omission is not evidence that these services are absent. The selected records are listed in \path{outputs/tables/evsd-implied-selected-records.csv}.
-
-\paragraph{Valuation Approach.}
-For each service $s$, the unweighted arithmetic mean $\overline{p}_s$ is calculated across selected observations, not across equally weighted studies. The illustrative rate and statewide total are
-\[
-p^{\mathrm{ESVD}}=\sum_s \overline{p}_s,\qquad
-V_t^{\mathrm{ESVD}}=A_t^F p^{\mathrm{ESVD}}
-\quad [\mathrm{Int\$2020/year}],
-\]
-where $A_t^F$ is the mapped forest area in hectares. The same rate is applied uniformly to every forest pixel and every year. There is no separate riparian rate, adjustment for forest condition, Minnesota-specific calibration, or family-forest attribution. The database's \href{https://www.esvd.info/ourdatabase}{guidance} cautions against applying general summary statistics as value transfers. Moreover, service categories and valuation methods may overlap even after excluding explicitly bundled records. The sum is therefore a sensitivity-prone illustrative calculation, not a validated total GEP estimate; it must not be added to FEMA or other service-specific estimates.
-
-\paragraph{Estimated Value.}
-The selected service means sum to \textbf{Int\$94,812/ha/year}, yielding approximately \textbf{Int\$568.4 billion/year} on the 2025 forest mask (5.995 million hectares). This number is particularly sensitive to extreme observations: the mean existence/bequest value of Int\$52,109 per hectare per year comes from only four observations, one of which is Int\$208,204/ha/year. The all-biome inspiration mean is Int\$14,509/ha/year, compared with a median of only Int\$0.093/ha/year. The arithmetic mean weights multiple observations from the same study separately, and the fallback values may not represent forest services in Minnesota.
-
-\begin{table}[htbp]
-\centering
-\caption{Selected ESVD service-level means and illustrative 2025 forest-area contributions.}
-\label{tab:esvd-implied}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Service & Observations & Mean & 2025 contribution \\
- & & (Int\$2020/ha/year) & (million Int\$2020/year) \\
-\midrule
-Food & 22 & 397 & 2,383 \\
-Water & 30 & 580 & 3,475 \\
-Raw materials & 24 & 3,387 & 20,307 \\
-Genetic resources$^*$ & 12 & 358 & 2,146 \\
-Medicinal resources & 1 & 1,153 & 6,915 \\
-Air quality regulation & 315 & 1,263 & 7,570 \\
-Climate regulation & 38 & 4,738 & 28,406 \\
-Moderation of extreme events & 6 & 208 & 1,247 \\
-Regulation of water flows & 8 & 3,684 & 22,088 \\
-Waste treatment & 7 & 176 & 1,054 \\
-Erosion prevention & 17 & 3,986 & 23,898 \\
-Maintenance of soil fertility & 17 & 83 & 495 \\
-Pollination & 9 & 540 & 3,240 \\
-Biological control$^*$ & 27 & 1,290 & 7,737 \\
-Maintenance of life cycles$^*$ & 50 & 5,290 & 31,714 \\
-Maintenance of genetic diversity & 1 & 498 & 2,989 \\
-Recreation and tourism & 119 & 450 & 2,698 \\
-Inspiration for culture, art and design$^*$ & 29 & 14,509 & 86,985 \\
-Spiritual experience$^*$ & 2 & 67 & 404 \\
-Information for cognitive development & 1 & 45 & 272 \\
-Existence, bequest values & 4 & 52,109 & 312,410 \\
-\midrule
-Illustrative sum & 739 & 94,812 & 568,433 \\
-\bottomrule
-\end{tabular}
-
-\smallskip
-\begin{minipage}{0.95\linewidth}
-\footnotesize Source: \path{outputs/tables/evsd-implied-service-values.csv}. Asterisks mark all-biome fallbacks; all other rows use forest-biome observations. Means and contributions are rounded independently. Service contributions are not proven independent and the displayed sum should not be interpreted as measured Minnesota welfare or added to the FEMA estimate.
-\end{minipage}
-\end{table}
-
-Figure~\ref{fig:esvd-boxplots} shows the variation underlying the arithmetic means, including the extreme values that drive the benchmark. Figure~\ref{fig:esvd-map} shows only the distribution of mapped forest area: every eligible cell has the same value density. Figure~\ref{fig:esvd-series} varies from Int\$558.9 billion/year in 2005 to Int\$568.4 billion/year in 2025 ($+1.7\%$); because rates are fixed, this change reflects the mapped forest area rather than a measured change in ecosystem services.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{../outputs/figures/evsd-implied-service-boxplots.pdf}
-\caption{Selected ESVD standardized values by service. Boxes, whiskers, and outliers are computed on the $\log_{10}(1+x)$ scale so zero values remain visible. Red diamonds are arithmetic means on the original scale; asterisks identify all-biome fallbacks. The distributions summarize observations, not independent studies or uncertainty intervals.}
-\label{fig:esvd-boxplots}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.78\textwidth]{../outputs/maps/evsd-implied-value-2025.pdf}
-\caption{Illustrative ESVD implied value on the ESA 2022 forest mask. All forest cells use the same global rate; gray is outside the mapped forest mask. The map does not measure local variation in service production.}
-\label{fig:esvd-map}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{../outputs/figures/evsd-implied-time-series.pdf}
-\caption{Illustrative ESVD implied value over the five forest composites. Fixed Int\$2020 rates mean that differences between years reflect mapped forest area alone.}
-\label{fig:esvd-series}
-\end{figure}
 
 % -----------------------------------------------------
 % 		Recreation: Hunting
 % -----------------------------------------------------
-% \subsubsection{Ecosystem 5: Recreation---Hunting}
+% \subsection{Ecosystem 5: Recreation---Hunting}
 
 % \paragraph{Data.}
 % Use the Minnesota FIA forest raster as the spatial base and summarize forest cover, composition, and structure around hunting destinations or within game-species ranges. Required additional data include hunter-days or trips by location and game species, license and participation survey data, and relevant game abundance or harvest estimates. Obtain consumer-surplus estimates per hunter-day or trip from Minnesota-specific or comparable travel-cost or stated-preference studies. Estimate $\lambda_j$, the share of hunting value attributable to forest habitat and setting rather than game abundance, access, regulations, equipment, or other trip features.
@@ -971,7 +1022,7 @@ Figure~\ref{fig:esvd-boxplots} shows the variation underlying the arithmetic mea
 % % -----------------------------------------------------
 % % 		Recreation: Fishing
 % % -----------------------------------------------------
-% \subsubsection{Ecosystem 6: Recreation---Fishing}
+% \subsection{Ecosystem 6: Recreation---Fishing}
 
 % \paragraph{Data.}
 % Use the Minnesota FIA forest raster to measure forest cover and composition within lake and river watersheds and near fishing access points. Combine it with angler-days or trips by waterbody, creel or participation surveys, fishery characteristics, and water-quality data. Obtain consumer surplus per angler-day or trip from a travel-cost demand model or a suitable Minnesota study. Estimate $\lambda_j$, the portion of fishing value attributable to forest-related watershed conditions (such as shade, runoff, and water quality), rather than stocking, access, regulations, or other factors.
@@ -1001,7 +1052,7 @@ Figure~\ref{fig:esvd-boxplots} shows the variation underlying the arithmetic mea
 % -----------------------------------------------------
 % 		Recreation: Nature Recreation
 % -----------------------------------------------------
-% \subsubsection{Ecosystem 7: Recreation---Nature Recreation}
+% \subsection{Ecosystem 7: Recreation---Nature Recreation}
 
 % \paragraph{Data.}
 % Use the Minnesota FIA forest raster to characterize forest cover and attributes at forested public lands, trails, and other day-use destinations. Required visitation data include annual visits or user-days by destination, from trail counters, permits, or visitor surveys. Obtain travel costs and visitation choices (including round-trip distance, vehicle cost, and travel time) to estimate consumer surplus per visit using a travel-cost demand model. Estimate $\lambda_j$, the share of recreation value attributable to forest attributes, distinct from trail facilities and other amenities.
@@ -1031,7 +1082,7 @@ Figure~\ref{fig:esvd-boxplots} shows the variation underlying the arithmetic mea
 % % -----------------------------------------------------
 % % 		Recreation: Nature Tourism
 % % -----------------------------------------------------
-% \subsubsection{Ecosystem 8: Recreation---Nature Tourism}
+% \subsection{Ecosystem 8: Recreation---Nature Tourism}
 
 % \paragraph{Data.}
 % Use the Minnesota FIA forest raster to characterize forest cover and attributes at overnight and long-distance destinations. Assemble annual visitor-trips or visitor-days by destination from tourism surveys, campground reservations, lodging data, and visitor counts. Collect trip origins, transport and lodging costs, and trip purpose to estimate consumer surplus per trip from a travel-cost demand model. Estimate $\lambda_j$, the forest-attributable share of trip value, using trip-purpose or stated-preference evidence.
@@ -1062,32 +1113,79 @@ Figure~\ref{fig:esvd-boxplots} shows the variation underlying the arithmetic mea
 
 \section{What is the Value of Minnesota Family Forests?}
 
-- TBD
-- General breakdown of value by groups (which ecosystem services dominate). Comparison of monetary and non-monetary values across ecosystem services. Do market forces drive the effect? 
-	- Want a visual comparision of timber production (bar) against stacked bar of all other ecosystem services. 
-- Time trends. Is there anything to be stated about changes in forest type, ownership patterns, or ecosystem service provision over time?
-- Heterogeneity in forest types and acerage (size)
+% - General breakdown of value by groups (which ecosystem services dominate). Comparison of monetary and non-monetary values across ecosystem services. Do market forces drive the effect? 
+	% - Want a visual comparision of timber production (bar) against stacked bar of all other ecosystem services. 
+% - Time trends. Is there anything to be stated about changes in forest type, ownership patterns, or ecosystem service provision over time?
 
-\section{How Does Forest Value Change under a Warming Climate?}
+\subsection{Comparision Across Measurement}
 
-- Projections of climate change impacts on LULC
-- Implications for ecosystem service provision and forest value
-- What do we expect for transfer across ownership type (family forest to public or deforestation)?
-- What is the implication with agricultural expansion, prarie encroachment, increased global competition driving down timber demand (i.e., Eucalyptus spp.)
+- Comparing values by FEMA, EVSD, and my estimates of per hectare and annual values seperated by service and ownership group. 
 
-\section{A Market for Ecosystem Services}
+\subsection{Heterogeneity by Forest Conditions}
 
-- Discussion of designing a market for ecosystem services. 
-- The multiobjective function tradeoff of several ecosystem services (do you weight them equally)
-- The problem of additionality (not just placing it hotspots with high value)
-- What are the risks if ecosystem service is undervalued? Issues with market solution. 
+- a bivariate table with ownerships in rows and conditions in the columns. 
+
+% \subsection{Heterogeneity by Forest Characteristics}
+
+% - Heterogeneity in forest types and acerage (size)
+% - Partailization, age of forest, tree species
+
+% \section{How Does Forest Value Change under a Warming Climate?}
+
+% - Projections of climate change impacts on LULC
+% - Implications for ecosystem service provision and forest value
+% - What do we expect for transfer across ownership type (family forest to public or deforestation)?
+% - What is the implication with agricultural expansion, prarie encroachment, increased global competition driving down timber demand (i.e., Eucalyptus spp.)
+
+\section{Compensating Owners for Ecosystem Services}
+
+% - Discussion of designing a market for ecosystem services. 
+% - The multiobjective function tradeoff of several ecosystem services (do you weight them equally)
+% - The problem of additionality (not just placing it hotspots with high value)
+% - What are the risks if ecosystem service is undervalued? Issues with market solution. 
 
 
-\section{Policy Implications}
+\subsection{Keep Forests Forested "KFF"}
 
-- Given a fixed MN budget, what policies might we recommend?
-- How can policy support the sustainable management and conservation of family forests?
-- Are there trade-offs between different policy options in terms of ecosystem service provision and forest value?
+    Keep Forests Forested (“KFF”)   Base level of a condition that is simply “Forested”, including post-clearcut in which there is for a short period of time no trees.
+
+        This is a worthy objective requiring less effort/restrictions and management per acre and therefore less financial incentive and a possibly different incentive strategy vs. the next higher level
+
+        Exceptionally easy to assess, even simply with any number or combination of methods (satellite, lidar, aerial, quick on the ground, property tax assessment class [local assessor data], owner self-report)
+
+        Consider modeling agricultural land “Green Acres” program in Minnesota or similar.  Using the Sales Approach to land valuation, separating development value component and removing it for tax capacity calculation.  Benefit deferred as long as no development or subdivision.  X years recoverable if commitment is broken (in Ag it’s generally 3 years).  
+
+
+*** This may fit well with our existing project in which we’re dipping our toes in the water, assessing higher level things on a “0 or 1” basis.  0 = not forest.  1 = forest.  Sum of Ecosystem Values of 0 condition basically Zero (simplistic assumption) or some base non-forest valuation.  Sum of Ecosystem Values of Condition =1 (Forest) is would be the work that Ryan is doing now.  This informs policy makers on setting the cost of the landowner incentive relative to (not necessarily equal to in the real political world) the base public benefit.    
+
+\subsection{Ecosystem Service Market for Silvicultural Practices ("Silviculture Market")}
+
+- Vary payments from services given variation in service values. 
+- Allow for offset markets from polluting firms affecting ecosystem services (commerical timber harvest, data centers, etc.)
+
+    Higher Level Silvicultural Δ’s.  The hard work of quantifying and valuing change (Δ) in a combination of ecological/silvicultural conditions.
+
+        Hard and ground-breaking work.  Of course ecosystem valuation work like this has been done.  But prioritizing it, rationalizing it, and putting it to practical use - this is new.
+
+        The conditions to assess are derived from a selection of the Variable Forest Attributes & Conditions listed above.
+
+        Yet to be determined is if each condition is 0 or 1; or in between 0 & 1. If necessary for practicality, I think it can work to be 0 or 1.
+
+        Key: these conditions are describable in a Forest Stewardship Plan/Commitment and actually assessable.   
+
+        To comply with family forest landowners’ legal rights and to allow for landowner flexibility to fit with their goals and objectives, this would be an “a la carte” incentive system.  The incentive to the landowner would be based on the quantity and unit value of the ecosystem services provided to public as a result of each of conditions to which the landowner has committed in their registered Forest Stewardship Plan (written by a certified plan writer and registered with Minn DNR - a system that already exists)
+
+        The incentive \$\$ amounts do not necessarily = the public benefit provided by the land.  However, the quantification and valuation of the ecosystem services public benefit informs policy makers and feeds into a resulting “system”.
+
+        The existence of the present and projected future conditions may change with land use change and landowner management changes.  Solid economic calculations should determine the “\% add” for the annual incentive payment in the present year.  This can dovetail well with existing term structure, which as a combination of current 2c, SFIA, and Conservation Easement thinking - is 0, 8, 10, 50, Forever/Perpetual years.
+
+
+
+% \section{Policy Implications}
+
+% - Given a fixed MN budget, what policies might we recommend?
+% - How can policy support the sustainable management and conservation of family forests?
+% - Are there trade-offs between different policy options in terms of ecosystem service provision and forest value?
 
 
 \section{Conclusion}
@@ -1109,15 +1207,15 @@ Place detailed methods, assumptions, supporting tables, and additional figures h
 - site
 - forest
 
-\section{Unassessed Ecosystem Services}
-List and describe ecosystem services that were not assessed in this study, explaining why they were excluded and any potential implications for the overall valuation of Minnesota family forests.
-Does this lead to underestimation of the total value of Minnesota family forests?
-- What are the gaps in the literature in what methodologies can be used or what data can be used? 
-	- Limitations to measurement. 
+% \section{Unassessed Ecosystem Services}
+% List and describe ecosystem services that were not assessed in this study, explaining why they were excluded and any potential implications for the overall valuation of Minnesota family forests.
+% Does this lead to underestimation of the total value of Minnesota family forests?
+% - What are the gaps in the literature in what methodologies can be used or what data can be used? 
+% 	- Limitations to measurement. 
 
-\section{Methodological and Data Limitations}
-Here I want to document the limitations related to the methodology, data sources, assumptions, and any uncertainties that may affect the valuation of Minnesota family forests.
-Limitations in scope that can be assessed: exrapolation cannot be accurate a very fine scale. 
+% \section{Methodological and Data Limitations}
+% Here I want to document the limitations related to the methodology, data sources, assumptions, and any uncertainties that may affect the valuation of Minnesota family forests.
+% Limitations in scope that can be assessed: exrapolation cannot be accurate a very fine scale. 
 
 
 \section{Acknowledgments}
@@ -1126,9 +1224,9 @@ Limitations in scope that can be assessed: exrapolation cannot be accurate a ver
 The authors declare no conflicts of interest.
 
 \paragraph{Collaborators.}
-Support by the Minnesota Family Forest Research Center, and the University of Minnesota Regional Sustainable Development Partnership. 
+Support by the Minnesota Family Forest Research Center (MFRC), and the University of Minnesota Regional Sustainable Development Partnership (RSDP). This research was guided and directly by experts at MFRC: Linda Kingery, John Rajala, and Eric Schenck.  This research received considerable insight from Crystal Rayamajhi, David Wilson, Charlie Davis, and Amanda Hoffman. 
 
 \paragraph{Funding.}
-RSDP funding for Ryan McWay's RA appointment
+RSDP funding for Ryan McWay's RA appointment (details from Crystal/Linda).
 
 \end{document}
