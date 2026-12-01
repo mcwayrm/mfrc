@@ -1,0 +1,3 @@
+nutrient,usd_per_lb_low,usd_per_lb_high,price_year,price_source,price_basis
+nitrogen,1.24,31.80,"2014-era nominal; exact source-year unconfirmed","https://www.pca.state.mn.us/sites/default/files/wq-s1-80.pdf (Table 5-18, p. 5-44)","Annualized Mississippi Basin nonpoint BMP costs; low is saturated buffers ($1.24/lb N), high is corn/soy cover crops ($31.80/lb N); abatement-cost proxy, not a credit price."
+phosphorus,7,344,"2014-era nominal; exact source-year unconfirmed","https://www.pca.state.mn.us/sites/default/files/wq-s1-80.pdf (p. 5-41)","Municipal wastewater treatment costs; low is treatment to 1.0 mg/L effluent ($7/lb P), high is treatment to 0.1 mg/L ($344/lb P); replacement-cost proxy, not a nonpoint credit price."

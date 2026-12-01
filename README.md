@@ -39,11 +39,85 @@ To use this project, follow these steps:
     during the execution of the scripts.
 
 The pipeline runs the implemented forest-layer, ownership, carbon, timber,
-biodiversity, FEMA, and ESVD valuation and visualization tasks before rendering the
-logs. Air- and water-quality task files are planning notes and are not run.
-Install each task's required packages and provide its external input data first.
+biodiversity, FEMA, ESVD, and air-quality valuation and visualization tasks
+before rendering the logs. The water-quality estimate is a
+separate, configurable InVEST NDR workflow and is not run by the pipeline.
 Several tasks refuse to overwrite existing outputs, so a rerun stops unless those
 outputs are moved or removed deliberately; the pipeline does not delete them.
+
+## Air-quality purification estimate
+
+`scripts/task-value-air-quality.R` values PM2.5 removal by Minnesota forests
+through avoided mortality (health damage prevention). It downloads EPA AirData
+annual monitor summaries and Census county population estimates into
+`data/air-quality/`, interpolates annual-mean PM2.5 across the forest grid with
+inverse-distance weighting, and converts concentration to removal with an
+effective deposition velocity calibrated so Hennepin County reproduces the
+Minneapolis removal rate in Nowak et al. (2013). A steady-state county box
+model turns removal into a concentration reduction, the Krewski et al. (2009)
+concentration-response function with statewide crude mortality yields avoided
+deaths, and EPA's central value of a statistical life ($7.4 million in 2006
+USD, CPI-adjusted to each target year) monetizes them; county values are
+allocated back to forest pixels in proportion to removal. Quantity rasters (kg
+PM2.5 per hectare per year) are saved in `data/forest-air-quality/`, value
+rasters and the VSL price table in `data/GEP/`, and time-series, county, and
+monitor-coverage tables plus maps and figures under `outputs/`. The estimate is
+PM2.5-only, confines exposure benefits to the source county, applies adult
+concentration-response rates to all-age populations, and does not attribute
+ownership, so treat it as an exploratory avoided-mortality proxy rather than a
+calibrated benefit.
+
+## Water-quality purification estimate
+
+The water-quality workflow compares InVEST NDR nutrient exports in two matched
+scenarios: current land cover with eligible family-forest riparian buffers, and a
+counterfactual where only those buffers are converted to a specified nonforest
+cover. Annual avoided export is
+`max(0, export_without_buffers - export_with_buffers)` in kg/year. Sourced,
+nutrient-specific USD/kg cost ranges convert that load reduction to low/high
+annual values; do not apply another ownership-attribution factor because the
+counterfactual already isolates eligible family forests.
+
+The Stanford [Natural Capital Alliance Data Hub](https://data.naturalcapitalalliance.stanford.edu/)
+provides an [Annual NLCD 2024 land-cover raster](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-28012eeef74b8535c027ce5a4d50b4ee3282ae6b3ce7a26d80145043e1e661c6)
+and a [global NASADEM 30 m elevation raster](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-2b13519934614f4b36243eaeab5c712f37043413fb6fc314d588229a47808157).
+The global rasters are large; clip/reproject the relevant area rather than
+downloading them whole. The Data Hub does not provide a Minnesota runoff proxy,
+watershed polygons, calibrated NDR nutrient loading/retention parameters, or the
+matched family-forest counterfactual. Prepare and document those inputs and a
+hydrologically conditioned DEM before interpreting absolute loads or values.
+InVEST cautions that absolute estimates require model calibration and
+validation; otherwise, use relative scenario results only. See the [NDR user
+guide](https://storage.googleapis.com/releases.naturalcapitalproject.org/invest-userguide/latest/en/ndr.html).
+
+To run after preparing the local inputs:
+
+1. Copy `scripts/ndr-config.example.json` to
+   `data/water-quality/ndr-config.json` and update its paths and model parameters.
+   Paths are relative to the repository root.
+2. Review `data/GEP/water-quality-nutrient-prices.csv`. It supplies broad
+   Minnesota Nutrient Reduction Strategy cost ranges: nitrogen uses annualized
+   Mississippi Basin nonpoint BMP costs; phosphorus uses municipal wastewater
+   treatment costs. The Minnesota [Nutrient Reduction Strategy](https://www.pca.state.mn.us/sites/default/files/wq-s1-80.pdf)
+   reports bounds of $1.24-$31.80/lb N (Table 5-18) and $7-$344/lb P (p. 5-41).
+   These bounds span different practices and treatment targets; they are
+   replacement/abatement-cost proxies, not observed nutrient-credit prices. The
+   exact dollar year was not confirmed; values are left in nominal 2014-era dollars
+   without inflation adjustment. Required columns are `nutrient`,
+   `usd_per_lb_low`, `usd_per_lb_high`, `price_year`, `price_source`, and
+   `price_basis`.
+3. Install InVEST in the Python environment used by `python`, and install R
+   packages `sf` and `jsonlite`.
+4. Run `Rscript scripts/task-value-water-quality.R`. The task runs both NDR
+   scenarios and saves watershed estimates as a GeoPackage and CSV summaries
+   under `outputs/`.
+
+The runner refuses to overwrite non-empty NDR workspaces or existing estimate
+outputs. Results use watershed outlet exports (kg/year), and overlapping
+watersheds are rejected to prevent double counting. Nitrogen and phosphorus
+are reported separately; the combined low/high range adds two cost proxies
+with different bases and is illustrative, not a Minnesota-specific benefit or
+market valuation.
 
 The ESVD benchmark requires the forest and all-ecoregion CSV exports in
 `data/EVSD/`. It uses 2020 international dollars and is an illustrative,

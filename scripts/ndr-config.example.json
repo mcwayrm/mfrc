@@ -1,0 +1,27 @@
+{
+  "target_year": 2024,
+  "watershed_id_field": "ws_id",
+  "common": {
+    "biophysical_table_path": "data/water-quality/inputs/ndr-biophysical-table.csv",
+    "calc_n": true,
+    "calc_p": true,
+    "dem_path": "data/water-quality/inputs/dem-conditioned.tif",
+    "k_param": "REPLACE_WITH_CALIBRATED_K",
+    "n_workers": "-1",
+    "runoff_proxy_path": "data/water-quality/inputs/annual-runoff-proxy.tif",
+    "subsurface_critical_length_n": "REPLACE_WITH_CALIBRATED_METERS",
+    "subsurface_eff_n": "REPLACE_WITH_CALIBRATED_RATIO",
+    "threshold_flow_accumulation": "REPLACE_WITH_STREAM_CALIBRATED_THRESHOLD",
+    "watersheds_path": "data/water-quality/inputs/non-overlapping-watersheds.gpkg"
+  },
+  "scenarios": {
+    "with_family_forest_buffers": {
+      "lulc_path": "data/water-quality/inputs/lulc-with-family-forest-buffers.tif",
+      "workspace_dir": "data/water-quality/results/with-family-forest-buffers"
+    },
+    "without_family_forest_buffers": {
+      "lulc_path": "data/water-quality/inputs/lulc-without-family-forest-buffers.tif",
+      "workspace_dir": "data/water-quality/results/without-family-forest-buffers"
+    }
+  }
+}

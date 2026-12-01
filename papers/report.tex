@@ -960,28 +960,181 @@ Figure~\ref{fig:biodiversity-series} separates the diversity trajectory from the
 \subsection{Air Quality Purification}
 
 \paragraph{Data.}
-Use the Minnesota FIA forest raster as the spatial base, with FIA species and stand attributes that inform leaf area and pollutant removal. Couple it with canopy or i-Tree pollutant-removal estimates for PM$_{2.5}$, ozone, NO$_2$, and SO$_2$, ambient pollution and meteorology, exposed-population data, and pollutant-specific marginal health-damage estimates (for example, from EPA BenMAP). Estimate $\lambda_{ip}$, the share of avoided damages attributable to forest removal, accounting for where and when removal changes human exposure.
+The implemented first-pass estimate uses the Minnesota forest raster as the
+spatial base and evaluates only PM$_{2.5}$, the particulate pollutant for
+which ambient-monitor, concentration-response, and mortality-valuation inputs
+are available at the required statewide scale. Annual PM$_{2.5}$ means for
+2005, 2010, 2015, 2020, and 2025 are taken from EPA AirData annual monitor
+summaries for Minnesota. EPA parameter codes 88101 and 88502 supply the
+reported concentrations; the 88101 FRM/FEM annual mean is preferred for a
+monitor site that reports both methods. Monitor observations are
+inverse-distance weighted onto the 300-metre forest grid. Target-year county
+population estimates come from U.S.\ Census Bureau vintages, and target-year
+Minnesota all-cause mortality counts come from NCHS/Census sources.
 
 \paragraph{Valuation Approach.}
-Calculate annual pollutant removal for pixel $i$ and pollutant $p$ from canopy/i-Tree rates:
+For forest pixel $i$ in county $c$ and target year $t$, annual PM$_{2.5}$ dry
+deposition is approximated by
 \[
-Q_{ip}=A_i r_{ip},
+Q_{ict}=A_i C_{it} v^{eff}_{d,t},
 \]
-where $r_{ip}$ is tons removed per hectare per year; use atmospheric transport/exposure modeling to refine the quantity where available. Estimate marginal health damages avoided per ton using pollutant-specific concentration-response functions, exposed-population data, and health-damage values (for example, BenMAP):
+where $A_i=9$ hectares, $C_{it}$ is the interpolated ambient concentration in
+$\mathrm{\mu g/m^3}$, and $v^{eff}_d$ is an effective annual net deposition
+velocity in metres per second. The implementation calibrates
+$v^{eff}_d=0.0800$ cm/s from the Minneapolis PM$_{2.5}$ removal rate of
+0.23 g/m$^2$/year reported by Nowak et al.\ \citep{nowak2013pm25}, divided by
+the Hennepin County monitor mean in 2010 and the annual seconds conversion.
+The calibrated value is an effective county-level canopy velocity, not a
+canopy species estimate or a leaf-area model. It therefore folds canopy
+capture, wind, seasonality, precipitation, leaf-off periods, and net
+resuspension into one parameter.
+
+Within county $c$, removal is aggregated across forest pixels. The resulting
+annual removal mass $R_{ct}$ is treated as a steady-state change to a
+representative annual mixing box:
 \[
-P_{ip}=MD_{ip}\quad [\$/\mathrm{ton\ pollutant}].
+\Delta C_{ct}=
+\frac{R_{ct}/(365.25\cdot24\cdot3600)}
+{uH\sqrt{A_c^{county}}},
 \]
-Estimate the share of modeled damage reduction attributable to eligible family-forest canopy using the ownership overlay and a no-canopy counterfactual:
+where $R_{ct}$ is converted from kg/year to $\mu$g/s, $u=4.7$ m/s is a mean
+wind speed, $H=800$ m is an annual-average mixing height, and $A_c^{county}$ is
+county area. This is a deliberately simplified source-county box model rather
+than an atmospheric transport model; it does not represent downwind transport,
+secondary-particle formation, or spatially varying vertical mixing.
+
+Avoided deaths in county $c$ are estimated with
 \[
-\lambda_{ip}=\frac{\Delta D_{ip}^{\mathrm{eligible\ forest}}}{\Delta D_{ip}^{\mathrm{all\ canopy}}},
+D_{ct}^{avoided}
+=P_{ct}\,m_t
+\left[1-\exp(-\beta\Delta C_{ct})\right],
 \]
-where $\Delta D$ is avoided health damage and the denominator is positive. If $Q_{ip}$ already measures only the eligible-forest counterfactual difference, set $\lambda_{ip}=1$ to avoid applying attribution twice. Then value annual air-quality benefits as
+where $P_{ct}$ is county population, $m_t$ is Minnesota's statewide all-cause
+mortality rate, and
+$\beta=\ln(1.06)/10$ uses the Krewski et al.\ PM$_{2.5}$ all-cause mortality
+relative risk of 1.06 per 10 $\mu$g/m$^3$ \citep{krewski2009pm25}. The
+implemented concentration-response function is thus the log-linear EPA
+BenMAP-type approximation commonly used for mortality valuation.
+
+Avoided deaths are valued using EPA's central value of a statistical life,
+\$7.4 million in 2006 dollars \citep{epaVSL}. The 2006 value is CPI-U adjusted
+to each target year's nominal-dollar basis and does not apply a separate
+income-growth adjustment:
 \[
-V_{\mathrm{air}}=\sum_{i,p} Q_{ip}P_{ip}\lambda_{ip},
+V_{ct}=D_{ct}^{avoided}VSL_t.
 \]
-using consistent units and avoiding counting the same exposure benefit under multiple services.
+County value is divided by removal mass and applied back to eligible forest
+pixels in proportion to their modeled PM$_{2.5}$ removal. No ownership overlay
+or no-canopy counterfactual is available in the current implementation, so
+$\lambda_{ict}=1$ for every mapped forest pixel. Consequently, this is an
+estimate for all modeled forest in the ESA footprint, not an estimated
+family-forest-only GEP contribution.
 
 \paragraph{Estimated Value}
+
+Table~\ref{tab:air-quality-results} summarizes the five target-year composites.
+In 2025, the 26-monitor surface removes an estimated 12,455 tonnes of
+PM$_{2.5}$ across approximately 5.995 million forest hectares and reduces
+modeled mortality by approximately 5.02 deaths. Applying the CPI-adjusted
+\$11.816 million value of a statistical life gives a total of approximately
+\textbf{\$59.31 million/year}, or \$9.89 per forest hectare/year. The 2025
+composite uses the available 2022 ESA forest mask, as do the project's other
+2025 spatial layers.
+
+\begin{table}[htbp]
+\centering
+\caption{Statewide modeled forest PM$_{2.5}$ removal and avoided-mortality value.}
+\label{tab:air-quality-results}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Target & Forest area & PM$_{2.5}$ removal & Avoided & VSL &
+Mean value & Total value \\
+year & (million ha) & (thousand tonnes/year) & deaths & (million nominal \$) &
+(\$/ha/year) & (million \$/year) \\
+\midrule
+2005 & 5.895 & 10.804 & 3.672 & 7.169 & 4.47 & 26.33 \\
+2010 & 6.023 & 9.746 & 3.353 & 8.004 & 4.46 & 26.84 \\
+2015 & 6.002 & 8.731 & 3.114 & 8.700 & 4.51 & 27.09 \\
+2020 & 5.997 & 7.309 & 3.339 & 9.500 & 5.29 & 31.72 \\
+2025 & 5.995 & 12.455 & 5.020 & 11.816 & 9.89 & 59.31 \\
+\bottomrule
+\end{tabular}
+\smallskip
+\begin{minipage}{0.95\linewidth}
+\footnotesize Source: \path{outputs/tables/air-quality-time-series.csv}.
+Values are in the nominal dollar year of each target year. PM$_{2.5}$ removal
+and mortality values cover all mapped forest, not only family forest.
+Connecting lines in figures are descriptive, not observed annual time series.
+\end{minipage}
+\end{table}
+
+The 2025 spatial pattern is driven primarily by the combination of forest area,
+ambient-monitor concentration, county population, and county area. St.\ Louis
+County has the largest modeled removal and value, with approximately 2,572 tonnes/year
+of PM$_{2.5}$ removal, 1.66 avoided deaths, and \$19.62 million/year of
+avoided-mortality value. Hennepin County has more than 1.28 million residents
+but less forest removal; it contributes approximately \$6.64 million/year,
+while Ramsey and Anoka Counties contribute approximately \$2.97 million/year
+and \$3.15 million/year, respectively. These county differences should not be
+interpreted as causal local health effects or as a defensible spatial ranking:
+the box model confines concentration benefits to the county in which removal
+is estimated and does not resolve monitor-to-pixel atmospheric transport.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\textwidth]{../outputs/maps/air-quality-removal-2025.pdf}
+\hfill
+\includegraphics[width=0.49\textwidth]{../outputs/maps/air-quality-value-2025.pdf}
+\caption{Exploratory PM$_{2.5}$ air-purification quantities and avoided-mortality
+value for 2025. (A) Modeled annual PM$_{2.5}$ dry deposition in kg per forest
+hectare per year. (B) Nominal 2025 US dollars per forest hectare per year.
+The 2025 footprint uses ESA 2022 forest cover. Values apply a simplified
+county box model and are not family-forest-only estimates.}
+\label{fig:air-quality-maps}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../outputs/figures/air-quality-time-series.pdf}
+\caption{Modeled statewide PM$_{2.5}$ removal and avoided-mortality value for
+the five target-year composites. The upper panel is removal estimated from
+monitor concentrations and effective deposition; the lower panel is mortality
+value in nominal target-year US dollars. The 2025 value is unusually sensitive
+to the 2025 monitor concentrations and its higher CPI-adjusted VSL.}
+\label{fig:air-quality-series}
+\end{figure}
+
+\paragraph{Limitations.}
+The estimate is an exploratory PM$_{2.5}$-only avoided-mortality proxy. It
+omits ozone, NO$_2$, SO$_2$, PM$_{10}$, and morbidity; it also omits pollutant
+interactions and the concentration-response uncertainty of the Krewski study.
+The effective deposition velocity is calibrated from a published Minneapolis
+urban-forest rate but is applied to all Minnesota forests, without species,
+canopy density, leaf-area index, leaf phenology, or forest-stand structure.
+Monitor coverage is sparse, 88101/88502 instruments and standards are not
+always comparable, and inverse-distance weighting is not a meteorologically
+resolved exposure model. EPA monitor concentrations are annual means, so
+short-term co-location of forest removal and exposed populations is not
+represented.
+
+The county box model uses one mixing height and wind speed for every county
+and year, confines effects to the source county, and assumes that each county
+population receives the county-level concentration reduction. It does not
+separate adults from children or estimate age-specific mortality risks. The
+statewide crude all-cause mortality rate is applied to county populations of
+all ages, while the concentration-response literature focuses on adult
+mortality; this may misrepresent both baseline risk and the exposed
+population.
+
+Finally, the output has no matched no-canopy or no-forest counterfactual and
+no family-ownership layer. It therefore sets $\lambda=1$ for mapped forest
+rather than estimating the share attributable to eligible family forests.
+Population expansion weights, FIA plot representativeness, coordinate
+uncertainty, temporal compositing, land-cover mask change, and ownership
+uncertainty are not included in the valuation uncertainty. The \$59.31
+million 2025 estimate should not be added to FEMA or ESVD bundles or described
+as a validated family-forest GEP value.
 
 % -----------------------------------------------------
 % 		Water Quality Regulation
@@ -1220,6 +1373,18 @@ they remain a bundled benefit-transfer benchmark, not an independent service
 estimate. None of these rates is a net timber return or a single, harmonized
 total GEP.
 
+The PM$_{2.5}$ avoided-mortality estimate is not included in
+Table~\ref{tab:owner-value-summary} because it has not been attributed to
+eligible family forests. It covers all mapped forest on the ESA 2022
+footprint, estimates approximately \$59.31 million/year of avoided mortality
+in 2025, and sets $\lambda=1$ for every modeled forest pixel. Applying an
+ownership fraction to this statewide estimate without a no-canopy
+counterfactual or an explicit family-forest share of removal would add
+unsupported assumptions. It should therefore be reported separately and
+excluded from statewide total-GEP addition until family ownership,
+atmospheric transport, and a defensible no-canopy exposure baseline are
+included.
+
 \subsection{Heterogeneity by Forest Conditions}
 
 Condition groups are score intervals of the exploratory 2025 structural
@@ -1349,13 +1514,13 @@ categories and service-specific units for reproducibility.
 - Vary payments from services given variation in service values. 
 - Allow for offset markets from polluting firms affecting ecosystem services (commerical timber harvest, data centers, etc.)
 
-    Higher Level Silvicultural Δ’s.  The hard work of quantifying and valuing change (Δ) in a combination of ecological/silvicultural conditions.
+    Higher Level Silvicultural $\Delta$'s.  The hard work of quantifying and valuing change ($\Delta$) in a combination of ecological/silvicultural conditions.
 
         Hard and ground-breaking work.  Of course ecosystem valuation work like this has been done.  But prioritizing it, rationalizing it, and putting it to practical use - this is new.
 
-        The conditions to assess are derived from a selection of the Variable Forest Attributes & Conditions listed above.
+        The conditions to assess are derived from a selection of the Variable Forest Attributes \& Conditions listed above.
 
-        Yet to be determined is if each condition is 0 or 1; or in between 0 & 1. If necessary for practicality, I think it can work to be 0 or 1.
+        Yet to be determined is if each condition is 0 or 1; or in between 0 \& 1. If necessary for practicality, I think it can work to be 0 or 1.
 
         Key: these conditions are describable in a Forest Stewardship Plan/Commitment and actually assessable.   
 

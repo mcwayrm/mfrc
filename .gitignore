@@ -1,5 +1,8 @@
-# Ignore data folder
-/data/ 
+# Ignore data except the sourced water-quality price table
+/data/*
+!/data/GEP/
+/data/GEP/*
+!/data/GEP/water-quality-nutrient-prices.csv
 # Ignore outputs folder
 /outputs/
 # Ignore intermediate build files

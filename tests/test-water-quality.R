@@ -1,0 +1,32 @@
+argument <- grep("^--file=", commandArgs(), value = TRUE)
+if (length(argument) != 1L) stop("Run with Rscript.")
+root <- dirname(dirname(normalizePath(sub("^--file=", "", argument))))
+source(file.path(root, "scripts", "task-value-water-quality.R"))
+
+positive <- value_nutrient_reduction(
+  with_buffer = c(10, 4), without_buffer = c(15, 2),
+  price_low = 2, price_high = 4
+)
+stopifnot(
+  positive$modeled_export_reduction_kg_year[1] == 5,
+  positive$avoided_export_kg_year[1] == 5,
+  positive$annual_value_usd_low[1] == 10,
+  positive$annual_value_usd_high[1] == 20,
+  positive$modeled_export_reduction_kg_year[2] == -2,
+  positive$avoided_export_kg_year[2] == 0,
+  positive$annual_value_usd_low[2] == 0,
+  positive$annual_value_usd_high[2] == 0
+)
+
+prices <- validate_water_quality_prices(
+  file.path(root, "data", "GEP", "water-quality-nutrient-prices.csv"),
+  c("nitrogen", "phosphorus")
+)
+stopifnot(
+  all(prices$usd_per_kg_low <= prices$usd_per_kg_high),
+  length(unique(prices$price_year)) == 1L,
+  abs(prices$usd_per_kg_low[prices$nutrient == "nitrogen"] -
+        1.24 * 2.2046226218) < 1e-10
+)
+
+cat("Water-quality nutrient reduction and valuation checks passed.\n")

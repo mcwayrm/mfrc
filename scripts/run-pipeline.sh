@@ -107,8 +107,12 @@ run_step "$SCRIPT_DIR/task-value-fema-implied.R" \
 # Task: Estimate GEP benchmark from ESVD values
 run_step "$SCRIPT_DIR/task-value-EVSD-implied.R" \
     Rscript "$SCRIPT_DIR/task-value-EVSD-implied.R"
+# Task: Estimate GEP for Air-quality purification (avoided PM2.5 mortality)
+run_step "$SCRIPT_DIR/task-value-air-quality.R" \
+    Rscript "$SCRIPT_DIR/task-value-air-quality.R"
 
-# Air- and water-quality task files are planning notes, not executable scripts.
+# Water quality requires local NDR inputs and price sources, so its matched
+# scenarios are run separately when configured.
 
 # TODO: Replace the log files with the task scripts once they are created. log-questions.qmd and log-issues.qmd are placeholders.
 run_step "$LOG_DIR/log-questions.qmd" \

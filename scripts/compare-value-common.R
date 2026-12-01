@@ -21,6 +21,11 @@ value_service_specs <- function(root_dir) {
       concept = "Annual stated-preference habitat-value proxy"
     ),
     list(
+      service = "PM2.5 air purification",
+      raster = "gep-air-quality-2025.tif",
+      concept = "Annual avoided PM2.5 mortality damages (VSL)"
+    ),
+    list(
       service = "FEMA forest bundle",
       raster = "gep-fema-implied-2025.tif",
       concept = "Annual benefit-transfer bundle; not additive"
