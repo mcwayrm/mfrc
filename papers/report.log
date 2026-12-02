@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.4.5)  2 DEC 2026 08:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.4.5)  2 DEC 2026 12:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -371,159 +371,173 @@ File: ../outputs/maps/forest-ownership-2022.pdf Graphic file (type pdf)
 <use ../outputs/maps/forest-ownership-2022.pdf>
 Package pdftex.def Info: ../outputs/maps/forest-ownership-2022.pdf  used on input line 270.
 (pdftex.def)             Requested size: 422.77664pt x 369.9296pt.
- [11] [12 <../outputs/maps/forest-ownership-2022.pdf>] [13]
-<../outputs/maps/fema-implied-riparian-value-2025.pdf, id=316, 505.89pt x 505.89pt>
+ [11] [12 <../outputs/maps/forest-ownership-2022.pdf>] [13] [14] (../outputs/tables/fema-results-intervals.tex)
+<../outputs/maps/fema-implied-riparian-value-2025.pdf, id=325, 505.89pt x 505.89pt>
 File: ../outputs/maps/fema-implied-riparian-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/fema-implied-riparian-value-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/fema-implied-riparian-value-2025.pdf  used on input line 446.
+Package pdftex.def Info: ../outputs/maps/fema-implied-riparian-value-2025.pdf  used on input line 464.
 (pdftex.def)             Requested size: 366.40834pt x 366.41734pt.
- [14]
-<../outputs/figures/fema-implied-riparian-time-series.pdf, id=327, 578.16pt x 578.16pt>
+ [15] [16 <../outputs/maps/fema-implied-riparian-value-2025.pdf>]
+<../outputs/figures/fema-implied-riparian-time-series.pdf, id=349, 578.16pt x 578.16pt>
 File: ../outputs/figures/fema-implied-riparian-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/fema-implied-riparian-time-series.pdf>
-Package pdftex.def Info: ../outputs/figures/fema-implied-riparian-time-series.pdf  used on input line 455.
+Package pdftex.def Info: ../outputs/figures/fema-implied-riparian-time-series.pdf  used on input line 473.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
- [15] [16 <../outputs/maps/fema-implied-riparian-value-2025.pdf>] [17 <../outputs/figures/fema-implied-riparian-time-series.pdf>]
-<../outputs/figures/evsd-implied-service-boxplots.pdf, id=363, 867.24pt x 722.7pt>
+ [17 <../outputs/figures/fema-implied-riparian-time-series.pdf>] (../outputs/tables/esvd-results-intervals.tex)
+<../outputs/figures/evsd-implied-service-boxplots.pdf, id=367, 867.24pt x 722.7pt>
 File: ../outputs/figures/evsd-implied-service-boxplots.pdf Graphic file (type pdf)
 <use ../outputs/figures/evsd-implied-service-boxplots.pdf>
-Package pdftex.def Info: ../outputs/figures/evsd-implied-service-boxplots.pdf  used on input line 528.
+Package pdftex.def Info: ../outputs/figures/evsd-implied-service-boxplots.pdf  used on input line 550.
 (pdftex.def)             Requested size: 469.75502pt x 391.46521pt.
-<../outputs/maps/evsd-implied-value-2025.pdf, id=364, 505.89pt x 505.89pt>
+<../outputs/maps/evsd-implied-value-2025.pdf, id=368, 505.89pt x 505.89pt>
 File: ../outputs/maps/evsd-implied-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/evsd-implied-value-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/evsd-implied-value-2025.pdf  used on input line 535.
+Package pdftex.def Info: ../outputs/maps/evsd-implied-value-2025.pdf  used on input line 557.
 (pdftex.def)             Requested size: 366.40834pt x 366.41734pt.
-<../outputs/figures/evsd-implied-time-series.pdf, id=365, 578.16pt x 361.35pt>
+<../outputs/figures/evsd-implied-time-series.pdf, id=369, 578.16pt x 361.35pt>
 File: ../outputs/figures/evsd-implied-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/evsd-implied-time-series.pdf>
-Package pdftex.def Info: ../outputs/figures/evsd-implied-time-series.pdf  used on input line 542.
+Package pdftex.def Info: ../outputs/figures/evsd-implied-time-series.pdf  used on input line 564.
 (pdftex.def)             Requested size: 399.29463pt x 249.55783pt.
- [18] [19] [20 <../outputs/figures/evsd-implied-service-boxplots.pdf>] [21 <../outputs/maps/evsd-implied-value-2025.pdf>]
-<../outputs/maps/timber-value-2025.png, id=406, 2107.875pt x 2107.875pt>
+ [18] [19] [20 <../outputs/figures/evsd-implied-service-boxplots.pdf>] [21 <../outputs/maps/evsd-implied-value-2025.pdf>] [22 <../outputs/figures/evsd-implied-time-series.pdf>] (../outputs/tables/timber-results-intervals.tex)
+<../outputs/maps/timber-value-2025.png, id=422, 2107.875pt x 2107.875pt>
 File: ../outputs/maps/timber-value-2025.png Graphic file (type png)
 <use ../outputs/maps/timber-value-2025.png>
-Package pdftex.def Info: ../outputs/maps/timber-value-2025.png  used on input line 602.
+Package pdftex.def Info: ../outputs/maps/timber-value-2025.png  used on input line 632.
 (pdftex.def)             Requested size: 366.40834pt x 366.40706pt.
-<../outputs/maps/timber-cord-yield-2025.png, id=407, 2107.875pt x 2107.875pt>
+<../outputs/maps/timber-cord-yield-2025.png, id=423, 2107.875pt x 2107.875pt>
 File: ../outputs/maps/timber-cord-yield-2025.png Graphic file (type png)
 <use ../outputs/maps/timber-cord-yield-2025.png>
-Package pdftex.def Info: ../outputs/maps/timber-cord-yield-2025.png  used on input line 611.
+Package pdftex.def Info: ../outputs/maps/timber-cord-yield-2025.png  used on input line 641.
 (pdftex.def)             Requested size: 225.4804pt x 225.46642pt.
-<../outputs/maps/timber-sawtimber-yield-2025.png, id=408, 2107.875pt x 2107.875pt>
+<../outputs/maps/timber-sawtimber-yield-2025.png, id=424, 2107.875pt x 2107.875pt>
 File: ../outputs/maps/timber-sawtimber-yield-2025.png Graphic file (type png)
 <use ../outputs/maps/timber-sawtimber-yield-2025.png>
-Package pdftex.def Info: ../outputs/maps/timber-sawtimber-yield-2025.png  used on input line 615.
+Package pdftex.def Info: ../outputs/maps/timber-sawtimber-yield-2025.png  used on input line 645.
 (pdftex.def)             Requested size: 225.4804pt x 225.46642pt.
-<../outputs/maps/timber-value-percent-change-2005-2025.pdf, id=409, 505.89pt x 505.89pt>
+<../outputs/maps/timber-value-percent-change-2005-2025.pdf, id=425, 505.89pt x 505.89pt>
 File: ../outputs/maps/timber-value-percent-change-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/timber-value-percent-change-2005-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/timber-value-percent-change-2005-2025.pdf  used on input line 630.
+Package pdftex.def Info: ../outputs/maps/timber-value-percent-change-2005-2025.pdf  used on input line 660.
 (pdftex.def)             Requested size: 385.20255pt x 385.206pt.
-<../outputs/figures/timber-valuation-time-series-2005-2025.pdf, id=410, 505.89pt x 578.16pt>
-File: ../outputs/figures/timber-valuation-time-series-2005-2025.pdf Graphic file (type pdf)
-<use ../outputs/figures/timber-valuation-time-series-2005-2025.pdf>
-Package pdftex.def Info: ../outputs/figures/timber-valuation-time-series-2005-2025.pdf  used on input line 637.
-(pdftex.def)             Requested size: 366.40834pt x 418.76268pt.
- [22 <../outputs/figures/evsd-implied-time-series.pdf>] [23 <../outputs/maps/timber-value-2025.png>] [24 <../outputs/maps/timber-cord-yield-2025.png> <../outputs/maps/timber-sawtimber-yield-2025.png>] [25 <../outputs/maps/timber-value-percent-change-2005-2025.pdf>] [26 <../outputs/figures/timber-valuation-time-series-2005-2025.pdf>]
-<../outputs/maps/carbon-sequestration-value-2025.pdf, id=463, 505.89pt x 505.89pt>
+<../outputs/figures/timber-spatial-time-series.pdf, id=426, 578.16pt x 505.89pt>
+File: ../outputs/figures/timber-spatial-time-series.pdf Graphic file (type pdf)
+<use ../outputs/figures/timber-spatial-time-series.pdf>
+Package pdftex.def Info: ../outputs/figures/timber-spatial-time-series.pdf  used on input line 667.
+(pdftex.def)             Requested size: 366.40834pt x 320.60359pt.
+ [23] [24 <../outputs/maps/timber-value-2025.png>] [25 <../outputs/maps/timber-cord-yield-2025.png> <../outputs/maps/timber-sawtimber-yield-2025.png>] [26 <../outputs/maps/timber-value-percent-change-2005-2025.pdf>] [27 <../outputs/figures/timber-spatial-time-series.pdf>]
+<../outputs/maps/carbon-sequestration-value-2025.pdf, id=477, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-sequestration-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-sequestration-value-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/carbon-sequestration-value-2025.pdf  used on input line 733.
+Package pdftex.def Info: ../outputs/maps/carbon-sequestration-value-2025.pdf  used on input line 763.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf, id=464, 505.89pt x 505.89pt>
+<../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf, id=478, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf  used on input line 735.
+Package pdftex.def Info: ../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf  used on input line 765.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/figures/carbon-sequestration-time-series.pdf, id=466, 578.16pt x 578.16pt>
+<../outputs/figures/carbon-sequestration-time-series.pdf, id=480, 578.16pt x 578.16pt>
 File: ../outputs/figures/carbon-sequestration-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/carbon-sequestration-time-series.pdf>
-Package pdftex.def Info: ../outputs/figures/carbon-sequestration-time-series.pdf  used on input line 745.
+Package pdftex.def Info: ../outputs/figures/carbon-sequestration-time-series.pdf  used on input line 775.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
- [27] [28 <../outputs/maps/carbon-sequestration-value-2025.pdf> <../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf>] [29 <../outputs/figures/carbon-sequestration-time-series.pdf>]
-<../outputs/maps/carbon-stock-value-hotspots-2025.pdf, id=513, 505.89pt x 505.89pt>
+ [28] [29 <../outputs/maps/carbon-sequestration-value-2025.pdf> <../outputs/maps/carbon-sequestration-value-change-2010-2025.pdf>] [30 <../outputs/figures/carbon-sequestration-time-series.pdf>]
+<../outputs/maps/carbon-stock-value-hotspots-2025.pdf, id=526, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-stock-value-hotspots-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-stock-value-hotspots-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/carbon-stock-value-hotspots-2025.pdf  used on input line 830.
+Package pdftex.def Info: ../outputs/maps/carbon-stock-value-hotspots-2025.pdf  used on input line 860.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf, id=514, 505.89pt x 505.89pt>
+<../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf, id=527, 505.89pt x 505.89pt>
 File: ../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf  used on input line 832.
+Package pdftex.def Info: ../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf  used on input line 862.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/figures/carbon-stock-value-time-series.pdf, id=516, 578.16pt x 578.16pt>
+<../outputs/figures/carbon-stock-value-time-series.pdf, id=529, 578.16pt x 578.16pt>
 File: ../outputs/figures/carbon-stock-value-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/carbon-stock-value-time-series.pdf>
-Package pdftex.def Info: ../outputs/figures/carbon-stock-value-time-series.pdf  used on input line 841.
+Package pdftex.def Info: ../outputs/figures/carbon-stock-value-time-series.pdf  used on input line 871.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
- [30] [31 <../outputs/maps/carbon-stock-value-hotspots-2025.pdf> <../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf>] [32 <../outputs/figures/carbon-stock-value-time-series.pdf>] [33]
-<../outputs/maps/biodiversity-value-2025.pdf, id=575, 505.89pt x 505.89pt>
+ [31] [32 <../outputs/maps/carbon-stock-value-hotspots-2025.pdf> <../outputs/maps/carbon-stock-value-percent-change-2005-2025.pdf>] [33 <../outputs/figures/carbon-stock-value-time-series.pdf>]
+<../outputs/maps/biodiversity-value-2025.pdf, id=576, 505.89pt x 505.89pt>
 File: ../outputs/maps/biodiversity-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/biodiversity-value-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/biodiversity-value-2025.pdf  used on input line 940.
+Package pdftex.def Info: ../outputs/maps/biodiversity-value-2025.pdf  used on input line 970.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/maps/biodiversity-value-change-2005-2025.pdf, id=576, 505.89pt x 505.89pt>
+<../outputs/maps/biodiversity-value-change-2005-2025.pdf, id=577, 505.89pt x 505.89pt>
 File: ../outputs/maps/biodiversity-value-change-2005-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/biodiversity-value-change-2005-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/biodiversity-value-change-2005-2025.pdf  used on input line 942.
+Package pdftex.def Info: ../outputs/maps/biodiversity-value-change-2005-2025.pdf  used on input line 972.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/figures/biodiversity-time-series.pdf, id=578, 578.16pt x 578.16pt>
+<../outputs/figures/biodiversity-time-series.pdf, id=579, 578.16pt x 578.16pt>
 File: ../outputs/figures/biodiversity-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/biodiversity-time-series.pdf>
-Package pdftex.def Info: ../outputs/figures/biodiversity-time-series.pdf  used on input line 951.
+Package pdftex.def Info: ../outputs/figures/biodiversity-time-series.pdf  used on input line 981.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
- [34 <../outputs/maps/biodiversity-value-2025.pdf> <../outputs/maps/biodiversity-value-change-2005-2025.pdf>] [35 <../outputs/figures/biodiversity-time-series.pdf>] [36]
-Overfull \hbox (25.69724pt too wide) in paragraph at lines 1049--1070
+ [34] [35 <../outputs/maps/biodiversity-value-2025.pdf> <../outputs/maps/biodiversity-value-change-2005-2025.pdf>] [36 <../outputs/figures/biodiversity-time-series.pdf>] [37]
+Overfull \hbox (25.69724pt too wide) in paragraph at lines 1079--1100
  [][] 
  []
 
-<../outputs/maps/air-quality-removal-2025.pdf, id=633, 505.89pt x 505.89pt>
+<../outputs/maps/air-quality-removal-2025.pdf, id=645, 505.89pt x 505.89pt>
 File: ../outputs/maps/air-quality-removal-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/air-quality-removal-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/air-quality-removal-2025.pdf  used on input line 1086.
+Package pdftex.def Info: ../outputs/maps/air-quality-removal-2025.pdf  used on input line 1116.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/maps/air-quality-value-2025.pdf, id=634, 505.89pt x 505.89pt>
+<../outputs/maps/air-quality-value-2025.pdf, id=646, 505.89pt x 505.89pt>
 File: ../outputs/maps/air-quality-value-2025.pdf Graphic file (type pdf)
 <use ../outputs/maps/air-quality-value-2025.pdf>
-Package pdftex.def Info: ../outputs/maps/air-quality-value-2025.pdf  used on input line 1088.
+Package pdftex.def Info: ../outputs/maps/air-quality-value-2025.pdf  used on input line 1118.
 (pdftex.def)             Requested size: 230.18253pt x 230.18802pt.
-<../outputs/figures/air-quality-time-series.pdf, id=635, 578.16pt x 578.16pt>
+<../outputs/figures/air-quality-time-series.pdf, id=647, 578.16pt x 578.16pt>
 File: ../outputs/figures/air-quality-time-series.pdf Graphic file (type pdf)
 <use ../outputs/figures/air-quality-time-series.pdf>
-Package pdftex.def Info: ../outputs/figures/air-quality-time-series.pdf  used on input line 1099.
+Package pdftex.def Info: ../outputs/figures/air-quality-time-series.pdf  used on input line 1129.
 (pdftex.def)             Requested size: 399.29463pt x 399.29253pt.
 
-Overfull \hbox (3.94444pt too wide) in paragraph at lines 1130--1138
+Overfull \hbox (3.94444pt too wide) in paragraph at lines 1160--1168
 []\T1/cmr/m/n/10.95 Finally, the out-put has no matched no-canopy or no-forest coun-ter-fac-tual and no family-ownership
  []
 
-[37] [38 <../outputs/maps/air-quality-removal-2025.pdf> <../outputs/maps/air-quality-value-2025.pdf>] [39 <../outputs/figures/air-quality-time-series.pdf>]
-<../outputs/maps/water-quality-avoided-export.pdf, id=683, 722.7pt x 361.35pt>
-File: ../outputs/maps/water-quality-avoided-export.pdf Graphic file (type pdf)
-<use ../outputs/maps/water-quality-avoided-export.pdf>
-Package pdftex.def Info: ../outputs/maps/water-quality-avoided-export.pdf  used on input line 1231.
+[38] [39 <../outputs/maps/air-quality-removal-2025.pdf> <../outputs/maps/air-quality-value-2025.pdf>] [40 <../outputs/figures/air-quality-time-series.pdf>] (../outputs/tables/water-results-intervals.tex)
+<../outputs/maps/water-quality-2025-avoided-export.pdf, id=694, 722.7pt x 361.35pt>
+File: ../outputs/maps/water-quality-2025-avoided-export.pdf Graphic file (type pdf)
+<use ../outputs/maps/water-quality-2025-avoided-export.pdf>
+Package pdftex.def Info: ../outputs/maps/water-quality-2025-avoided-export.pdf  used on input line 1273.
 (pdftex.def)             Requested size: 469.75502pt x 234.88023pt.
-<../outputs/maps/water-quality-gep-value.pdf, id=684, 722.7pt x 361.35pt>
-File: ../outputs/maps/water-quality-gep-value.pdf Graphic file (type pdf)
-<use ../outputs/maps/water-quality-gep-value.pdf>
-Package pdftex.def Info: ../outputs/maps/water-quality-gep-value.pdf  used on input line 1241.
+<../outputs/maps/water-quality-2025-gep-value.pdf, id=695, 722.7pt x 361.35pt>
+File: ../outputs/maps/water-quality-2025-gep-value.pdf Graphic file (type pdf)
+<use ../outputs/maps/water-quality-2025-gep-value.pdf>
+Package pdftex.def Info: ../outputs/maps/water-quality-2025-gep-value.pdf  used on input line 1283.
 (pdftex.def)             Requested size: 469.75502pt x 234.88023pt.
- [40] [41 <../outputs/maps/water-quality-avoided-export.pdf> <../outputs/maps/water-quality-gep-value.pdf>] [42] [43
+<../outputs/figures/water-quality-time-series.pdf, id=696, 578.16pt x 505.89pt>
+File: ../outputs/figures/water-quality-time-series.pdf Graphic file (type pdf)
+<use ../outputs/figures/water-quality-time-series.pdf>
+Package pdftex.def Info: ../outputs/figures/water-quality-time-series.pdf  used on input line 1294.
+(pdftex.def)             Requested size: 399.29463pt x 349.38095pt.
+ [41] [42 <../outputs/maps/water-quality-2025-avoided-export.pdf>] [43 <../outputs/maps/water-quality-2025-gep-value.pdf>] [44 <../outputs/figures/water-quality-time-series.pdf>] [45] [46
 
 ]
-Overfull \hbox (31.19618pt too wide) in paragraph at lines 1453--1466
+Overfull \hbox (31.19618pt too wide) in paragraph at lines 1517--1530
 []\T1/cmr/m/n/10.95 The family-forest mean es-ti-mates are $61.8/ha/year for the gross tim-ber stumpage proxy, $95.0/ha/year
  []
 
 
-Overfull \hbox (105.10329pt too wide) in paragraph at lines 1564--1569
-[]\T1/cmr/m/n/10.95 The ta-bles are gen-er-ated by $\T1/cmtt/m/n/10.95 scripts / task-[]compare-[]value-[]owner . R$ \T1/cmr/m/n/10.95 and $\T1/cmtt/m/n/10.95 scripts / task-[]compare-[]value-[]condition .
+Overfull \hbox (0.41928pt too wide) in paragraph at lines 1588--1597
+\T1/cmr/m/n/10.95 rate es-ti-mates across own-er-ship and 2025 condition-index bands. The sum in-cludes tim-ber stumpage,
  []
 
-[44
+[47
 
-] [45] (./report.bbl [46]) [47] (./report.aux)
+] [48]
+<../outputs/figures/owner-condition-gep-heatmaps.pdf, id=771, 867.24pt x 650.43pt>
+File: ../outputs/figures/owner-condition-gep-heatmaps.pdf Graphic file (type pdf)
+<use ../outputs/figures/owner-condition-gep-heatmaps.pdf>
+Package pdftex.def Info: ../outputs/figures/owner-condition-gep-heatmaps.pdf  used on input line 1612.
+(pdftex.def)             Requested size: 438.44899pt x 328.83673pt.
+ [49 <../outputs/figures/owner-condition-gep-heatmaps.pdf>] [50
+
+
+] (./report.bbl) [51] [52] (./report.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -532,18 +546,18 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 97532EF4179AD637AEF837127B5C1B86;5614.
  ) 
 Here is how much of TeX's memory you used:
- 10147 strings out of 469453
- 167603 string characters out of 5466066
- 587346 words of memory out of 5000000
- 38524 multiletter control sequences out of 15000+600000
+ 10205 strings out of 469453
+ 169823 string characters out of 5466066
+ 589197 words of memory out of 5000000
+ 38557 multiletter control sequences out of 15000+600000
  645547 words of font info for 77 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 75i,12n,79p,1218b,561s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,1218b,515s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0600.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0900.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0600.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk> <c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1728.600pk><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on report.pdf (47 pages, 20364042 bytes).
+Output written on report.pdf (52 pages, 20387643 bytes).
 PDF statistics:
- 1504 PDF objects out of 1728 (max. 8388607)
- 716 compressed objects within 8 object streams
- 162 named destinations out of 1000 (max. 500000)
- 362 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1565 PDF objects out of 1728 (max. 8388607)
+ 754 compressed objects within 8 object streams
+ 174 named destinations out of 1000 (max. 500000)
+ 372 words of extra memory for PDF output out of 10000 (max. 10000000)
 

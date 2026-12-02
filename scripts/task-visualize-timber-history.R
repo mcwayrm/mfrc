@@ -154,6 +154,7 @@ historical_prices <- function(year) {
 
 target_years <- c(2005L, 2010L, 2015L, 2020L, 2025L)
 price_years <- c(2005L, 2010L, 2015L, 2020L, 2021L)
+spatial_series <- "--spatial-series" %in% commandArgs(trailingOnly = TRUE)
 fia_dir <- file.path(root_dir, "data", "FIA")
 forest_dir <- file.path(root_dir, "data", "forest-layer")
 gep_dir <- file.path(root_dir, "data", "GEP")
@@ -180,6 +181,14 @@ output_paths <- c(
   file.path(figure_dir, "timber-valuation-time-series-2005-2025.pdf"),
   file.path(table_dir, "timber-valuation-time-series-2005-2025.csv")
 )
+if (spatial_series) {
+  output_paths <- c(
+    file.path(gep_dir, paste0("gep-timber-", c(2010L, 2015L, 2020L), ".tif")),
+    file.path(gep_dir, paste0("gep-timber-", c(2010L, 2015L, 2020L), ".json")),
+    file.path(table_dir, "timber-spatial-time-series.csv"),
+    file.path(figure_dir, paste0("timber-spatial-time-series.", c("png", "pdf")))
+  )
+}
 if (any(file.exists(output_paths))) {
   stop("Refusing to overwrite timber history outputs: ",
        paste(output_paths[file.exists(output_paths)], collapse = ", "))
@@ -383,6 +392,79 @@ for (i in seq_along(target_years)) {
   message("Prepared historical timber snapshot ", year, " from ", nrow(rates), " FIA plot visits.")
 }
 series <- do.call(rbind, series)
+
+if (spatial_series) {
+  spatial <- vector("list", length(target_years))
+  for (i in seq_along(target_years)) {
+    year <- target_years[i]
+    value_path <- file.path(gep_dir, paste0("gep-timber-", year, ".tif"))
+    forest <- terra::rast(file.path(forest_dir, paste0("forest-layer-", year, ".tif")))[[1]]
+    if (!year %in% c(2005L, 2025L)) {
+      rates <- rates_by_year[[i]]
+      sites <- sf::st_as_sf(
+        rates[, .(x, y, annual_rate = mean(value_nominal_usd_ha)), by = .(x, y)],
+        coords = c("x", "y"), crs = 26915
+      )
+      fit <- fit_timber_variogram(sites)
+      cells <- which(!is.na(terra::values(forest, mat = FALSE)))
+      message("Kriging historical annual timber value for ", year, ".")
+      prediction <- krige_timber_rate(sites, forest, cells, fit$model)
+      value <- terra::rast(forest)
+      terra::values(value) <- NA_real_
+      value[cells] <- prediction$rate
+      write_verified_raster(value, value_path)
+      jsonlite::write_json(
+        list(target_year = year, measurement_window = c(year - 4L, year),
+             price_year = price_years[i], currency = "year-specific nominal USD",
+             annual_value_units = "USD per forest hectare per year",
+             kriging = "Local ordinary kriging with 32 nearest unique FIA sites; negative rates clipped to zero",
+             effective_variogram_range_m = fit$model$range[2],
+             scope = "All mapped forest ownerships; not design-based or family-forest-only",
+             source_prices = file.path(root_dir, "data", "forest-timber",
+                                       "timber-stumpage-prices-2005-2021.csv")),
+        sub("\\.tif$", ".json", value_path), auto_unbox = TRUE, pretty = TRUE
+      )
+    } else {
+      value <- terra::rast(value_path)[[1]]
+    }
+    terra::compareGeom(value, forest, stopOnError = TRUE)
+    values <- terra::values(value, mat = FALSE)
+    support <- !is.na(terra::values(forest, mat = FALSE))
+    if (any(!is.finite(values[support]) | values[support] < 0) ||
+        any(!is.na(values[!support]))) stop("Invalid spatial timber support for ", year)
+    area <- sum(support) * 9
+    total <- sum(values[support]) * 9
+    spatial[[i]] <- data.frame(
+      target_year = year, price_year = price_years[i],
+      mapped_forest_area_ha = area, mean_annual_value_usd_per_ha = total / area,
+      total_annual_value_usd = total, currency = "year-specific nominal USD",
+      estimation = "Sum of kriged value density times 9-ha cells; all mapped forest"
+    )
+  }
+  spatial <- do.call(rbind, spatial)
+  utils::write.csv(spatial, file.path(table_dir, "timber-spatial-time-series.csv"), row.names = FALSE)
+  for (extension in c("png", "pdf")) {
+    path <- file.path(figure_dir, paste0("timber-spatial-time-series.", extension))
+    if (extension == "png") grDevices::png(path, width = 8, height = 7, units = "in", res = 300)
+    else grDevices::pdf(path, width = 8, height = 7)
+    tryCatch({
+      graphics::par(mfrow = c(2, 1), mar = c(4, 5, 3, 1), las = 1)
+      graphics::plot(spatial$target_year, spatial$mean_annual_value_usd_per_ha,
+                     type = "o", pch = 16, col = "#238443", xaxt = "n",
+                     xlab = "", ylab = "USD / forest ha / year",
+                     main = "Spatial mean annual stumpage-value proxy")
+      graphics::axis(1, at = target_years)
+      graphics::plot(spatial$target_year, spatial$total_annual_value_usd / 1e6,
+                     type = "o", pch = 16, col = "#2166ac", xaxt = "n",
+                     xlab = "FIA five-year window endpoint; nominal price basis",
+                     ylab = "Million USD / year", main = "Spatial total annual stumpage-value proxy")
+      graphics::axis(1, at = target_years)
+    }, finally = grDevices::dev.off())
+  }
+  if (file.exists(rate_cache_path)) unlink(rate_cache_path)
+  message("Saved spatially consistent five-interval timber value series.")
+  quit(save = "no", status = 0)
+}
 
 message("Fitting 2005 spatial value surface for the percent-change map.")
 first <- rates_by_year[[1]]

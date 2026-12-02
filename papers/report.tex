@@ -316,6 +316,20 @@ Low & Soil capitalization; nature education; cultural value of identity; pollina
 
 The following service-specific sections provide first-pass estimates for timber provision, carbon sequestration and storage, habitat support for biodiversity, air-quality purification, and water-quality regulation from riparian buffers. FEMA and ESVD benefit transfers are presented separately as benchmarks. These approaches can represent different value concepts and overlapping services, so their results are not directly additive; the report keeps the benchmarks distinct and documents their assumptions rather than presenting them as one complete GEP total.
 
+\paragraph{Standardized reporting.}
+Results are reported for the 2005, 2010, 2015, 2020, and 2025 composites,
+with value per eligible hectare per year, total annual value, a 2025 spatial
+value map, and a descriptive value time series. Per-hectare values divide
+the total by each composite's eligible area; water purification uses
+converted family-forest buffer hectares rather than all mapped forest.
+Missing estimates are unavailable, not zero. Carbon storage remains a stock
+reported in USD/ha and total USD, not an annual flow. ESVD retains its
+international-dollar units rather than being relabeled nominal USD.
+Dollar years and ownership scope remain service-specific; standardizing the
+presentation does not make these values additive or inflation-comparable.
+The machine-readable reporting inventory is
+\path{outputs/tables/ecosystem-service-standardized-results.csv}.
+
 % \begin{landscape}
 % \begingroup
 % \small
@@ -406,38 +420,42 @@ Table~\ref{tab:fema-implied} applies both FEMA columns to Minnesota's 2025 fores
 
 \begin{table}[htbp]
 \centering
-\caption{FEMA forest and riparian ecosystem-service values applied to Minnesota forest acreage.}
+\caption{FEMA forest and riparian ecosystem-service values applied to Minnesota forest area.}
 \label{tab:fema-implied}
 \small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Ecosystem service & Forest & Riparian & Combined 2025 \\
- & \multicolumn{2}{c}{(2021 \$/acre/year)} & (million \$/year) \\
+ & \multicolumn{2}{c}{(2021 \$/ha/year)} & (million \$/year) \\
 \midrule
-Aesthetic Value & 1,477 & 767 & 21,000 \\
-Air Quality & 711 & 254 & 9,966 \\
-Biological Control & -- & 199 & 247 \\
-Climate Regulation & 199 & 96 & 2,820 \\
-Erosion Control & 1,672 & 13,823 & 39,856 \\
-Existence Value & 7,531 & -- & 102,221 \\
-Flood and Storm Hazard Reduction & 368 & 6,052 & 12,509 \\
-Food Provisioning & -- & 736 & 914 \\
-Habitat & -- & 2,547 & 3,162 \\
+Aesthetic Value & 3,650 & 1,895 & 21,000 \\
+Air Quality & 1,757 & 628 & 9,966 \\
+Biological Control & -- & 492 & 247 \\
+Climate Regulation & 492 & 237 & 2,820 \\
+Erosion Control & 4,132 & 34,157 & 39,856 \\
+Existence Value & 18,610 & -- & 102,221 \\
+Flood and Storm Hazard Reduction & 909 & 14,955 & 12,509 \\
+Food Provisioning & -- & 1,819 & 914 \\
+Habitat & -- & 6,294 & 3,162 \\
 Pollination & -- & -- & -- \\
-Recreation/Tourism & 94 & 6,215 & 8,992 \\
+Recreation/Tourism & 232 & 15,358 & 8,992 \\
 Research and Education & -- & -- & -- \\
-Water Filtration & 435 & 6,239 & 13,650 \\
-Water Supply & 103 & 272 & 1,736 \\
+Water Filtration & 1,075 & 15,417 & 13,650 \\
+Water Supply & 255 & 672 & 1,736 \\
 \midrule
-Total & 12,590 & 37,200 & 217,073 \\
+Total & 31,111 & 91,923 & 217,073 \\
 \bottomrule
 \end{tabular}
 
 \smallskip
 \begin{minipage}{0.95\linewidth}
-\footnotesize Source: \path{outputs/tables/fema-implied-riparian-service-values.csv}; per-acre values from FEMA (2022), Table~5. Dashes denote unreported values, excluded from the sums; they do not imply the service is absent. Combined values use each rate only on its respective estimated forest acreage. Totals sum unrounded estimates, so rounding can affect the displayed sum. The estimates are not additive with the service-specific GEP estimates above.
+\footnotesize Source: \path{outputs/tables/fema-implied-riparian-service-values.csv}; per-acre values from FEMA (2022), Table~5, multiplied by 2.47105 acres/ha. Dashes denote unreported values, excluded from the sums; they do not imply the service is absent. Combined values use each rate only on its respective estimated forest area. Totals sum unrounded estimates, so rounding can affect the displayed sum. The estimates are not additive with the service-specific GEP estimates above.
 \end{minipage}
 \end{table}
+
+Table~\ref{tab:fema-interval-results} reports the area-weighted mean and
+annual total for all five forest composites.
+\input{../outputs/tables/fema-results-intervals.tex}
 
 Figure~\ref{fig:fema-implied-map} maps the implied 2025 GEP layer. Differences in forest-cell value density reflect the estimated fraction near selected water features, not measured variation in forest condition or service delivery.
 
@@ -521,6 +539,10 @@ Illustrative sum & 739 & 94,812 & 568,433 \\
 \end{minipage}
 \end{table}
 
+Table~\ref{tab:esvd-interval-results} reports the per-hectare benchmark and
+annual total for all five composites, retaining the original currency basis.
+\input{../outputs/tables/esvd-results-intervals.tex}
+
 Figure~\ref{fig:esvd-boxplots} shows the variation underlying the arithmetic means, including the extreme values that drive the benchmark. Figure~\ref{fig:esvd-map} shows only the distribution of mapped forest area: every eligible cell has the same value density. Figure~\ref{fig:esvd-series} varies from Int\$558.9 billion/year in 2005 to Int\$568.4 billion/year in 2025 ($+1.7\%$); because rates are fixed, this change reflects the mapped forest area rather than a measured change in ecosystem services.
 
 \begin{figure}[htbp]
@@ -597,6 +619,14 @@ FIA plot visits used for spatial interpolation & 5,655 \\
 The statewide mapped total is the sum of kriged per-hectare rates multiplied by the 9-ha pixel area. In the FIA plot sample, mean observed removals were 0.218 cords/ha/year and 0.0596 Mbf/ha/year; removals exceeded the growth-based ceiling at 0.73\% and 0.21\% of sampled plots, respectively. 
 % These are unweighted plot diagnostics, not design-based statewide removal estimates.
 
+Table~\ref{tab:timber-interval-results} applies the same spatial aggregation
+to each five-year composite. Historical value surfaces use each window's FIA
+rates and corresponding nominal DNR price schedule. The 2025 row sums the
+existing 2025 map, using 2021 prices, and therefore matches the spatial total
+above. This replaces the earlier plot-mean extrapolation as the reported
+value trajectory; kriged and unweighted plot-mean totals are different estimators.
+\input{../outputs/tables/timber-results-intervals.tex}
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{../outputs/maps/timber-value-2025.png}
@@ -634,8 +664,8 @@ The statewide mapped total is the sum of kriged per-hectare rates multiplied by 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{../outputs/figures/timber-valuation-time-series-2005-2025.pdf}
-\caption{Descriptive five-year series of annual sustainable cord-product quantity, sawtimber quantity, and gross stumpage-value proxy. Each point extrapolates the unweighted FIA plot-mean rate to the mapped forest area for that target year; the 2025 window uses 2021 DNR prices, the latest available. Values are nominal USD and are not design-based statewide estimates.}
+\includegraphics[width=0.78\textwidth]{../outputs/figures/timber-spatial-time-series.pdf}
+\caption{Spatially consistent five-year series of mean annual gross stumpage-value proxy per mapped forest hectare and total annual value. Each point sums its kriged value raster; the 2025 window uses 2021 DNR prices, the latest available. Values are nominal USD and are not design-based statewide estimates.}
 \label{fig:timber-value-series}
 \end{figure}
 
@@ -1163,6 +1193,14 @@ threshold of 1,000 cells (10 km$^2$), $k=2$, and a nitrogen subsurface
 critical length of 200 m and efficiency of 0.8; these are initial
 assumptions, not locally calibrated values.
 
+The interval comparison uses ESA 2005, 2010, 2015, and 2020 land cover;
+the 2025 composite uses the verified ESA 2022 run, consistent with the
+other services' 2025 forest mask. Each year has its own eligible
+forest-to-cropland conversion. The same circa-2022 modeled ownership,
+hydrography, elevation, PRISM normals, biophysical parameters and cost
+proxies are held fixed. These are land-cover scenarios under fixed ownership,
+not reconstructed historical ownership or annual weather-driven nutrient loads.
+
 \paragraph{Valuation Approach.}
 For nutrient $n$ and watershed $w$, the annual avoided export is
 \[
@@ -1198,7 +1236,7 @@ estimates for individual parcels.
 
 \begin{table}[htbp]
 \centering
-\caption{Exploratory annual nutrient export reductions and cost-proxy values for eligible family-forest riparian buffers.}
+\caption{Exploratory 2025-composite annual nutrient export reductions and cost-proxy values for eligible family-forest riparian buffers, using ESA 2022 land cover.}
 \label{tab:water-quality-results}
 \small
 \begin{tabular}{@{}lrrrrr@{}}
@@ -1221,6 +1259,10 @@ mixes different cost bases and is not a calibrated monetary benefit.
 \end{minipage}
 \end{table}
 
+Table~\ref{tab:water-interval-results} reports the combined per-hectare and
+annual cost-proxy ranges for all five land-cover composites.
+\input{../outputs/tables/water-results-intervals.tex}
+
 Figures~\ref{fig:water-quality-export} and \ref{fig:water-quality-value}
 show watershed-level differences divided by the eligible buffer area within
 each watershed. They show watershed averages rather than values at each
@@ -1228,22 +1270,34 @@ location; watersheds with small eligible areas can have unstable averages.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{../outputs/maps/water-quality-avoided-export.pdf}
-\caption{Exploratory watershed-average avoided nitrogen and phosphorus export
+\includegraphics[width=\textwidth]{../outputs/maps/water-quality-2025-avoided-export.pdf}
+\caption{Exploratory 2025-composite watershed-average avoided nitrogen and phosphorus export
 per eligible family-forest buffer hectare per year. Gray watersheds have no
 eligible buffer area and therefore no per-hectare estimate. The color scale
-is logarithmic after adding one.}
+is logarithmic after adding one. The 2025 composite uses ESA 2022 land cover.}
 \label{fig:water-quality-export}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{../outputs/maps/water-quality-gep-value.pdf}
-\caption{Exploratory low and high combined nutrient cost-proxy values per
+\includegraphics[width=\textwidth]{../outputs/maps/water-quality-2025-gep-value.pdf}
+\caption{Exploratory 2025-composite low and high combined nutrient cost-proxy values per
 eligible family-forest buffer hectare per year by watershed, in nominal
 2014-era dollars. Gray watersheds have no eligible buffer area. The color
-scale is logarithmic after adding one; the panels have different scales.}
+scale is logarithmic after adding one; the panels have different scales.
+The 2025 composite uses ESA 2022 land cover.}
 \label{fig:water-quality-value}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../outputs/figures/water-quality-time-series.pdf}
+\caption{Combined nutrient cost-proxy ranges per eligible buffer hectare and
+in total by land-cover composite. Ownership, hydrography, runoff normals and
+prices are held fixed; 2025 uses ESA 2022. Changes reflect land-cover
+scenarios and their eligible buffer area, not annual observed purification.
+Shading spans low and high cost proxies, not a statistical confidence interval.}
+\label{fig:water-quality-series}
 \end{figure}
 
 \paragraph{Limitations.}
@@ -1409,31 +1463,34 @@ footprint overlaps areas labeled non-forest in the ownership product, 2.2\%
 overlaps its water class, and 0.04\% has no ownership data. These areas remain
 visible as separate crosswalk categories in the output tables rather than
 being silently assigned to an owner. Table~\ref{tab:owner-value-summary}
-reports per-hectare rates for mapped owner classes; the FEMA and ESVD
+places owner classes in columns, ordered from largest to smallest mapped
+area; ecosystem-service estimates are shown as separate rows. FEMA and ESVD
 benchmarks are included for comparison, not as additive components.
 
 \begin{landscape}
 \begin{table}[htbp]
 \centering
 \scriptsize
-\caption{Area-weighted 2025 service-value rates by mapped ownership class.}
+\caption{Area-weighted 2025 service-value rates by mapped ownership class, with owner columns ordered by mapped forest area.}
 \label{tab:owner-value-summary}
-\begin{tabular}{lrrrrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
-Ownership class & Area (Mha) & Timber\textsuperscript{1} &
-AG carbon stock\textsuperscript{2} & AG carbon change\textsuperscript{3} &
-Landbird\textsuperscript{4} & FEMA forest\textsuperscript{5} &
-FEMA riparian\textsuperscript{5} & ESVD\textsuperscript{6} \\
+Ecosystem service & Family & Federal & Corporate/ & State & Tribal & Local & Unknown \\
+& forest & forest & other private & forest & forest & forest & forest \\
 \midrule
-Unknown forest & 0.108 & 73.0 & 7,164.4 & 77.1 & 50.3 & 31,110.6 & 36,078.4 & 94,812.2 \\
-Family forest & 1.835 & 61.8 & 8,139.9 & 95.0 & 50.1 & 31,110.6 & 36,285.7 & 94,812.2 \\
-Corporate/other private & 0.559 & 61.0 & 7,125.6 & 84.1 & 49.6 & 31,110.6 & 35,384.6 & 94,812.2 \\
-Tribal forest & 0.423 & 73.3 & 8,556.1 & 116.3 & 53.0 & 31,110.6 & 34,218.9 & 94,812.2 \\
-Federal forest & 0.937 & 55.5 & 7,068.6 & 70.4 & 48.6 & 31,110.6 & 36,324.0 & 94,812.2 \\
-State forest & 0.554 & 62.2 & 7,299.4 & 91.2 & 50.4 & 31,110.6 & 36,012.6 & 94,812.2 \\
-Local forest & 0.351 & 60.0 & 7,518.5 & 74.3 & 49.1 & 31,110.6 & 34,983.7 & 94,812.2 \\
+Mapped area (Mha) & 1.835 & 0.937 & 0.559 & 0.554 & 0.423 & 0.351 & 0.108 \\
+Timber stumpage\textsuperscript{1} & 61.8 & 55.5 & 61.0 & 62.2 & 73.3 & 60.0 & 73.0 \\
+AG carbon stock\textsuperscript{2} & 8,139.9 & 7,068.6 & 7,125.6 & 7,299.4 & 8,556.1 & 7,518.5 & 7,164.4 \\
+AG carbon change\textsuperscript{3} & 95.0 & 70.4 & 84.1 & 91.2 & 116.3 & 74.3 & 77.1 \\
+Landbird habitat value\textsuperscript{4} & 50.1 & 48.6 & 49.6 & 50.4 & 53.0 & 49.1 & 50.3 \\
+PM$_{2.5}$ air quality\textsuperscript{5} & 9.0 & 6.7 & 11.6 & 7.9 & 4.6 & 7.8 & 8.2 \\
+Water quality: nitrogen\textsuperscript{6} & 8.94--229.30 & --- & --- & --- & --- & --- & --- \\
+Water quality: phosphorus\textsuperscript{6} & 5.12--251.63 & --- & --- & --- & --- & --- & --- \\
+FEMA forest bundle\textsuperscript{7} & 31,110.6 & 31,110.6 & 31,110.6 & 31,110.6 & 31,110.6 & 31,110.6 & 31,110.6 \\
+FEMA riparian bundle\textsuperscript{7} & 36,285.7 & 36,324.0 & 35,384.6 & 36,012.6 & 34,218.9 & 34,983.7 & 36,078.4 \\
+ESVD selected-service bundle\textsuperscript{8} & 94,812.2 & 94,812.2 & 94,812.2 & 94,812.2 & 94,812.2 & 94,812.2 & 94,812.2 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \begin{minipage}{0.96\linewidth}
 \footnotesize
 Notes: Values are area-weighted means per forest hectare; mapped ownership
@@ -1441,11 +1498,18 @@ fractions, not complete parcels, determine the weights. (1) Gross stumpage
 proxy, 2021 nominal USD/ha/year. (2) Live aboveground carbon-stock proxy,
 2007 USD/ha; not an annual flow. (3) Annualized live-pool change proxy,
 2007 USD/ha/year. (4) Landbird habitat-value proxy in nominal survey-period
-USD/ha/year; the source does not state a price year. (5) FEMA benefit-transfer
+USD/ha/year; the source does not state a price year. (5) PM$_{2.5}$
+avoided-mortality proxy in nominal 2025 USD/ha/year, allocated to ownership
+classes using the modeled value surface and area-weighted ownership overlay;
+this is descriptive cross-classification, not a validated owner-specific
+counterfactual. (6) Water-quality cost-proxy ranges in nominal 2014-era
+USD/ha/year for eligible family-forest riparian buffers only; dashes mean not
+estimated for those ownership classes, not zero. (7) FEMA benefit-transfer
 bundles in 2021 nominal USD/ha/year; the riparian bundle replaces the forest
-bundle in riparian areas. (6) ESVD selected-service bundle in Int\$2020/ha/year.
-The FEMA and ESVD bundles overlap other estimates and are not additive.
-Corporate/other private forest is not synonymous with forest industry.
+bundle in riparian areas. (8) ESVD selected-service bundle in
+Int\$2020/ha/year. FEMA and ESVD bundles overlap other estimates and are not
+additive. Corporate/other private forest is not synonymous with forest
+industry.
 \end{minipage}
 \end{table}
 \end{landscape}
@@ -1464,17 +1528,18 @@ they remain a bundled benefit-transfer benchmark, not an independent service
 estimate. None of these rates is a net timber return or a single, harmonized
 total GEP.
 
-The PM$_{2.5}$ avoided-mortality estimate is not included in
-Table~\ref{tab:owner-value-summary} because it has not been attributed to
-eligible family forests. It covers all mapped forest on the ESA 2022
-footprint, estimates approximately \$59.31 million/year of avoided mortality
-in 2025, and sets $\lambda=1$ for every modeled forest pixel. Applying an
-ownership fraction to this statewide estimate without a no-canopy
-counterfactual or an explicit family-forest share of removal would add
-unsupported assumptions. It should therefore be reported separately and
-excluded from statewide total-GEP addition until family ownership,
-atmospheric transport, and a defensible no-canopy exposure baseline are
-included.
+The PM$_{2.5}$ row is an area-weighted overlay of the modeled value surface,
+not evidence that the underlying avoided-mortality estimate has been
+causally attributed to each owner class. The statewide model estimates
+approximately \$59.31 million/year on the ESA 2022 forest footprint and sets
+$\lambda=1$ for all mapped forest; it has no no-canopy counterfactual and
+does not model downwind transport. The class means are therefore descriptive
+cross-classifications only and should not be interpreted as owner-specific
+benefits or added to a family-forest total GEP. In contrast, the water-quality
+estimate changes only eligible family-forest riparian buffers, so the table
+reports its per-hectare ranges under family forest and leaves other classes
+unestimated. The nutrient cost proxies use different bases and remain
+separate from the other service values.
 
 \subsection{Heterogeneity by Forest Conditions}
 
@@ -1520,52 +1585,38 @@ owner groups here.
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:owner-condition-timber} gives a joint ownership-by-condition
-example for the annual timber estimate. Rates are area-weighted means of the
-2021 nominal gross stumpage proxy, in USD per forest hectare per year. For
-family forests, the rate is \$62.2 in the $[40,60)$ interval and \$40.3 in
-$[80,100]$; the latter interval is represented by only about 91 hectares of
-family forest. This pattern is descriptive, not a causal relationship between
-the condition score and timber value. FIA interpolation, the exploratory
-index, and the ownership crosswalk each carry uncertainty; neither the score
-nor the stumpage proxy is a validated ranking of management outcomes.
+Figure~\ref{fig:owner-condition-gep} replaces the single-service timber table
+with a heatmap of the summed annual value-rate estimates across ownership and
+2025 condition-index bands. The sum includes timber stumpage, annualized live
+aboveground carbon change, landbird habitat value, PM$_{2.5}$ avoided-mortality
+value, and the high water-quality cost-proxy scenario. It excludes the
+aboveground carbon-stock proxy, FEMA and ESVD benefit-transfer bundles.
+Ownership classes are ordered by mapped forest area, and the owner-condition
+rates are weighted by fractional ownership overlap on the common 300-metre
+grid.
 
-\begin{table}[htbp]
+The second heatmap shows percentage change from 2010 to 2025, the earliest
+year with a carbon-sequestration value surface. Both periods use the
+intersection of the 2010 and 2025 forest masks and cells with finite estimates
+for every included service, grouped by the 2025 condition-index bands and
+ownership crosswalk. The comparison is therefore a change in estimated value
+rates on common support, not a decomposition of forest-area change or
+migration between condition bands. Water-quality values use the high
+cost-proxy scenario and are attributed only to eligible family-forest
+riparian buffers; other owner classes receive no water-quality contribution
+in this calculation.
+
+\begin{landscape}
+\begin{figure}[htbp]
 \centering
-\scriptsize
-\caption{Mean annual timber stumpage-value proxy by ownership and condition-index interval.}
-\label{tab:owner-condition-timber}
-\begin{tabular}{lrrrrr}
-\toprule
-Ownership class & $[0,20)$ & $[20,40)$ & $[40,60)$ & $[60,80)$ & $[80,100]$ \\
-\midrule
-Unknown forest & 88.9 & 73.2 & 72.3 & 67.1 & 43.5 \\
-Family forest & 57.2 & 61.7 & 62.2 & 56.6 & 40.3 \\
-Corporate/other private & 53.5 & 61.0 & 61.6 & 55.1 & 36.9 \\
-Tribal forest & 60.3 & 64.0 & 76.4 & 77.7 & 68.6 \\
-Federal forest & 37.7 & 47.4 & 63.3 & 72.5 & 74.8 \\
-State forest & 51.1 & 62.4 & 62.6 & 58.5 & 35.0 \\
-Local forest & 55.2 & 58.5 & 60.9 & 63.6 & 43.8 \\
-\bottomrule
-\end{tabular}
-\begin{minipage}{0.96\linewidth}
-\footnotesize
-Notes: All entries are 2021 nominal USD/ha/year and are weighted by the
-fraction of each 300-metre forest cell assigned to the ownership class.
-Condition groups are score intervals, not ecological rankings. The complete
-owner-by-condition output for timber, carbon stock, carbon change, landbird
-diversity, FEMA forest and riparian bundles, and ESVD is in
-\path{outputs/tables/gep-value-by-owner-condition.csv}. That file retains the
-source units, currency basis, value coverage, mean rate, and allocated total
-for every service and group; its totals must not be added across services.
-\end{minipage}
-\end{table}
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../outputs/figures/owner-condition-gep-heatmaps.pdf}
+\caption{Exploratory sum of annual ecosystem-service value rates by mapped ownership class and 2025 forest-condition-index band. The upper panel shows 2025 USD per forest hectare per year; the lower panel shows the percent change from 2010 to 2025 on shared forest support. Lower-panel colors are clipped symmetrically at the 95th percentile of absolute changes; cell labels show the unclipped percentages. Large changes can reflect low 2010 baselines, especially in small owner-condition groups. The sum includes timber, live aboveground carbon change, landbird habitat, PM$_{2.5}$ air quality, and the high water-quality cost-proxy scenario; it excludes carbon stock, FEMA, and ESVD. Component estimates retain their source dollar bases, which are not inflation-harmonized, and the water-quality estimate uses abatement/replacement-cost proxies. Treat the heatmaps as an illustrative unharmonized value sum, not a formal comparable GEP account or an owner-specific causal effect. Higher condition-index scores are not inherently better.}
+\label{fig:owner-condition-gep}
+\end{figure}
+\end{landscape}
 
-The tables are generated by \path{scripts/task-compare-value-owner.R} and
-\path{scripts/task-compare-value-condition.R}. Area shares and service values
-are allocated fractionally across ownership classes on the shared forest
-grid; the CSV outputs also preserve the ownership-mask disagreement
-categories and service-specific units for reproducibility.
+The accompanying R workflow also saves the owner-condition CSV summaries
+under outputs/tables.
 
 % \subsection{Heterogeneity by Forest Characteristics}
 
@@ -1663,12 +1714,15 @@ Place detailed methods, assumptions, supporting tables, and additional figures h
 \section{Acknowledgments}
 
 \paragraph{Conflicts of Interest.}
-The authors declare no conflicts of interest.
+The authors declare no conflicts of interest in assessing the value of Minnesota family forests.
 
 \paragraph{Collaborators.}
 Support by the Minnesota Family Forest Research Center (MFRC), and the University of Minnesota Regional Sustainable Development Partnership (RSDP). This research was guided and directly by experts at MFRC: Linda Kingery, John Rajala, and Eric Schenck.  This research received considerable insight from Crystal Rayamajhi, David Wilson, Charlie Davis, and Amanda Hoffman. 
 
 \paragraph{Funding.}
-RSDP funding for Ryan McWay's RA appointment (details from Crystal/Linda).
+This research was funded through a joint funding partnership between MFRC and RSDP, with RSDP funding for Ryan McWay's RA appointment (details from Crystal/Linda).
+
+\paragraph{AI Disclosure.}
+This research utilized artificial intelligence tools to assist in drafting and editing portions of the manuscript. Github Copilot was used in the process of data cleaning, analysis, and constructing results as tables and figures. The authors reviewed and verified all content generated by AI to ensure accuracy and appropriateness.
 
 \end{document}

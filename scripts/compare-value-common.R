@@ -76,6 +76,59 @@ value_service_specs <- function(root_dir) {
   })
 }
 
+project_owner_fractions <- function(ownership, template, cells, owner_codes) {
+  if (anyDuplicated(owner_codes) || any(!owner_codes %in% 0:9)) {
+    stop("Ownership codes must be unique values from 0 through 9.")
+  }
+  projected_codes <- if (9L %in% owner_codes) 0:8 else owner_codes
+  fractions <- matrix(0, nrow = length(cells), ncol = length(owner_codes))
+  colnames(fractions) <- as.character(owner_codes)
+  temp_paths <- character()
+  on.exit(unlink(temp_paths[file.exists(temp_paths)]), add = TRUE)
+
+  for (code in projected_codes) {
+    indicator <- terra::ifel(
+      is.na(ownership), 0,
+      terra::ifel(ownership == code, 1, 0)
+    )
+    temp_path <- tempfile(fileext = ".tif")
+    temp_paths <- c(temp_paths, temp_path)
+    projected <- terra::project(
+      indicator, template, method = "average",
+      filename = temp_path, overwrite = TRUE,
+      wopt = list(datatype = "FLT4S", NAflag = -9999,
+                  gdal = c("COMPRESS=DEFLATE", "TILED=YES"))
+    )
+    projected_values <- terra::values(projected, mat = FALSE)[cells]
+    projected_values[!is.finite(projected_values)] <- 0
+    if (any(projected_values < -0.01 | projected_values > 1.01)) {
+      stop("Projected ownership fractions are outside the expected 0-1 range.")
+    }
+    if (code %in% owner_codes) {
+      fractions[, match(code, owner_codes)] <-
+        pmin(1, pmax(0, projected_values))
+    }
+    unlink(temp_path)
+  }
+
+  class_columns <- which(owner_codes %in% 0:8)
+  classified_fraction <- rowSums(fractions[, class_columns, drop = FALSE])
+  if (any(classified_fraction > 1.02)) {
+    stop("Projected ownership-class fractions exceed one for a forest cell.")
+  }
+  overclassified <- classified_fraction > 1
+  if (any(overclassified)) {
+    fractions[overclassified, class_columns] <-
+      fractions[overclassified, class_columns, drop = FALSE] /
+      classified_fraction[overclassified]
+    classified_fraction[overclassified] <- 1
+  }
+  if (9L %in% owner_codes) {
+    fractions[, match(9L, owner_codes)] <- pmax(0, 1 - classified_fraction)
+  }
+  fractions
+}
+
 prepare_value_comparison <- function(root_dir) {
   required_packages <- c("terra", "jsonlite")
   missing_packages <- required_packages[
@@ -150,44 +203,10 @@ prepare_value_comparison <- function(root_dir) {
     stop("Ownership raster contains no data or unexpected class codes.")
   }
 
-  fractions <- matrix(
-    0, nrow = length(valid_cells), ncol = length(owner_codes),
-    dimnames = list(NULL, owner_labels)
+  fractions <- project_owner_fractions(
+    ownership, condition[[1]], valid_cells, owner_codes
   )
-  temp_paths <- character()
-  on.exit(unlink(temp_paths[file.exists(temp_paths)]), add = TRUE)
-  for (code in 0:8) {
-    indicator <- terra::ifel(
-      is.na(ownership), 0,
-      terra::ifel(ownership == code, 1, 0)
-    )
-    temp_path <- tempfile(fileext = ".tif")
-    temp_paths <- c(temp_paths, temp_path)
-    projected <- terra::project(
-      indicator, condition[[1]], method = "average",
-      filename = temp_path, overwrite = TRUE,
-      wopt = list(datatype = "FLT4S", NAflag = -9999,
-                  gdal = c("COMPRESS=DEFLATE", "TILED=YES"))
-    )
-    projected_values <- terra::values(projected, mat = FALSE)[valid_cells]
-    projected_values[!is.finite(projected_values)] <- 0
-    if (any(projected_values < -0.01 | projected_values > 1.01)) {
-      stop("Projected ownership fractions are outside the expected 0-1 range.")
-    }
-    fractions[, code + 1L] <- pmin(1, pmax(0, projected_values))
-    unlink(temp_path)
-  }
-  classified_fraction <- rowSums(fractions[, 1:9, drop = FALSE])
-  if (any(classified_fraction > 1.02)) {
-    stop("Projected ownership-class fractions exceed one for a forest cell.")
-  }
-  overclassified <- classified_fraction > 1
-  if (any(overclassified)) {
-    fractions[overclassified, 1:9] <-
-      fractions[overclassified, 1:9] / classified_fraction[overclassified]
-    classified_fraction[overclassified] <- 1
-  }
-  fractions[, 10] <- pmax(0, 1 - classified_fraction)
+  colnames(fractions) <- owner_labels
   if (any(abs(rowSums(fractions) - 1) > 1e-8)) {
     stop("Ownership fractions do not sum to one on the forest-condition grid.")
   }

@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex report"] 1796223164.14259 "report.aux" "report.bbl" "report" 1796223166.7298 0
+["bibtex report"] 1796237426.65669 "report.aux" "report.bbl" "report" 1796237551.51472 0
   "./references.bib" 1796088188 1972 7d984043cf374a007933f3a3cb562191 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1775449944 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1796223168 33704 6edaf3c4a8ad02efa2ee33a6dba8af93 "pdflatex"
+  "report.aux" 1796237552 38248 a9a670c0a3fe884a23c036b5a1de3a01 "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1796223164.20563 "f:/mfrc/papers/report.tex" "report.pdf" "report" 1796223166.73021 0
+["pdflatex"] 1796237548.5885 "f:/mfrc/papers/report.tex" "report.pdf" "report" 1796237551.51532 0
   "../outputs/figures/air-quality-time-series.pdf" 1796087330 5722 6dd2d59d5ea5622298849c8913347543 ""
   "../outputs/figures/biodiversity-time-series.pdf" 1795553306 316813 f14dd874f1f6c40194534f0c6c1a7559 ""
   "../outputs/figures/carbon-sequestration-time-series.pdf" 1794358396 5753 9e36cf53ca61f604003a02297a702afe ""
@@ -15,7 +15,9 @@
   "../outputs/figures/evsd-implied-service-boxplots.pdf" 1795570620 8086 2ea2952f33f4de15ae2af3f9465b6a86 ""
   "../outputs/figures/evsd-implied-time-series.pdf" 1795570628 4873 ed4fd5b7263ee0cbf480a794db4874d2 ""
   "../outputs/figures/fema-implied-riparian-time-series.pdf" 1795455512 5942 3def9c707fb7b5dfd39ecf475a92f274 ""
-  "../outputs/figures/timber-valuation-time-series-2005-2025.pdf" 1794413050 6016 955051d162b125e132fa0a5322d2ee92 ""
+  "../outputs/figures/owner-condition-gep-heatmaps.pdf" 1796237268 8759 7811ea1c54eb4f5b89a1c21222d499ac ""
+  "../outputs/figures/timber-spatial-time-series.pdf" 1796231458 5349 ef16d89ced6c291fd005cd795c5abbd9 ""
+  "../outputs/figures/water-quality-time-series.pdf" 1796230946 6276 7e15c4c0c1961e1062bf71e771bdbbe1 ""
   "../outputs/maps/air-quality-removal-2025.pdf" 1796087322 688357 3927b740d8b27118f60c009f32830f8e ""
   "../outputs/maps/air-quality-value-2025.pdf" 1796087330 625287 cd54124aa6ed5e209b115109ddccd749 ""
   "../outputs/maps/biodiversity-value-2025.pdf" 1795553302 674351 55eb16836dffaa13f598759c88ffae11 ""
@@ -35,8 +37,12 @@
   "../outputs/maps/timber-sawtimber-yield-2025.png" 1794406672 424821 55a7b60b8b5af8b43a2ce9eaa656a65c ""
   "../outputs/maps/timber-value-2025.png" 1794406660 458687 30e2f487063f1642f8b55b4678203ae2 ""
   "../outputs/maps/timber-value-percent-change-2005-2025.pdf" 1794413050 708631 9284931a6d22401a17cef6bf38da397f ""
-  "../outputs/maps/water-quality-avoided-export.pdf" 1796222950 426758 cc59b237d4083aee70b5f19c82facca7 ""
-  "../outputs/maps/water-quality-gep-value.pdf" 1796222950 426874 dfcbe516fcae6e847f9bfd644637a050 ""
+  "../outputs/maps/water-quality-2025-avoided-export.pdf" 1796230942 426758 3941cd571708fd4f82ff1b5b7089a1c9 ""
+  "../outputs/maps/water-quality-2025-gep-value.pdf" 1796230944 426874 984775541b0fa08b626a85075cf295b0 ""
+  "../outputs/tables/esvd-results-intervals.tex" 1796231634 765 2e84a8e95d88654b3c2e997ebd04f5b5 ""
+  "../outputs/tables/fema-results-intervals.tex" 1796231634 764 a86c7eccab3a034bdab8f9062b7f7e46 ""
+  "../outputs/tables/timber-results-intervals.tex" 1796231634 785 2273106f1fc2b96fbe3f44262e64e07c ""
+  "../outputs/tables/water-results-intervals.tex" 1796231634 1027 b4540a9f0ccd60478f48f2ebef22e106 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1767260766 3584 2d666ecf6d466d8b007246bc2f94d9da ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/ecbx1095.tfm" 1767260766 3584 21b378cca2e40816b0e6d74a4dc98f04 ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/ecbx1200.tfm" 1767260766 3584 402da0b29eafbad07963b1224b222f18 ""
@@ -154,12 +160,12 @@
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk" 1792426980 14040 4b523015a4b6a2d46fbcc280301a380e ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1775450301 2292610 ca12910ece71a4b357544769d9c1002e ""
   "c:/Users/ryanm/AppData/Roaming/TinyTeX/texmf.cnf" 1767260738 903 164c5b127cd0d6dc91abad2f62421ea2 ""
-  "f:/mfrc/papers/report.tex" 1796222976 132034 ff2c9c9677ae3db6b6a9e149731669f9 ""
-  "report.aux" 1796223168 33704 6edaf3c4a8ad02efa2ee33a6dba8af93 "pdflatex"
-  "report.bbl" 1796223166 2242 5de3e64a5faab3b9c19dc9e5531424c4 "bibtex report"
-  "report.out" 1796223168 5614 97532ef4179ad637aef837127b5c1b86 "pdflatex"
-  "report.tex" 1796222976 132034 ff2c9c9677ae3db6b6a9e149731669f9 ""
-  "report.toc" 1796223168 4230 9627d1800fff2ee73cadac89b9b20546 "pdflatex"
+  "f:/mfrc/papers/report.tex" 1796237548 137160 77217d9cdc1d22b3105a7af989d9b97d ""
+  "report.aux" 1796237552 38248 a9a670c0a3fe884a23c036b5a1de3a01 "pdflatex"
+  "report.bbl" 1796237428 2242 5de3e64a5faab3b9c19dc9e5531424c4 "bibtex report"
+  "report.out" 1796237552 5614 97532ef4179ad637aef837127b5c1b86 "pdflatex"
+  "report.tex" 1796237548 137160 77217d9cdc1d22b3105a7af989d9b97d ""
+  "report.toc" 1796237552 4359 cafe3893d3177e9a25bda1f5044578f3 "pdflatex"
   (generated)
   "report.aux"
   "report.log"

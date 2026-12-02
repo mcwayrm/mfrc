@@ -138,6 +138,34 @@ are reported separately; the combined low/high range adds two cost proxies
 with different bases and is illustrative, not a Minnesota-specific benefit or
 market valuation.
 
+## Standardized ecosystem-service results
+
+Report annual service estimates at 2005, 2010, 2015, 2020, and 2025 with
+value per eligible hectare per year, total annual value, a 2025 spatial map,
+and a descriptive time series. Carbon storage remains a stock (USD/ha and
+total USD); ESVD retains 2020 international dollars. Missing years are
+explicitly unavailable, not zero. Currency years and ownership scope are
+not harmonized by this presentation, and overlapping estimates are not additive.
+
+After the base service workflows have completed:
+
+- Run `Rscript scripts/task-visualize-timber-history.R --spatial-series` to
+  generate the missing historical value rasters and spatially summed timber
+  series, consistent with the existing 2025 map. The older plot-mean series
+  remains a separate diagnostic, not the reported spatial trajectory.
+- Run `Rscript scripts/task-value-water-quality-history.R` to prepare and run
+  matched ESA 2005, 2010, 2015, and 2020 scenarios and reuse the verified
+  ESA 2022 results for the 2025 composite. Ownership, hydrography, DEM, PRISM
+  normals, biophysical parameters and cost proxies are fixed across scenarios.
+  This is not a reconstruction of historical ownership or annual weather.
+- Run `Rscript scripts/task-standardize-es-results.R` to assemble
+  `outputs/tables/ecosystem-service-standardized-results.csv` and the interval
+  tables included in the report. It validates result areas, missing-year
+  explanations, and the existence of each service's map and time series.
+
+These workflows refuse to overwrite their outputs. Tests are
+`Rscript tests/test-water-quality.R` and `Rscript tests/test-es-results.R`.
+
 The ESVD benchmark requires the forest and all-ecoregion CSV exports in
 `data/EVSD/`. It uses 2020 international dollars and is an illustrative,
 non-additive benefit-transfer benchmark, not a Minnesota-specific valuation.

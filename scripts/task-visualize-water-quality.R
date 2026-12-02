@@ -28,9 +28,10 @@ per_buffer_hectare <- function(value, area) {
   result
 }
 
-create_water_quality_maps <- function(root_dir) {
-  config_path <- file.path(root_dir, "data", "water-quality", "ndr-config.json")
-  result_path <- file.path(root_dir, "outputs", "maps", "water-quality-by-watershed.gpkg")
+create_water_quality_maps <- function(
+    root_dir, config_path = file.path(root_dir, "data", "water-quality", "ndr-config.json"),
+    output_label = "water-quality") {
+  result_path <- file.path(root_dir, "outputs", "maps", paste0(output_label, "-by-watershed.gpkg"))
   if (!file.exists(config_path) || !file.exists(result_path)) {
     stop("Missing water-quality configuration or watershed results.")
   }
@@ -89,7 +90,7 @@ create_water_quality_maps <- function(root_dir) {
   }
 
   map_paths <- file.path(root_dir, "outputs", "maps",
-                         paste0(rep(c("water-quality-avoided-export", "water-quality-gep-value"),
+                         paste0(rep(paste0(output_label, c("-avoided-export", "-gep-value")),
                                     each = 2), ".", rep(c("pdf", "png"), 2)))
   if (any(file.exists(map_paths))) {
     stop("Refusing to overwrite maps: ", paste(map_paths[file.exists(map_paths)], collapse = ", "))

@@ -36,3 +36,12 @@ rates <- per_buffer_hectare(c(10, 0, 1), c(2, 1, 0))
 stopifnot(rates[1] == 5, rates[2] == 0, is.na(rates[3]))
 stopifnot(inherits(try(per_buffer_hectare(c(1, 2), 1), silent = TRUE), "try-error"))
 stopifnot(inherits(try(per_buffer_hectare(-1, 1), silent = TRUE), "try-error"))
+
+source(file.path(root, "scripts", "water-quality-inputs.R"))
+grid <- terra::rast(nrows = 1, ncols = 5, xmin = 0, xmax = 500,
+                    ymin = 0, ymax = 100, crs = "EPSG:26915")
+esa <- terra::setValues(grid, c(50, 50, 10, 50, NA))
+landcover <- terra::setValues(grid, c(4, 4, 2, 4, NA))
+buffer <- terra::setValues(grid, c(1, 0, 1, NA, 1))
+actual <- terra::values(ndr_buffer_counterfactual(esa, landcover, buffer), mat = FALSE)
+stopifnot(identical(actual, c(2, 4, 2, 4, NA_real_)))

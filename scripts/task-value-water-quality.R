@@ -126,8 +126,9 @@ value_nutrient_reduction <- function(with_buffer, without_buffer, price_low, pri
   )
 }
 
-run_water_quality <- function(root_dir) {
-  config_path <- file.path(root_dir, "data", "water-quality", "ndr-config.json")
+run_water_quality <- function(
+    root_dir, config_path = file.path(root_dir, "data", "water-quality", "ndr-config.json"),
+    output_label = "water-quality", execute_model = TRUE) {
   if (!file.exists(config_path)) {
     stop(
       "Missing NDR configuration: ", config_path,
@@ -154,22 +155,26 @@ run_water_quality <- function(root_dir) {
   map_dir <- file.path(root_dir, "outputs", "maps")
   output_paths <- file.path(
     c(table_dir, table_dir, map_dir, table_dir),
-    c("water-quality-by-watershed.csv", "water-quality-summary.csv",
-      "water-quality-by-watershed.gpkg", "water-quality-estimate.json")
+    paste0(output_label, c("-by-watershed.csv", "-summary.csv",
+                          "-by-watershed.gpkg", "-estimate.json"))
   )
   existing <- output_paths[file.exists(output_paths)]
   if (length(existing)) {
     stop("Refusing to overwrite water-quality outputs: ", paste(existing, collapse = ", "))
   }
 
-  python <- Sys.which("python")
-  if (!nzchar(python)) stop("Python is required to run execute_invest_ndr.py.")
-  runner <- file.path(root_dir, "scripts", "execute_invest_ndr.py")
-  status <- system2(
-    python, args = c(shQuote(runner), "--config", shQuote(config_path)),
-    stdout = "", stderr = ""
-  )
-  if (!identical(status, 0L)) stop("The matched InVEST NDR runs failed.")
+  if (execute_model) {
+    python <- Sys.which("python")
+    if (!nzchar(python)) stop("Python is required to run execute_invest_ndr.py.")
+    runner <- file.path(root_dir, "scripts", "execute_invest_ndr.py")
+    status <- system2(
+      python, args = c(shQuote(runner), "--config", shQuote(config_path)),
+      stdout = "", stderr = ""
+    )
+    if (!identical(status, 0L)) stop("The matched InVEST NDR runs failed.")
+  } else {
+    message("Post-processing completed NDR results without executing the model.")
+  }
 
   scenario_names <- c("with_family_forest_buffers", "without_family_forest_buffers")
   workspaces <- vapply(
