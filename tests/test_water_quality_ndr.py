@@ -2,6 +2,7 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,6 +92,38 @@ class NdrConfigTests(unittest.TestCase):
         self.write_config()
         with self.assertRaisesRegex(ValueError, "k_param"):
             ndr_runner.load_config(self.config_path, self.root)
+
+    def test_runs_workbench_with_separate_parameter_sets(self):
+        import json
+
+        executable = self.root / "invest.exe"
+        executable.touch()
+        self.config["invest_executable"] = str(executable)
+        self.write_config()
+        calls = []
+
+        def run_model(command, check):
+            self.assertTrue(check)
+            self.assertEqual(command[:3], [str(executable), "run", "ndr"])
+            parameters = json.loads(Path(command[4]).read_text(encoding="utf-8"))
+            self.assertEqual(parameters["model_name"], "natcap.invest.ndr.ndr")
+            args = parameters["args"]
+            calls.append(args)
+            workspace = Path(args["workspace_dir"])
+            workspace.mkdir(parents=True)
+            (workspace / "watershed_results_ndr.gpkg").touch()
+
+        with mock.patch.object(ndr_runner.subprocess, "run", side_effect=run_model):
+            ndr_runner.run(self.config_path, self.root)
+        self.assertEqual(len(calls), 2)
+        self.assertNotEqual(calls[0]["lulc_path"], calls[1]["lulc_path"])
+        self.assertEqual(calls[0]["dem_path"], calls[1]["dem_path"])
+
+    def test_rejects_missing_workbench_executable(self):
+        self.config["invest_executable"] = "missing-invest.exe"
+        self.write_config()
+        with self.assertRaisesRegex(FileNotFoundError, "InVEST executable"):
+            ndr_runner.run(self.config_path, self.root)
 
 
 if __name__ == "__main__":

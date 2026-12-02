@@ -1142,34 +1142,125 @@ as a validated family-forest GEP value.
 \subsection{Water Quality Regulation from Riparian Buffers}
 
 \paragraph{Data.}
-Use the Minnesota FIA forest raster to identify forest cover, species composition, and stand attributes, and combine it with a complete land-use/land-cover raster so InVEST Nutrient Delivery Ratio (NDR) can represent both forest and nonforest sources. Required inputs include a stream network and watershed boundaries, a hydrologically conditioned DEM, a runoff proxy, and an NDR biophysical table with nitrogen and phosphorus loads and retention efficiencies by land-cover class. Delineate riparian buffers using a stated stream-distance/width rule and identify family-forest ownership within them. Run NDR for the observed land cover and a counterfactual in which the targeted riparian forest buffers are replaced by the specified nonforest cover; keep all other inputs and model parameters fixed.
+The exploratory estimate uses InVEST 3.14.3 Nutrient Delivery Ratio (NDR)
+to model long-term annual nitrogen and phosphorus export. Inputs are USGS
+3DEP 1-arc-second elevation, 2022 ESA land cover translated to seven generic
+land-cover classes, 1991--2020 PRISM precipitation normals as the runoff
+proxy, and 50 non-overlapping watershed polygons clipped to Minnesota.
+The nutrient loads and retention parameters come from the supplied generic
+Belize biophysical table, rather than a Minnesota-calibrated table.
+Modeled family ownership is identified using the 2022 ownership raster.
+Minnesota DNR streams and water features identify riparian areas; NDR
+derives its own stream network from the elevation model.
+
+The current scenario uses observed ESA land cover. The counterfactual
+converts eligible family-owned forest to cropland: a 100 m cell center must
+fall within 50 m of selected streams or water features, outside water polygon
+interiors. The scenarios differ only in those land-cover cells and use the
+same watershed boundaries and other model inputs. The conversion covers
+159,054 cells, or 159,054 hectares on the 100 m grid. NDR uses a stream
+threshold of 1,000 cells (10 km$^2$), $k=2$, and a nitrogen subsurface
+critical length of 200 m and efficiency of 0.8; these are initial
+assumptions, not locally calibrated values.
 
 \paragraph{Valuation Approach.}
-For nutrient $n$ and watershed $w$, calculate the annual nutrient load reduction attributable to riparian buffers from the two NDR scenarios:
+For nutrient $n$ and watershed $w$, the annual avoided export is
 \[
 Q_{nw}=\max\left(0,E_{nw}^{\mathrm{no\ buffer}}-E_{nw}^{\mathrm{with\ buffer}}\right),
 \]
-where $E_{nw}$ is NDR-modeled nutrient export in kg/year. Select a pollutant-specific marginal avoided treatment/damage cost or nutrient-credit price:
+where $E_{nw}$ is NDR-modeled nutrient export in kg/year. Negative
+differences are retained as diagnostics but set to zero for valuation; none
+occurred in this run. Because the counterfactual changes only eligible
+family-forest buffers, no second ownership attribution factor is applied.
+The low and high annual values are calculated as
 \[
-P_{nw}=p_{nw}^{\mathrm{avoided}}\quad [\$/\mathrm{kg\ nutrient}],
+V^{\mathrm{low/high}}=\sum_{n,w}Q_{nw}p_n^{\mathrm{low/high}},
 \]
-using local treatment costs, water-quality damage estimates, or applicable nutrient-credit markets; state the price year and do not add overlapping cost measures. Attribute the modeled buffer benefit to family forests using an NDR scenario that removes only eligible family-forest buffers:
-\[
-\lambda_{nw}=
-\frac{\Delta E_{nw}^{\mathrm{eligible\ family\ forest}}}
-{\Delta E_{nw}^{\mathrm{all\ riparian\ buffers}}},
-\quad
-0\leq\lambda_{nw}\leq1,
-\]
-where each $\Delta E$ is the reduction in exported nutrient relative to its matching no-buffer scenario. If $Q_{nw}$ is already calculated using only eligible family-forest buffers, set $\lambda_{nw}=1$ to avoid applying attribution twice. Value the annual water-quality regulation service as
-\[
-V_{\mathrm{water}}=\sum_{n,w}Q_{nw}P_{nw}\lambda_{nw}.
-\]
-Use non-nested watershed outlets or otherwise prevent double counting loads, and report nitrogen and phosphorus separately where their prices or damage pathways differ.
+with nutrient-specific costs converted from dollars per pound to dollars per
+kilogram. The \href{https://www.pca.state.mn.us/sites/default/files/wq-s1-80.pdf}{Minnesota
+Nutrient Reduction Strategy} reports \$1.24--\$31.80/lb nitrogen for
+annualized Mississippi Basin nonpoint-source practices (Table 5-18) and
+\$7--\$344/lb phosphorus for municipal wastewater treatment to different
+effluent targets (p.\ 5-41). These are abatement and replacement-cost
+proxies, respectively, not observed nutrient-credit prices. The exact
+source-dollar year is unconfirmed; the analysis uses nominal 2014-era
+dollars without inflation adjustment.
 
-\paragraph{Estimated Value}
+\paragraph{Estimated Value.}
+Across the 50 watersheds, the modeled counterfactual increases annual
+nitrogen export from approximately 38.417 to 38.937 million kg and
+phosphorus export from 6.038 to 6.091 million kg. The differences and
+associated cost-proxy ranges are shown in
+Table~\ref{tab:water-quality-results}, divided by the 159,054 hectares of
+converted family-forest buffer cells. This denominator includes cells with
+no export value, and the per-hectare figures are statewide averages, not
+estimates for individual parcels.
 
+\begin{table}[htbp]
+\centering
+\caption{Exploratory annual nutrient export reductions and cost-proxy values for eligible family-forest riparian buffers.}
+\label{tab:water-quality-results}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Avoided export & \multicolumn{2}{c}{Value (\$/ha/year)} &
+\multicolumn{2}{c}{Annual value (million \$/year)} \\
+Nutrient & (kg/ha/year) & Low & High & Low & High \\
+\midrule
+Nitrogen & 3.27 & 8.94 & 229.30 & 1.42 & 36.47 \\
+Phosphorus & 0.33 & 5.12 & 251.63 & 0.81 & 40.02 \\
+Illustrative total & --- & 14.06 & 480.93 & 2.24 & 76.49 \\
+\bottomrule
+\end{tabular}
+\smallskip
+\begin{minipage}{0.95\linewidth}
+\footnotesize Source: \path{outputs/tables/water-quality-summary.csv};
+totals divided by 159,054 eligible buffer hectares. Values use nominal
+2014-era cost proxies, with exact source year unconfirmed. The combined range
+mixes different cost bases and is not a calibrated monetary benefit.
+\end{minipage}
+\end{table}
 
+Figures~\ref{fig:water-quality-export} and \ref{fig:water-quality-value}
+show watershed-level differences divided by the eligible buffer area within
+each watershed. They show watershed averages rather than values at each
+location; watersheds with small eligible areas can have unstable averages.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../outputs/maps/water-quality-avoided-export.pdf}
+\caption{Exploratory watershed-average avoided nitrogen and phosphorus export
+per eligible family-forest buffer hectare per year. Gray watersheds have no
+eligible buffer area and therefore no per-hectare estimate. The color scale
+is logarithmic after adding one.}
+\label{fig:water-quality-export}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../outputs/maps/water-quality-gep-value.pdf}
+\caption{Exploratory low and high combined nutrient cost-proxy values per
+eligible family-forest buffer hectare per year by watershed, in nominal
+2014-era dollars. Gray watersheds have no eligible buffer area. The color
+scale is logarithmic after adding one; the panels have different scales.}
+\label{fig:water-quality-value}
+\end{figure}
+
+\paragraph{Limitations.}
+The NDR estimates are uncalibrated and should be treated as exploratory,
+not validated estimates of observed loads or monetary benefits. The generic
+biophysical parameters, modeled ownership and ESA classification introduce
+uncertainty; the 100 m grid cannot fully resolve a 50 m buffer. The
+Minnesota boundary truncates routing and excludes out-of-state contributions.
+Of 21,852,251 rasterized watershed cells, 1,040,588 have no export value,
+including 731,103 modeled stream cells and 307,197 cells that do not drain
+to the modeled stream network. Of the 159,054 converted cells, 33,566 have
+no export value. These omissions and the uncalibrated stream threshold
+affect the estimated scenario difference. One watershed with no eligible
+buffer cells has a negligible positive modeled difference, included in the
+statewide totals but not mapped per hectare. The combined cost-proxy range is
+illustrative and should not be added to overlapping service bundles as a
+validated family-forest GEP value.
 
 % -----------------------------------------------------
 % 		Recreation: Hunting

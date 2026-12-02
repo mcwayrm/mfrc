@@ -30,3 +30,9 @@ stopifnot(
 )
 
 cat("Water-quality nutrient reduction and valuation checks passed.\n")
+
+source(file.path(root, "scripts", "task-visualize-water-quality.R"))
+rates <- per_buffer_hectare(c(10, 0, 1), c(2, 1, 0))
+stopifnot(rates[1] == 5, rates[2] == 0, is.na(rates[3]))
+stopifnot(inherits(try(per_buffer_hectare(c(1, 2), 1), silent = TRUE), "try-error"))
+stopifnot(inherits(try(per_buffer_hectare(-1, 1), silent = TRUE), "try-error"))

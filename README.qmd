@@ -71,6 +71,25 @@ nutrient-specific USD/kg cost ranges convert that load reduction to low/high
 annual values; do not apply another ownership-attribution factor because the
 counterfactual already isolates eligible family forests.
 
+For the exploratory Minnesota setup, `scripts/task-prepare-water-quality.R`
+uses the 2022 ESA land cover and SEALS crosswalk, the supplied generic
+biophysical table, 3DEP 1-arc-second elevation, 1991–2020 PRISM precipitation
+normals, and the supplied watershed polygons clipped to Minnesota. It converts
+100 m cells whose centers fall in eligible 50 m riparian buffers from family
+forest to cropland. The modeled ownership raster and coarse ESA land cover
+introduce spatial uncertainty, and a 100 m grid cannot resolve all 50 m buffers.
+Rasters and watersheds are masked at the state boundary, omitting out-of-state
+contributions and truncating flow routing. The 1,000-cell stream
+threshold and other parameters are exploratory, not locally calibrated; compare
+the modeled streams with hydrography and validate nutrient loads before
+interpreting absolute values. Preparing this setup downloads approximately
+2.5 GB of 3DEP data and requires the source paths named in the script. Run
+`Rscript scripts/task-prepare-water-quality.R` once to prepare the inputs and
+configuration; it needs the R packages `terra`, `sf`, `jsonlite`, and `curl`
+and refuses to overwrite prepared inputs. The stream threshold is 1,000 cells,
+`k` is 2, and nitrogen subsurface length and efficiency are 200 m and 0.8;
+these are initial assumptions, not calibration results.
+
 The Stanford [Natural Capital Alliance Data Hub](https://data.naturalcapitalalliance.stanford.edu/)
 provides an [Annual NLCD 2024 land-cover raster](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-28012eeef74b8535c027ce5a4d50b4ee3282ae6b3ce7a26d80145043e1e661c6)
 and a [global NASADEM 30 m elevation raster](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-2b13519934614f4b36243eaeab5c712f37043413fb6fc314d588229a47808157).
@@ -88,6 +107,9 @@ To run after preparing the local inputs:
 1. Copy `scripts/ndr-config.example.json` to
    `data/water-quality/ndr-config.json` and update its paths and model parameters.
    Paths are relative to the repository root.
+   To use the executable bundled with InVEST Workbench instead of a Python
+   installation of `natcap.invest`, set the top-level `invest_executable` to
+   its `resources/invest/invest.exe` path.
 2. Review `data/GEP/water-quality-nutrient-prices.csv`. It supplies broad
    Minnesota Nutrient Reduction Strategy cost ranges: nitrogen uses annualized
    Mississippi Basin nonpoint BMP costs; phosphorus uses municipal wastewater
@@ -104,6 +126,10 @@ To run after preparing the local inputs:
 4. Run `Rscript scripts/task-value-water-quality.R`. The task runs both NDR
    scenarios and saves watershed estimates as a GeoPackage and CSV summaries
    under `outputs/`.
+5. Run `Rscript scripts/task-visualize-water-quality.R` to map watershed-average
+   avoided exports and low/high cost-proxy values per eligible buffer hectare.
+   The maps require `terra`, `sf`, `jsonlite`, and `ggplot2`; watersheds with no
+   converted buffer area have no per-hectare value. Existing maps are not overwritten.
 
 The runner refuses to overwrite non-empty NDR workspaces or existing estimate
 outputs. Results use watershed outlet exports (kg/year), and overlapping

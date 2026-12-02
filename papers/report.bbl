@@ -8,32 +8,24 @@
 \bibitem[{FFLC}(2026)]{fflc2026}
 {FFLC}.
 \newblock Fflc trends and conditions report, 2026.
-\newblock Source filename supplied in project notes:
-  FFLC\_Trends\_Conditions\_Report\_20260825\_tcm1162-766147.pdf.
+\newblock Source filename supplied in project notes: FFLC\_Trends\_Conditions\_Report\_20260825\_tcm1162-766147.pdf.
 
-\bibitem[Krewski et~al.(2009)Krewski, Jerrett, Burnett,
-  et~al.]{krewski2009pm25}
+\bibitem[Krewski et~al.(2009)Krewski, Jerrett, Burnett, et~al.]{krewski2009pm25}
 Daniel Krewski, Michael Jerrett, Richard~T. Burnett, et~al.
-\newblock Extended follow-up and spatial analysis of the american cancer
-  society study linking particulate air pollution and mortality.
+\newblock Extended follow-up and spatial analysis of the american cancer society study linking particulate air pollution and mortality.
 \newblock Technical Report 140, Health Effects Institute, 2009.
-\newblock URL
-  \url{https://www.healtheffects.org/publication/extended-follow-and-spatial-analysis-american-cancer-society-study-linking}.
+\newblock URL \url{https://www.healtheffects.org/publication/extended-follow-and-spatial-analysis-american-cancer-society-study-linking}.
 
-\bibitem[Nowak et~al.(2013)Nowak, Hirabayashi, Bodine, and
-  Hoehn]{nowak2013pm25}
+\bibitem[Nowak et~al.(2013)Nowak, Hirabayashi, Bodine, and Hoehn]{nowak2013pm25}
 David~J. Nowak, Satoshi Hirabayashi, Allison Bodine, and Robert Hoehn.
-\newblock Modeled pm$_{2.5}$ removal by trees in ten us cities and associated
-  health effects.
+\newblock Modeled pm$_{2.5}$ removal by trees in ten us cities and associated health effects.
 \newblock \emph{Environmental Pollution}, 178:\penalty0 395--402, 2013.
 \newblock \doi{10.1016/j.envpol.2013.03.050}.
 
 \bibitem[Ouyang et~al.(2020)]{ouyang2020gep}
 Zhiyun Ouyang et~al.
-\newblock Using gross ecosystem product (gep) to value nature in decision
-  making.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 117\penalty0
-  (25):\penalty0 14593--14601, 2020.
+\newblock Using gross ecosystem product (gep) to value nature in decision making.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 117\penalty0 (25):\penalty0 14593--14601, 2020.
 \newblock \doi{10.1073/pnas.1911439117}.
 
 \bibitem[{United Nations et al.}(2021)]{seea2021}
@@ -45,8 +37,7 @@ Zhiyun Ouyang et~al.
 \bibitem[{United States Environmental Protection Agency}(2026)]{epaVSL}
 {United States Environmental Protection Agency}.
 \newblock Mortality risk valuation, 2026.
-\newblock URL
-  \url{https://www.epa.gov/environmental-economics/mortality-risk-valuation}.
+\newblock URL \url{https://www.epa.gov/environmental-economics/mortality-risk-valuation}.
 \newblock EPA central value of \$7.4 million in 2006 dollars.
 
 \end{thebibliography}

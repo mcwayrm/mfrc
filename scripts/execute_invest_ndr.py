@@ -5,6 +5,8 @@ import argparse
 import json
 import logging
 import math
+import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -148,19 +150,41 @@ def load_config(config_path, root_dir):
 
 def run(config_path, root_dir):
     config, model_args = load_config(config_path, root_dir)
-    try:
-        import natcap.invest.ndr.ndr
-    except ModuleNotFoundError as error:
-        if error.name == "natcap":
-            raise RuntimeError(
-                "InVEST is not installed in this Python environment. "
-                "Install natcap.invest before running NDR."
-            ) from error
-        raise
+    executable = config.get("invest_executable")
+    if executable is not None:
+        executable = _resolve_path(root_dir, executable, "invest_executable")
+        if not executable.is_file():
+            raise FileNotFoundError(f"Missing InVEST executable: {executable}")
+    else:
+        try:
+            import natcap.invest.ndr.ndr
+        except ModuleNotFoundError as error:
+            if error.name == "natcap":
+                raise RuntimeError(
+                    "InVEST is not installed in this Python environment. "
+                    "Install natcap.invest or configure invest_executable."
+                ) from error
+            raise
 
     for name in SCENARIOS:
         LOGGER.info("Running InVEST NDR scenario: %s", name)
-        natcap.invest.ndr.ndr.execute(model_args[name])
+        if executable is not None:
+            with tempfile.TemporaryDirectory(prefix="invest-ndr-") as temp_dir:
+                parameter_path = Path(temp_dir) / "parameters.invest.json"
+                parameter_path.write_text(
+                    json.dumps({
+                        "args": model_args[name],
+                        "model_name": "natcap.invest.ndr.ndr",
+                        "invest_version": "UNKNOWN",
+                    }),
+                    encoding="utf-8",
+                )
+                subprocess.run(
+                    [str(executable), "run", "ndr", "-d", str(parameter_path)],
+                    check=True,
+                )
+        else:
+            natcap.invest.ndr.ndr.execute(model_args[name])
         workspace = Path(model_args[name]["workspace_dir"])
         suffix = model_args[name]["results_suffix"]
         suffix = f"_{suffix}" if suffix else ""
