@@ -1,43 +1,197 @@
-\begin{thebibliography}{6}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\begin{thebibliography}{}
 
-\bibitem[{FFLC}(2026)]{fflc2026}
-{FFLC}.
-\newblock Fflc trends and conditions report, 2026.
+\bibitem[\protect\citeauthoryear{Brander, de~Groot, Guisado~Go{\~n}i, van~'t Hoff, Sch{\"a}gner, Solomonides, McVittie, Eppink, Sposato, Do, Ghermandi, and Sinclair}{Brander et~al.}{2023}]{brander2023esvd}
+Brander, L.~M., R.~de~Groot, V.~Guisado~Go{\~n}i, V.~van~'t Hoff, P.~Sch{\"a}gner, S.~Solomonides, A.~McVittie, F.~Eppink, M.~Sposato, L.~Do, A.~Ghermandi, and M.~Sinclair (2023).
+\newblock Ecosystem services valuation database ({ESVD}).
+\newblock Foundation for Sustainable Development and Brander Environmental Economics.
+
+\bibitem[\protect\citeauthoryear{Brander, de~Groot, Sch{\"a}gner, Guisado-Go{\~n}i, van~'t Hoff, Solomonides, McVittie, Eppink, Sposato, Do, Ghermandi, Sinclair, and Thomas}{Brander et~al.}{2024}]{brander2024economic}
+Brander, L.~M., R.~de~Groot, J.~P. Sch{\"a}gner, V.~Guisado-Go{\~n}i, V.~van~'t Hoff, S.~Solomonides, A.~McVittie, F.~Eppink, M.~Sposato, L.~Do, A.~Ghermandi, M.~Sinclair, and R.~Thomas (2024).
+\newblock Economic values for ecosystem services: A global synthesis and way forward.
+\newblock {\em Ecosystem Services\/}~{\em 66}, 101606.
+
+\bibitem[\protect\citeauthoryear{Bruce}{Bruce}{2026}]{fflc2026}
+Bruce, E. (2026).
+\newblock Trends and conditions of the ownership, composition (forest types), and structure (age class) of minnesota’s forests.
 \newblock Source filename supplied in project notes: FFLC\_Trends\_Conditions\_Report\_20260825\_tcm1162-766147.pdf.
 
-\bibitem[Krewski et~al.(2009)Krewski, Jerrett, Burnett, et~al.]{krewski2009pm25}
-Daniel Krewski, Michael Jerrett, Richard~T. Burnett, et~al.
+\bibitem[\protect\citeauthoryear{Burrill, DiTommaso, Turner, Pugh, Menlove, Christiansen, Perry, and Conkling}{Burrill et~al.}{2021}]{fia_userguide}
+Burrill, E.~A., A.~M. DiTommaso, J.~A. Turner, S.~A. Pugh, J.~Menlove, G.~Christiansen, C.~J. Perry, and B.~L. Conkling (2021).
+\newblock The forest inventory and analysis database: Database description and user guide version 9.0.1 for phase 2.
+\newblock Technical report, U.S. Department of Agriculture, Forest Service.
+
+\bibitem[\protect\citeauthoryear{DuPlissis, Moen, Wright, Reese, Herb, Cai, Grinde, Kovalenko, Mamun, Johnson, Reed, Nixon, Davenport, Pradhananga, Bartsch, and Polasky}{DuPlissis et~al.}{2022}]{Duplissis_forcast}
+DuPlissis, J., R.~Moen, C.~Wright, G.~Reese, W.~Herb, M.~Cai, A.~Grinde, K.~Kovalenko, S.~Mamun, K.~Johnson, J.~Reed, K.~Nixon, M.~Davenport, A.~Pradhananga, W.~Bartsch, and S.~Polasky (2022).
+\newblock {ForCAST}: Forest change assessment simulation tool.
+\newblock \url{https://mnforcast.org/ecosystem-valuation}.
+\newblock Interactive decision-support tool. Funded by the Minnesota Environment and Natural Resources Trust Fund (LCCMR). Accessed: December 3, 2026.
+
+\bibitem[\protect\citeauthoryear{{Federal Emergency Management Agency}}{{Federal Emergency Management Agency}}{2022}]{fema2022ecosystem}
+{Federal Emergency Management Agency} (2022, 6).
+\newblock {FEMA} ecosystem service value updates.
+\newblock Technical report, Federal Emergency Management Agency, U.S. Department of Homeland Security, Washington, DC.
+
+\bibitem[\protect\citeauthoryear{Harris, Caputo, and Butler}{Harris et~al.}{2025}]{harris2025forest}
+Harris, V., J.~Caputo, and B.~J. Butler (2025).
+\newblock Forest ownership in the conterminous united states circa 2022: distribution of seven ownership types - geospatial dataset.
+
+\bibitem[\protect\citeauthoryear{{Interagency Working Group on Social Cost of Carbon, United States Government}}{{Interagency Working Group on Social Cost of Carbon, United States Government}}{2010}]{iwg2010scc}
+{Interagency Working Group on Social Cost of Carbon, United States Government} (2010, February).
+\newblock Technical support document: Social cost of carbon for regulatory impact analysis under executive order 12866.
+\newblock Technical report, United States Government.
+
+\bibitem[\protect\citeauthoryear{Krewski, Jerrett, Burnett, et~al.}{Krewski et~al.}{2009}]{krewski2009pm25}
+Krewski, D., M.~Jerrett, R.~T. Burnett, et~al. (2009).
 \newblock Extended follow-up and spatial analysis of the american cancer society study linking particulate air pollution and mortality.
-\newblock Technical Report 140, Health Effects Institute, 2009.
-\newblock URL \url{https://www.healtheffects.org/publication/extended-follow-and-spatial-analysis-american-cancer-society-study-linking}.
+\newblock Technical Report 140, Health Effects Institute.
 
-\bibitem[Nowak et~al.(2013)Nowak, Hirabayashi, Bodine, and Hoehn]{nowak2013pm25}
-David~J. Nowak, Satoshi Hirabayashi, Allison Bodine, and Robert Hoehn.
+\bibitem[\protect\citeauthoryear{Lehner and Grill}{Lehner and Grill}{2013}]{hydrobasins_level6}
+Lehner, B. and G.~Grill (2013).
+\newblock {HydroBASINS}: Global sub-basin boundaries at twelve nested levels.
+\newblock \url{https://www.hydrosheds.org/products/hydrobasins}.
+\newblock Level 6 polygons; clipped to Minnesota. See Lehner and Grill, Hydrological Processes 27(15), 2171--2186, doi:10.1002/hyp.9740.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Department of Natural Resources}}{{Minnesota Department of Natural Resources}}{2022}]{mndnr_stumpage}
+{Minnesota Department of Natural Resources} (2022).
+\newblock Stumpage price review and price index.
+\newblock \url{https://www.dnr.state.mn.us/forestry/timbersales/stumpage.html}.
+\newblock Division of Forestry, Timber Sales. Accessed: December 3, 2026.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Department of Natural Resources}}{{Minnesota Department of Natural Resources}}{2026}]{mndnr_forest_stewardship}
+{Minnesota Department of Natural Resources} (2026).
+\newblock Forest stewardship.
+\newblock \url{https://www.dnr.state.mn.us/foreststewardship/index.html}.
+\newblock Accessed December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Department of Natural Resources, Division of Forestry}}{{Minnesota Department of Natural Resources, Division of Forestry}}{2026}]{mndnr2026forestindustry}
+{Minnesota Department of Natural Resources, Division of Forestry} (2026, November).
+\newblock Minnesota's forest products industry at a glance.
+\newblock Fact sheet, November 2026.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Department of Revenue}}{{Minnesota Department of Revenue}}{2020}]{mnrevenue_2c}
+{Minnesota Department of Revenue} (2020).
+\newblock Class 2c managed forest land.
+\newblock \url{https://www.revenue.state.mn.us/class-2c-managed-forest-land}.
+\newblock Accessed December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Department of Revenue}}{{Minnesota Department of Revenue}}{2026}]{mnrevenue_sfia}
+{Minnesota Department of Revenue} (2026).
+\newblock Sustainable forest incentive act.
+\newblock \url{https://www.revenue.state.mn.us/sustainable-forest-incentive-act}.
+\newblock Accessed December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Forest Resources Council}}{{Minnesota Forest Resources Council}}{2014}]{mfrc2014competitiveness}
+{Minnesota Forest Resources Council} (2014, December).
+\newblock Report on the competitiveness of minnesota's primary forest products industry.
+\newblock Technical report, Minnesota Forest Resources Council.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Forest Resources Council}}{{Minnesota Forest Resources Council}}{2025}]{mfrc2025climateframework}
+{Minnesota Forest Resources Council} (2025, July).
+\newblock Minnesota forest resources council staff comments on minnesota climate action framework draft action plan.
+\newblock Technical report, Minnesota Forest Resources Council.
+\newblock Staff comments dated July 21, 2025.
+
+\bibitem[\protect\citeauthoryear{{Minnesota Pollution Control Agency}}{{Minnesota Pollution Control Agency}}{2014}]{mpca2014nrs}
+{Minnesota Pollution Control Agency} (2014, September).
+\newblock Minnesota nutrient reduction strategy.
+\newblock Technical Report wq-s1-80, Minnesota Pollution Control Agency, St. Paul, MN.
+
+\bibitem[\protect\citeauthoryear{{National Center for Health Statistics}}{{National Center for Health Statistics}}{2017}]{nchs_leading_causes_death}
+{National Center for Health Statistics} (2017).
+\newblock {NCHS} leading causes of death: United states.
+\newblock CDC Data.
+\newblock Final mortality data; accessed December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{National Center for Health Statistics}}{{National Center for Health Statistics}}{2023}]{nchs_provisional_deaths}
+{National Center for Health Statistics} (2023).
+\newblock Provisional covid-19 deaths by sex and age.
+\newblock CDC Data.
+\newblock Includes provisional total deaths; data no longer updated after September 27, 2023.
+
+\bibitem[\protect\citeauthoryear{{Natural Capital Project}}{{Natural Capital Project}}{2026}]{invest_ndr}
+{Natural Capital Project} (2026).
+\newblock {\em {NDR}: Nutrient Delivery Ratio}.
+\newblock Stanford University, University of Minnesota, Chinese Academy of Sciences, The Nature Conservancy, and World Wildlife Fund.
+\newblock {InVEST} version 3.14.3. Accessed: December 3, 2026.
+
+\bibitem[\protect\citeauthoryear{Nowak, Hirabayashi, Bodine, and Hoehn}{Nowak et~al.}{2013}]{nowak2013pm25}
+Nowak, D.~J., S.~Hirabayashi, A.~Bodine, and R.~Hoehn (2013).
 \newblock Modeled pm$_{2.5}$ removal by trees in ten us cities and associated health effects.
-\newblock \emph{Environmental Pollution}, 178:\penalty0 395--402, 2013.
-\newblock \doi{10.1016/j.envpol.2013.03.050}.
+\newblock {\em Environmental Pollution\/}~{\em 178}, 395--402.
 
-\bibitem[Ouyang et~al.(2020)]{ouyang2020gep}
-Zhiyun Ouyang et~al.
+\bibitem[\protect\citeauthoryear{Ouyang et~al.}{Ouyang et~al.}{2020}]{ouyang2020gep}
+Ouyang, Z. et~al. (2020).
 \newblock Using gross ecosystem product (gep) to value nature in decision making.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 117\penalty0 (25):\penalty0 14593--14601, 2020.
-\newblock \doi{10.1073/pnas.1911439117}.
+\newblock {\em Proceedings of the National Academy of Sciences\/}~{\em 117\/}(25), 14593--14601.
 
-\bibitem[{United Nations et al.}(2021)]{seea2021}
-{United Nations et al.}
+\bibitem[\protect\citeauthoryear{{PRISM Climate Group}}{{PRISM Climate Group}}{2026}]{prism_normals_1991_2020}
+{PRISM Climate Group} (2026).
+\newblock {PRISM} 30-year normals, 1991--2020.
+\newblock \url{https://prism.oregonstate.edu/normals/}.
+\newblock Monthly precipitation normals at 4-km resolution. Accessed: December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{United Nations et al.}}{{United Nations et al.}}{2021}]{seea2021}
+{United Nations et al.} (2021).
 \newblock System of environmental-economic accounting---ecosystem accounting.
-\newblock Technical report, {United Nations}, New York, 2021.
-\newblock URL \url{https://seea.un.org/en/methodology/ecosystem-accounting}.
+\newblock Technical report, {United Nations}, New York.
 
-\bibitem[{United States Environmental Protection Agency}(2026)]{epaVSL}
-{United States Environmental Protection Agency}.
-\newblock Mortality risk valuation, 2026.
-\newblock URL \url{https://www.epa.gov/environmental-economics/mortality-risk-valuation}.
+\bibitem[\protect\citeauthoryear{{United States Environmental Protection Agency}}{{United States Environmental Protection Agency}}{2026}]{epaVSL}
+{United States Environmental Protection Agency} (2026).
+\newblock Mortality risk valuation.
 \newblock EPA central value of \$7.4 million in 2006 dollars.
+
+\bibitem[\protect\citeauthoryear{{U.S. Bureau of Economic Analysis}}{{U.S. Bureau of Economic Analysis}}{2026}]{bea_mn_gsp}
+{U.S. Bureau of Economic Analysis} (2026).
+\newblock Gross domestic product: All industry total in {Minnesota} ({MNNGSP}).
+\newblock Retrieved from {FRED}, Federal Reserve Bank of {St. Louis}; \url{https://fred.stlouisfed.org/series/MNNGSP}.
+\newblock Annual, millions of dollars, not seasonally adjusted. Accessed: December 3, 2026.
+
+\bibitem[\protect\citeauthoryear{{U.S. Census Bureau}}{{U.S. Census Bureau}}{2012}]{census_county_intercensal_2005}
+{U.S. Census Bureau} (2012).
+\newblock County population estimates: 2000 to 2010 intercensal estimates.
+\newblock County totals file; includes 2005 estimates.
+
+\bibitem[\protect\citeauthoryear{{U.S. Census Bureau}}{{U.S. Census Bureau}}{2021}]{census_county_estimates_2010_2020}
+{U.S. Census Bureau} (2021).
+\newblock County population estimates: 2010 to 2020, vintage 2020.
+\newblock County totals file; includes 2010 and 2015 estimates.
+
+\bibitem[\protect\citeauthoryear{{U.S. Census Bureau}}{{U.S. Census Bureau}}{2026}]{census_county_estimates_2020_2025}
+{U.S. Census Bureau} (2026).
+\newblock County population totals and components of change: 2020--2025, vintage 2025.
+\newblock County totals and components of change file; includes 2020 and 2025 estimates.
+
+\bibitem[\protect\citeauthoryear{{U.S. Environmental Protection Agency}}{{U.S. Environmental Protection Agency}}{2017}]{epa2017scc}
+{U.S. Environmental Protection Agency} (2017).
+\newblock The social cost of carbon.
+\newblock \url{https://19january2017snapshot.epa.gov/climatechange/social-cost-carbon_.html}.
+\newblock Archived snapshot of EPA Climate Change website, January 19, 2017. Accessed: December 3, 2026.
+
+\bibitem[\protect\citeauthoryear{{U.S. Environmental Protection Agency}}{{U.S. Environmental Protection Agency}}{2026a}]{epa_airdata_annual}
+{U.S. Environmental Protection Agency} (2026a).
+\newblock {AirData} annual concentration by monitor data files.
+\newblock Annual monitor files for criteria pollutants; accessed December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{U.S. Environmental Protection Agency}}{{U.S. Environmental Protection Agency}}{2026b}]{epa_water_quality_trading}
+{U.S. Environmental Protection Agency} (2026b).
+\newblock Water quality trading.
+\newblock \url{https://www.epa.gov/npdes/water-quality-trading}.
+\newblock Accessed December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{U.S. Geological Survey}}{{U.S. Geological Survey}}{2026}]{usgs3dep_1arcsec}
+{U.S. Geological Survey} (2026).
+\newblock 3d elevation program (3dep) products and services.
+\newblock \url{https://www.usgs.gov/3d-elevation-program/about-3dep-products-services}.
+\newblock One-arc-second elevation tiles obtained through The National Map. Accessed: December 4, 2026.
+
+\bibitem[\protect\citeauthoryear{{U.S. Geological Survey, Eastern Ecological Science Center}}{{U.S. Geological Survey, Eastern Ecological Science Center}}{2026}]{bbs2026release}
+{U.S. Geological Survey, Eastern Ecological Science Center} (2026).
+\newblock 2026 release - {North American Breeding Bird Survey} dataset (1966--2025).
+\newblock \url{https://www.usgs.gov/data/2026-release-north-american-breeding-bird-survey-dataset-1966-2025}.
+\newblock {USGS} data release. Accessed: December 3, 2026.
+
+\bibitem[\protect\citeauthoryear{Zanaga, Van De~Kerchove, Daems, De~Keersmaecker, Brockmann, Kirches, Wevers, Cartus, Santoro, Fritz, Lesiv, Herold, Tsendbazar, Xu, Ramoino, and Arino}{Zanaga et~al.}{2022}]{esa_worldcover_2021}
+Zanaga, D., R.~Van De~Kerchove, D.~Daems, W.~De~Keersmaecker, C.~Brockmann, G.~Kirches, J.~Wevers, O.~Cartus, M.~Santoro, S.~Fritz, M.~Lesiv, M.~Herold, N.-E. Tsendbazar, P.~Xu, F.~Ramoino, and O.~Arino (2022).
+\newblock {ESA WorldCover} 10 m 2021 v200.
 
 \end{thebibliography}
